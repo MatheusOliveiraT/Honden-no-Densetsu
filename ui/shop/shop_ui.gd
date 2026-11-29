@@ -1,61 +1,95 @@
 extends CanvasLayer
 class_name ShopUI
 
-@onready var title_label: Label = $CenterContainer/MainPanel/MarginContainer/VBoxContainer/HeaderHBox/TitleLabel
-@onready var currency_label: Label = $CenterContainer/MainPanel/MarginContainer/VBoxContainer/HeaderHBox/CurrencyLabel
-@onready var btn_tab1: Button = $CenterContainer/MainPanel/MarginContainer/VBoxContainer/TabHBox/BtnTab1
-@onready var btn_tab2: Button = $CenterContainer/MainPanel/MarginContainer/VBoxContainer/TabHBox/BtnTab2
-@onready var items_list: VBoxContainer = $CenterContainer/MainPanel/MarginContainer/VBoxContainer/ScrollContainer/ItemsList
-@onready var description_label: RichTextLabel = $CenterContainer/MainPanel/MarginContainer/VBoxContainer/DescriptionLabel
-@onready var btn_close: Button = $CenterContainer/MainPanel/MarginContainer/VBoxContainer/BtnClose
+@onready var dialogue_label: RichTextLabel = $VBoxContainer/embaixo/esquerda/MarginContainer/RichTextLabel
+@onready var items_list: VBoxContainer = $VBoxContainer/embaixo/esquerda/MarginContainer/itens
+@onready var btn_comprar: Button = $VBoxContainer/embaixo/direita/VBoxContainer/botoes/comprar
+@onready var btn_vender: Button = $VBoxContainer/embaixo/direita/VBoxContainer/botoes/vender
+@onready var btn_conversar: Button = $VBoxContainer/embaixo/direita/VBoxContainer/botoes/Conversar
+@onready var btn_sair: Button = $VBoxContainer/embaixo/direita/VBoxContainer/botoes/Sair
 
 enum Mode { COINS, SOULS }
+enum State { MAIN_MENU, BUY_LIST, SELL_LIST, TALKING }
 var current_mode: Mode = Mode.COINS
+var current_state: State = State.MAIN_MENU
 var current_tab: int = 0
+var shop_title: String = "Mercador"
 
 var stock_items: Array[ItemData] = []
 var stock_equipments: Array[EquipmentData] = []
 var stock_spells: Array[SpellData] = []
 
-var button_style: StyleBox = preload("res://ui/button_theme.tres")
+var empty_style := StyleBoxEmpty.new()
 var original_texts: Dictionary = {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().paused = true
-	description_label.bbcode_enabled = true
-	_style_button(btn_tab1)
-	_style_button(btn_tab2)
-	_style_button(btn_close)
-	btn_tab1.pressed.connect(func(): _switch_tab(0))
-	btn_tab2.pressed.connect(func(): _switch_tab(1))
-	btn_close.pressed.connect(_close_shop)
+	dialogue_label.bbcode_enabled = true
+	
+	_style_button(btn_comprar)
+	_style_button(btn_vender)
+	_style_button(btn_conversar)
+	_style_button(btn_sair)
+	
+	btn_comprar.pressed.connect(_on_comprar_pressed)
+	btn_vender.pressed.connect(_on_vender_pressed)
+	btn_conversar.pressed.connect(_on_conversar_pressed)
+	btn_sair.pressed.connect(_close_shop)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("menu"):
+	if event.is_action_pressed("menu") or event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		_close_shop()
+		if current_state != State.MAIN_MENU:
+			_return_to_main_menu()
+		else:
+			_close_shop()
 
 func open_coins_shop(title: String, items: Array[ItemData], equips: Array[EquipmentData]) -> void:
 	current_mode = Mode.COINS
-	title_label.text = title
+	shop_title = title
 	stock_items = items
 	stock_equipments = equips
-	_set_btn_base_text(btn_tab1, "Itens")
-	_set_btn_base_text(btn_tab2, "Equipamentos")
-	_switch_tab(0)
+	_set_btn_base_text(btn_comprar, "Comprar")
+	_set_btn_base_text(btn_vender, "Vender")
+	_return_to_main_menu()
 
 func open_souls_shop(title: String, spells: Array[SpellData]) -> void:
 	current_mode = Mode.SOULS
-	title_label.text = title
+	shop_title = title
 	stock_spells = spells
-	_set_btn_base_text(btn_tab1, "Melhorar Equip.")
-	_set_btn_base_text(btn_tab2, "Magias")
+	_set_btn_base_text(btn_comprar, "Magias")
+	_set_btn_base_text(btn_vender, "Melhorar")
+	_return_to_main_menu()
+
+func _return_to_main_menu() -> void:
+	current_state = State.MAIN_MENU
+	items_list.visible = false
+	dialogue_label.visible = true
+	_refresh_currency()
+	await get_tree().process_frame
+	btn_comprar.grab_focus()
+
+func _on_comprar_pressed() -> void:
+	current_state = State.BUY_LIST
+	dialogue_label.visible = false
+	items_list.visible = true
 	_switch_tab(0)
+
+func _on_vender_pressed() -> void:
+	current_state = State.SELL_LIST
+	dialogue_label.visible = false
+	items_list.visible = true
+	_switch_tab(1)
+
+func _on_conversar_pressed() -> void:
+	current_state = State.TALKING
+	items_list.visible = false
+	dialogue_label.visible = true
+	dialogue_label.text = "teste testando"
 
 func _switch_tab(tab_idx: int) -> void:
 	current_tab = tab_idx
-	_refresh_currency()
 	_populate_list()
 	await get_tree().process_frame
 	if items_list.get_child_count() > 0:
@@ -63,28 +97,32 @@ func _switch_tab(tab_idx: int) -> void:
 		if is_instance_valid(first_btn):
 			first_btn.grab_focus()
 	else:
-		btn_close.grab_focus()
+		btn_comprar.grab_focus()
 
 func _refresh_currency() -> void:
-	if current_mode == Mode.COINS:
-		currency_label.text = "Moedas: " + str(GameManager.total_coins)
-	else:
-		currency_label.text = "Almas: " + str(GameManager.total_souls)
+	if current_state == State.MAIN_MENU:
+		var currency_str := ("Moedas: " + str(GameManager.total_coins)) if current_mode == Mode.COINS else ("Almas: " + str(GameManager.total_souls))
+		dialogue_label.text = "* %s\n* O que deseja fazer?\n\n[color=yellow]%s[/color]" % [shop_title, currency_str]
 
 func _populate_list() -> void:
 	for child in items_list.get_children():
 		child.queue_free()
-	description_label.text = ""
+	
 	if current_mode == Mode.COINS:
-		if current_tab == 0:
+		if current_state == State.BUY_LIST:
+			# Mostra itens e equipamentos na aba de compra
 			_build_coins_items_list()
-		else:
 			_build_coins_equipments_list()
+		elif current_state == State.SELL_LIST:
+			_build_coins_sell_list()
 	else:
-		if current_tab == 0:
-			_build_souls_upgrade_list()
-		else:
+		if current_state == State.BUY_LIST:
 			_build_souls_spells_list()
+		elif current_state == State.SELL_LIST:
+			_build_souls_upgrade_list()
+			
+	var back_btn := _create_entry_button("Voltar", "")
+	back_btn.pressed.connect(_return_to_main_menu)
 
 func _build_coins_items_list() -> void:
 	for item in stock_items:
@@ -96,7 +134,6 @@ func _build_coins_items_list() -> void:
 		btn.pressed.connect(func():
 			if GameManager.spend_coins(price):
 				GameManager.add_item(item, 1)
-				_refresh_currency()
 				_populate_list()
 			else:
 				GameManager.show_message_box("[color=red]Moedas insuficientes![/color]")
@@ -119,7 +156,6 @@ func _build_coins_equipments_list() -> void:
 				var instance := equip.duplicate() as EquipmentData
 				instance.source_path = equip.resource_path
 				GameManager.add_equipment(instance)
-				_refresh_currency()
 				_populate_list()
 			else:
 				GameManager.show_message_box("[color=red]Moedas insuficientes![/color]")
@@ -136,8 +172,24 @@ func _build_souls_upgrade_list() -> void:
 		btn.disabled = not can_up
 		btn.pressed.connect(func():
 			if GameManager.upgrade_equipment(equip):
-				_refresh_currency()
 				_populate_list()
+		)
+		
+func _build_coins_sell_list() -> void:
+	for item in GameManager.inventory.keys():
+		var qty: int = GameManager.inventory[item]
+		if qty <= 0:
+			continue
+		var sell_price: int = int((item.buy_price if "buy_price" in item else 20) * 0.5)
+		var label := "%s (x%d) - Vender por %d Moedas" % [item.item_name, qty, sell_price]
+		var desc: String = item.description if "description" in item else ""
+		var btn := _create_entry_button(label, desc)
+		btn.pressed.connect(func():
+			GameManager.inventory[item] -= 1
+			if GameManager.inventory[item] <= 0:
+				GameManager.inventory.erase(item)
+			GameManager.total_coins += sell_price
+			_populate_list()
 		)
 		
 func _build_souls_spells_list() -> void:
@@ -151,7 +203,6 @@ func _build_souls_spells_list() -> void:
 		btn.pressed.connect(func():
 			if GameManager.spend_souls(cost):
 				GameManager.unlock_spell(spell, true)
-				_refresh_currency()
 				_populate_list()
 			else:
 				GameManager.show_message_box("[color=red]Almas insuficientes![/color]")
@@ -160,11 +211,11 @@ func _build_souls_spells_list() -> void:
 func _create_entry_button(text_str: String, desc_str: String) -> Button:
 	var btn := Button.new()
 	btn.text = text_str
-	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_style_button(btn)
 	btn.focus_entered.connect(func():
-		description_label.text = desc_str
+		if desc_str != "":
+			pass 
 	)
 	items_list.add_child(btn)
 	return btn
@@ -176,10 +227,9 @@ func _set_btn_base_text(btn: Button, text_str: String) -> void:
 func _style_button(btn: Button) -> void:
 	btn.focus_mode = Control.FOCUS_ALL
 	btn.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	btn.add_theme_font_size_override("font_size", 14)
-	if button_style:
-		for state in ["normal", "pressed", "hover", "disabled", "focus"]:
-			btn.add_theme_stylebox_override(state, button_style)
+	btn.add_theme_font_size_override("font_size", 16)
+	
+		
 	btn.mouse_entered.connect(func():
 		if not btn.disabled:
 			btn.grab_focus()

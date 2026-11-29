@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dd4yty67xckfw"]
+
+[ext_resource type="Texture2D" uid="uid://chxr3qfot30wu" path="res://sprites-import/loja.png" id="1_lprih"]
+[ext_resource type="Script" uid="uid://dx4tkaeitdju3" path="res://entities/shop/shop_interactable.gd" id="2_3ate6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lfkbx"]
+size = Vector2(58, 103)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aui74"]
+size = Vector2(58, 102)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pokca"]
+size = Vector2(85, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8be76"]
+size = Vector2(35, 62)
+
+[node name="Loja" type="StaticBody2D" unique_id=659672676]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2084811115]
+texture = ExtResource("1_lprih")
+centered = false
+offset = Vector2(-127, -129)
+
+[node name="direita" type="CollisionShape2D" parent="." unique_id=2013858248]
+position = Vector2(48, 51.5)
+shape = SubResource("RectangleShape2D_lfkbx")
+
+[node name="esquerda" type="CollisionShape2D" parent="." unique_id=17940574]
+position = Vector2(-47, 52)
+shape = SubResource("RectangleShape2D_aui74")
+
+[node name="fundo" type="CollisionShape2D" parent="." unique_id=1593554471]
+position = Vector2(1, 26)
+shape = SubResource("RectangleShape2D_pokca")
+
+[node name="porta" type="Area2D" parent="." unique_id=1397885677]
+script = ExtResource("2_3ate6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="porta" unique_id=419493648]
+position = Vector2(0.5, 83)
+shape = SubResource("RectangleShape2D_8be76")

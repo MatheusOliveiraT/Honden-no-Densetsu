@@ -47,6 +47,7 @@
 [ext_resource type="PackedScene" uid="uid://cb1evgtyrq7l2" path="res://levels/lanterna.tscn" id="44_85x6r"]
 [ext_resource type="PackedScene" uid="uid://ch6aorf60q72" path="res://ui/inventory_menu/inventário.scn" id="45_w326j"]
 [ext_resource type="PackedScene" uid="uid://coi1qoem1qibl" path="res://ui/pause_menu/pause_menu.tscn" id="46_u1a0i"]
+[ext_resource type="PackedScene" uid="uid://dd4yty67xckfw" path="res://levels/loja.tscn" id="46_vkmt2"]
 [ext_resource type="PackedScene" uid="uid://bqj0elb4txs62" path="res://levels/torii.tscn" id="47_kfofa"]
 [ext_resource type="PackedScene" uid="uid://ligldrqm0dvd" path="res://entities/chest/chest.tscn" id="48_aha6l"]
 [ext_resource type="Script" uid="uid://bqcejka4soj11" path="res://resources/equipment_data.gd" id="49_5c5jf"]
@@ -190,10 +191,12 @@ texture = ExtResource("28_y0vf0")
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jrqgv"]
 texture = ExtResource("29_vve4b")
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0.8705158, 0.08705139, 5.048994, 1.1316719, 8, 8, -2.4374466, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pmd8u"]
 texture = ExtResource("30_ealuu")
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.2677174, -3.7432194, -0.87051773, -8, 8, -8, 8, 3.7432194, 1.5669289, 6.3547688, -6.0936146, 4.4396324)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ou2p1"]
 texture = ExtResource("31_qqp34")
@@ -210,10 +213,12 @@ texture = ExtResource("33_7a8ae")
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wtdj1"]
 texture = ExtResource("34_of4f1")
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6.7029743, 8, -6.5288715, 8, 3.5691166, -8, 3.7432194)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nf83i"]
 texture = ExtResource("35_7e40d")
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6.7029743, -2.2633438, -6.5288715, -0.87051773, -8, 1.0446186, -8, 0.8705158, 3.5691166, -8, 3.7432194)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_baiwo"]
 texture = ExtResource("36_6bdmj")
@@ -387,6 +392,9 @@ position = Vector2(955, -195)
 
 [node name="lanterna17" parent="YSortWorld/lanternas" unique_id=1349088106 instance=ExtResource("44_85x6r")]
 position = Vector2(505, -876)
+
+[node name="Loja" parent="YSortWorld" unique_id=659672676 instance=ExtResource("46_vkmt2")]
+position = Vector2(-315, -829)
 
 [node name="Inventário" parent="." unique_id=1552711463 instance=ExtResource("45_w326j")]
 visible = false

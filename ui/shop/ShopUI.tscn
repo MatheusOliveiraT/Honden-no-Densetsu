@@ -1,87 +1,142 @@
-[gd_scene format=3 uid="uid://de7ay5bqys5cn"]
+[gd_scene format=3 uid="uid://mqyexhwist5d"]
 
 [ext_resource type="Script" uid="uid://b388fgd2ckulx" path="res://ui/shop/shop_ui.gd" id="1_td5ta"]
-[ext_resource type="Texture2D" uid="uid://kcuj7pa2tj0t" path="res://ui/textures/menu-5.png" id="2_rli7m"]
-[ext_resource type="StyleBox" uid="uid://b2ndshwl0x6mb" path="res://ui/button_theme.tres" id="3_jf5hj"]
+[ext_resource type="Texture2D" uid="uid://bycpumu4on8c5" path="res://ui/textures/icone-menu.png" id="2_rli7m"]
 
-[node name="ShopUi" type="CanvasLayer" unique_id=2090857238]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_828kg"]
+texture = ExtResource("2_rli7m")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_snjhy"]
+texture = ExtResource("2_rli7m")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lfkbx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aui74"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vicex"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_77to7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1pkoy"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1502642116]
+process_mode = 3
 script = ExtResource("1_td5ta")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=876001858]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=230385892]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 0
 
-[node name="MainPanel" type="NinePatchRect" parent="CenterContainer" unique_id=1544234365]
-custom_minimum_size = Vector2(300, 180)
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=132578211]
 layout_mode = 2
-texture = ExtResource("2_rli7m")
-patch_margin_left = 8
-patch_margin_top = 8
-patch_margin_right = 8
-patch_margin_bottom = 8
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.2
 
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/MainPanel" unique_id=2099380947]
+[node name="fundo" type="TextureRect" parent="VBoxContainer/TextureRect" unique_id=880521763]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="mercante" type="AnimatedSprite2D" parent="VBoxContainer/TextureRect" unique_id=408280662]
+
+[node name="embaixo" type="HBoxContainer" parent="VBoxContainer" unique_id=1378845695]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 1
+
+[node name="esquerda" type="PanelContainer" parent="VBoxContainer/embaixo" unique_id=1127863835]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.2
+theme_override_styles/panel = SubResource("StyleBoxTexture_828kg")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/embaixo/esquerda" unique_id=757004502]
+layout_mode = 2
 theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
+theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_bottom = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MainPanel/MarginContainer" unique_id=30962859]
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/embaixo/esquerda/MarginContainer" unique_id=2078305596]
+layout_mode = 2
+text = "sadasdadasdsadsadsa"
+
+[node name="itens" type="VBoxContainer" parent="VBoxContainer/embaixo/esquerda/MarginContainer" unique_id=1066177279]
+visible = false
 layout_mode = 2
 
-[node name="HeaderHBox" type="HBoxContainer" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer" unique_id=270506203]
+[node name="direita" type="PanelContainer" parent="VBoxContainer/embaixo" unique_id=1943545397]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_snjhy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/embaixo/direita" unique_id=575096371]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer/HeaderHBox" unique_id=712343637]
+[node name="botoes" type="VBoxContainer" parent="VBoxContainer/embaixo/direita/VBoxContainer" unique_id=2050588481]
 layout_mode = 2
-horizontal_alignment = 3
+size_flags_vertical = 3
 
-[node name="CurrencyLabel" type="Label" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer/HeaderHBox" unique_id=1322492009]
+[node name="comprar" type="Button" parent="VBoxContainer/embaixo/direita/VBoxContainer/botoes" unique_id=755202718]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lfkbx")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_aui74")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_vicex")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_77to7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1pkoy")
+text = "Comprar"
+
+[node name="vender" type="Button" parent="VBoxContainer/embaixo/direita/VBoxContainer/botoes" unique_id=517994163]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lfkbx")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_aui74")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_vicex")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_77to7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1pkoy")
+text = "Vender"
+
+[node name="Conversar" type="Button" parent="VBoxContainer/embaixo/direita/VBoxContainer/botoes" unique_id=1343679374]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lfkbx")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_aui74")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_vicex")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_77to7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1pkoy")
+text = "Conversar"
+
+[node name="Sair" type="Button" parent="VBoxContainer/embaixo/direita/VBoxContainer/botoes" unique_id=899264813]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lfkbx")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_aui74")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_vicex")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_77to7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1pkoy")
+text = "Sair"
+
+[node name="preços" type="VBoxContainer" parent="VBoxContainer/embaixo/direita/VBoxContainer" unique_id=948349220]
+visible = false
 layout_mode = 2
 
-[node name="TabHBox" type="HBoxContainer" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer" unique_id=846404837]
+[node name="dinheiro" type="HBoxContainer" parent="VBoxContainer/embaixo/direita/VBoxContainer" unique_id=1691257917]
 layout_mode = 2
-
-[node name="BtnTab1" type="Button" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer/TabHBox" unique_id=1806597536]
-layout_mode = 2
-theme_override_styles/normal = ExtResource("3_jf5hj")
-theme_override_styles/pressed = ExtResource("3_jf5hj")
-theme_override_styles/hover = ExtResource("3_jf5hj")
-theme_override_styles/disabled = ExtResource("3_jf5hj")
-theme_override_styles/focus = ExtResource("3_jf5hj")
-
-[node name="BtnTab2" type="Button" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer/TabHBox" unique_id=1806612242]
-layout_mode = 2
-theme_override_styles/normal = ExtResource("3_jf5hj")
-theme_override_styles/pressed = ExtResource("3_jf5hj")
-theme_override_styles/hover = ExtResource("3_jf5hj")
-theme_override_styles/disabled = ExtResource("3_jf5hj")
-theme_override_styles/focus = ExtResource("3_jf5hj")
-
-[node name="ScrollContainer" type="ScrollContainer" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer" unique_id=262753587]
-layout_mode = 2
-
-[node name="ItemsList" type="VBoxContainer" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1149376792]
-layout_mode = 2
-
-[node name="DescriptionLabel" type="RichTextLabel" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer" unique_id=1539186718]
-custom_minimum_size = Vector2(0, 28)
-layout_mode = 2
-
-[node name="BtnClose" type="Button" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer" unique_id=585415341]
-layout_mode = 2
-theme_override_styles/normal = ExtResource("3_jf5hj")
-theme_override_styles/pressed = ExtResource("3_jf5hj")
-theme_override_styles/hover = ExtResource("3_jf5hj")
-theme_override_styles/disabled = ExtResource("3_jf5hj")
-theme_override_styles/focus = ExtResource("3_jf5hj")
-text = "Fechar"
