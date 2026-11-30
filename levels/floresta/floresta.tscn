@@ -331,7 +331,6 @@ tile_set = SubResource("TileSet_lfkbx")
 
 [node name="Seiji" parent="YSortWorld" unique_id=161441557 instance=ExtResource("29_3x5gi")]
 position = Vector2(200, 360)
-stats = null
 
 [node name="Camera2D" type="Camera2D" parent="YSortWorld/Seiji" unique_id=209341930]
 limit_smoothed = true

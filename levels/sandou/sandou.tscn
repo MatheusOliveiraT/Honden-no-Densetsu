@@ -667,7 +667,7 @@ grow_vertical = 1
 position = Vector2(253, 441)
 script = ExtResource("39_fcu5j")
 next_scene_path = "uid://crel46bovvyb0"
-target_level_id = 2
+target_level_id = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ProxLevel" unique_id=1043558035]
 position = Vector2(4, 37)

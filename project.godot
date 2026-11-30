@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Honden no Densestu"
+config/name="Honden no Densetsu"
 run/main_scene="uid://perg6ip525rs"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=60

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://cx8yafljhum5o"]
+
+[ext_resource type="Script" uid="uid://bqcejka4soj11" path="res://resources/equipment_data.gd" id="1_kgr30"]
+
+[resource]
+script = ExtResource("1_kgr30")
+id = "espada_3"
+item_name = "Espada de Ouro"
+description = "Uma espada de um guerreiro antigo. O punhal é imponente."
+base_soul_upgrade_cost = 15
+cost_in_coins = 25
+metadata/_custom_type_script = "uid://bqcejka4soj11"

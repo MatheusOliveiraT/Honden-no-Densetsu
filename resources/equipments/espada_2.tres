@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bcr8gr87hy6bt"]
+
+[ext_resource type="Script" uid="uid://bqcejka4soj11" path="res://resources/equipment_data.gd" id="1_3oam6"]
+
+[resource]
+script = ExtResource("1_3oam6")
+id = "espada_2"
+base_attack_bonus = 3
+base_soul_upgrade_cost = 10
+cost_in_coins = 10
+metadata/_custom_type_script = "uid://bqcejka4soj11"

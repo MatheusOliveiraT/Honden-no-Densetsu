@@ -47,7 +47,7 @@
 [ext_resource type="Script" uid="uid://bt7o61ah3yj7d" path="res://levels/change_level.gd" id="39_s148x"]
 [ext_resource type="PackedScene" uid="uid://bfg3liaw2brcl" path="res://entities/enemies/tsuchinoko/tsuchinoko.tscn" id="40_p83v0"]
 [ext_resource type="PackedScene" uid="uid://bqj0elb4txs62" path="res://levels/torii.tscn" id="42_do2jh"]
-[ext_resource type="Resource" uid="uid://bdl1rqg2kvkpg" path="res://resources/equipments/espada_antiga.tres" id="43_p83v0"]
+[ext_resource type="Resource" uid="uid://bdl1rqg2kvkpg" path="res://resources/equipments/espada_1.tres" id="43_p83v0"]
 [ext_resource type="Resource" uid="uid://bf1f52fyqn5qv" path="res://resources/items/pocao_mp_p.tres" id="44_p83v0"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_wemtx"]

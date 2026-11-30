@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bdl1rqg2kvkpg"]
 
-[ext_resource type="Script" uid="uid://bqcejka4soj11" path="res://resources/equipment_data.gd" id="1_64s4n"]
+[ext_resource type="Script" uid="uid://bqcejka4soj11" path="res://resources/equipment_data.gd" id="1_w6khu"]
 
 [resource]
-script = ExtResource("1_64s4n")
-id = "espada_antiga"
+script = ExtResource("1_w6khu")
+id = "espada_1"
 item_name = "Espada Antiga"
 display_name = "Espada Antiga"
 description = "Uma espada simpless. Ela parece desgastada."
