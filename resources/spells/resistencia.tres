@@ -7,6 +7,7 @@ script = ExtResource("1_3j5tc")
 id = "resistencia"
 spell_name = "Resistência"
 description = "Aumenta a defesa em 5 pontos durante 3 turnos."
+mp_cost = 5
 type = 2
 status_type = 7
 metadata/_custom_type_script = "uid://vmgwjyqbwqi5"

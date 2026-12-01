@@ -8,3 +8,4 @@ class_name EnemyData
 @export var souls_reward: int = 10
 @export var coins_reward: int = 10
 @export var spells: Array[SpellData] = []
+@export var is_boss: bool = false

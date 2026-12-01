@@ -3,13 +3,15 @@
 [ext_resource type="Script" uid="uid://b43urw7ppk1wj" path="res://entities/enemies/enemy_data.gd" id="1_s11b6"]
 [ext_resource type="SpriteFrames" uid="uid://ca4eomjfi4rws" path="res://entities/enemies/yuurei/yuurei_sprite_frame.tres" id="2_m3deg"]
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="2_oaey6"]
+[ext_resource type="Resource" uid="uid://ctoy0mm58tg8h" path="res://resources/spells/fraqueza.tres" id="3_53t8n"]
 [ext_resource type="Script" uid="uid://4wiuat28bu07" path="res://entities/character_stats.gd" id="3_c6vgo"]
 
 [sub_resource type="Resource" id="Resource_cpxx4"]
 script = ExtResource("3_c6vgo")
 character_name = "Yuurei"
-max_hp = 30
-max_mp = 15
+max_hp = 20
+max_mp = 10
+speed = 8
 attack = 10
 defense = 0
 metadata/_custom_type_script = "uid://4wiuat28bu07"
@@ -20,4 +22,5 @@ enemy_name = "Yuurei"
 stats = SubResource("Resource_cpxx4")
 sprite_frames = ExtResource("2_m3deg")
 souls_reward = 5
+spells = Array[ExtResource("2_oaey6")]([ExtResource("3_53t8n")])
 metadata/_custom_type_script = "uid://b43urw7ppk1wj"

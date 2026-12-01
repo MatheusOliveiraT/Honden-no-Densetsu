@@ -42,9 +42,8 @@
 [ext_resource type="Script" uid="uid://bt7o61ah3yj7d" path="res://levels/change_level.gd" id="39_fcu5j"]
 [ext_resource type="PackedScene" uid="uid://bfg3liaw2brcl" path="res://entities/enemies/tsuchinoko/tsuchinoko.tscn" id="40_ce6we"]
 [ext_resource type="PackedScene" uid="uid://ligldrqm0dvd" path="res://entities/chest/chest.tscn" id="41_xs18b"]
-[ext_resource type="Script" uid="uid://bqcejka4soj11" path="res://resources/equipment_data.gd" id="42_7700s"]
-[ext_resource type="Resource" uid="uid://b3fvalo2bdqaj" path="res://resources/armors/capacete_1.tres" id="43_4fuft"]
-[ext_resource type="Script" uid="uid://cf1kd1r7eqlua" path="res://resources/item_data.gd" id="44_n8tsn"]
+[ext_resource type="Resource" uid="uid://bwvsir733qg8x" path="res://resources/items/pocao_hp_p.tres" id="43_fcu5j"]
+[ext_resource type="Resource" uid="uid://bf1f52fyqn5qv" path="res://resources/items/pocao_mp_p.tres" id="43_ohfck"]
 [ext_resource type="PackedScene" uid="uid://cb1evgtyrq7l2" path="res://levels/lanterna.tscn" id="45_prwtl"]
 [ext_resource type="PackedScene" uid="uid://bqj0elb4txs62" path="res://levels/torii.tscn" id="46_wdg53"]
 [ext_resource type="PackedScene" uid="uid://be2d4xiuv44o4" path="res://levels/torii_2.tscn" id="47_ohfck"]
@@ -324,14 +323,6 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_ug4pj")
 sources/1 = SubResource("TileSetAtlasSource_cykq7")
 
-[sub_resource type="Resource" id="Resource_i5wg5"]
-script = ExtResource("42_7700s")
-metadata/_custom_type_script = "uid://bqcejka4soj11"
-
-[sub_resource type="Resource" id="Resource_wb7l1"]
-script = ExtResource("44_n8tsn")
-metadata/_custom_type_script = "uid://cf1kd1r7eqlua"
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fcu5j"]
 size = Vector2(128.5, 92)
 
@@ -386,9 +377,8 @@ y_sort_enabled = true
 [node name="Bau00" parent="YSortWorld/baus" unique_id=434083459 instance=ExtResource("41_xs18b")]
 position = Vector2(700, 117)
 chest_id = "chest_fase3_00"
-type = 4
-item_data = SubResource("Resource_i5wg5")
-equipment_data = ExtResource("43_4fuft")
+type = 2
+item_data = ExtResource("43_ohfck")
 
 [node name="Bau01" parent="YSortWorld/baus" unique_id=1419418582 instance=ExtResource("41_xs18b")]
 position = Vector2(-306, -569)
@@ -400,7 +390,7 @@ coins_amount = 5
 position = Vector2(-297, -1033)
 chest_id = "chest_fase3_02"
 type = 2
-item_data = SubResource("Resource_wb7l1")
+item_data = ExtResource("43_fcu5j")
 
 [node name="lanternas" type="Node2D" parent="YSortWorld" unique_id=1200984714]
 y_sort_enabled = true

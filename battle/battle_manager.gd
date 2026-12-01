@@ -1,10 +1,7 @@
 extends Node
 class_name BattleManager
 
-#var log_label: RichTextLabel
-#var log_scroll: ScrollContainer
-
-enum BattleState { START, TURN_CHECK, PLAYER_TURN, ENEMY_TURN, WIN, LOSE }
+enum BattleState { START, TURN_CHECK, PLAYER_TURN, ENEMY_TURN, WIN, LOSE, FLEE }
 var current_state: BattleState = BattleState.START
 
 var turn_queue: Array[Node] = []
@@ -35,14 +32,7 @@ const BATTLE_BACKGROUNDS := {
 
 @onready var background: Sprite2D = $"../Background"
 
-#var ui_canvas: CanvasLayer
-#var main_action_container: VBoxContainer
-#var sub_menu_container: VBoxContainer
-
-var defending_characters: Array[Node] = []
-
 func _ready() -> void:
-	#_create_temp_ui()
 	_apply_background()
 	_hide_all_ui()
 	var success = await _spawn_combatants()
@@ -100,48 +90,6 @@ func _spawn_combatants() -> bool:
 				enemy_party[i].global_position = (enemy_spawns[0].global_position + Vector2(i * 32, 0)).round()
 	return true
 
-#func _create_temp_ui() -> void:
-	#ui_canvas = CanvasLayer.new()
-	#ui_canvas.layer = 50
-	#add_child(ui_canvas)
-	#
-	## LOG DE BATALHA COM TAMANHO E POSIÇÃO EM PIXELS INTEIROS
-	#log_scroll = ScrollContainer.new()
-	#log_scroll.position = Vector2(8, 6).round()
-	#log_scroll.size = Vector2(368, 52).round()
-	#log_scroll.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	#ui_canvas.add_child(log_scroll)
-
-	#log_label = RichTextLabel.new()
-	#log_label.bbcode_enabled = true
-	#log_label.fit_content = true
-	#log_label.custom_minimum_size = Vector2(350, 0)
-	#log_label.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	#
-	## FONTE 16PX NATIVA COM RESPIRO VERTICAL ENTRE LINHAS
-	#log_label.add_theme_font_size_override("normal_font_size", 16)
-	#log_label.add_theme_font_size_override("bold_font_size", 16)
-	#log_label.add_theme_constant_override("line_separation", 2)
-	#log_scroll.add_child(label_or_log())
-#
-	## MENUS DE AÇÃO COM TAMANHOS ADEQUADOS À FONTE 16PX
-	#main_action_container = VBoxContainer.new()
-	#main_action_container.position = Vector2(8, 120).round()
-	#main_action_container.size = Vector2(110, 88).round()
-	#main_action_container.add_theme_constant_override("separation", 2)
-	#ui_canvas.add_child(main_action_container)
-	#main_action_container.hide()
-	#
-	#sub_menu_container = VBoxContainer.new()
-	#sub_menu_container.position = Vector2(124, 120).round()
-	#sub_menu_container.size = Vector2(160, 88).round()
-	#sub_menu_container.add_theme_constant_override("separation", 2)
-	#ui_canvas.add_child(sub_menu_container)
-	#sub_menu_container.hide()
-
-#func label_or_log() -> RichTextLabel:
-	#return log_label
-
 func log_msg(text: String) -> void:
 	if log_label:
 		log_label.append_text(text + "\n")
@@ -186,8 +134,6 @@ func process_next_turn() -> void:
 	if current_character.stats.current_hp <= 0:
 		process_next_turn()
 		return
-	if current_character in defending_characters:
-		defending_characters.erase(current_character)
 	log_msg("\n--- Vez de: " + current_character.stats.character_name + " ---")
 	current_character.stats.process_turn_statuses()
 	if current_character.stats.current_hp <= 0:
@@ -212,23 +158,23 @@ func enable_player_ui() -> void:
 	_clear_container(sub_menu_container)
 	sub_menu_container.hide()
 	sub_menu_panel.hide()
-	
 	var btn_attack = _create_pixel_button("Atacar")
 	btn_attack.pressed.connect(_show_target_selection)
 	main_action_container.add_child(btn_attack)
-	
 	var btn_magic = _create_pixel_button("Magia")
 	btn_magic.pressed.connect(_show_magic_menu)
 	main_action_container.add_child(btn_magic)
-	
 	var btn_item = _create_pixel_button("Item")
 	btn_item.pressed.connect(_show_item_menu)
 	main_action_container.add_child(btn_item)
-	
-	var btn_defend = _create_pixel_button("Defender")
-	btn_defend.pressed.connect(_player_choose_defend)
-	main_action_container.add_child(btn_defend)
-	
+	var btn_flee = _create_pixel_button("Fugir")
+	var has_boss := enemy_party.any(func(e):
+		var data: EnemyData = e.get("enemy_data")
+		return data != null and data.is_boss and e.stats.current_hp > 0
+	)
+	btn_flee.disabled = has_boss
+	btn_flee.pressed.connect(_player_choose_flee)
+	main_action_container.add_child(btn_flee)
 	main_action_container.show()
 	action_panel.show()
 	_focus_element(btn_attack)
@@ -237,13 +183,11 @@ func _show_target_selection() -> void:
 	_clear_container(sub_menu_container)
 	var valid_enemies = enemy_party.filter(func(e): return e.stats.current_hp > 0)
 	var first_btn: Button = null
-	
 	for enemy in valid_enemies:
 		var btn = _create_pixel_button(enemy.stats.character_name + " (" + str(enemy.stats.current_hp) + " HP)")
 		btn.pressed.connect(func(): player_choose_attack(enemy))
 		sub_menu_container.add_child(btn)
 		if first_btn == null: first_btn = btn
-		
 	_add_back_button(main_action_container.get_child(0))
 	sub_menu_container.show()
 	sub_menu_panel.show()
@@ -253,7 +197,6 @@ func _show_magic_menu() -> void:
 	_clear_container(sub_menu_container)
 	var spells = GameManager.equipped_spells
 	var first_btn: Button = null
-	
 	if spells.is_empty():
 		var btn_empty = _create_pixel_button("Sem magias")
 		btn_empty.disabled = true
@@ -266,7 +209,6 @@ func _show_magic_menu() -> void:
 			btn.pressed.connect(func(): _on_spell_selected(spell))
 			sub_menu_container.add_child(btn)
 			if first_btn == null: first_btn = btn
-			
 	_add_back_button(main_action_container.get_child(1))
 	sub_menu_container.show()
 	sub_menu_panel.show()
@@ -282,13 +224,11 @@ func _select_spell_target(spell: SpellData) -> void:
 	_clear_container(sub_menu_container)
 	var valid_enemies = enemy_party.filter(func(e): return e.stats.current_hp > 0)
 	var first_btn: Button = null
-	
 	for enemy in valid_enemies:
 		var btn = _create_pixel_button(spell.spell_name + " -> " + enemy.stats.character_name)
 		btn.pressed.connect(func(): _cast_spell(spell, enemy))
 		sub_menu_container.add_child(btn)
 		if first_btn == null: first_btn = btn
-		
 	_add_back_button(sub_menu_container.get_child(0))
 	sub_menu_container.show()
 	_focus_element(first_btn)
@@ -313,7 +253,6 @@ func _cast_spell(spell: SpellData, target: Node) -> void:
 func _show_item_menu() -> void:
 	_clear_container(sub_menu_container)
 	var first_btn: Button = null
-	
 	if GameManager.inventory.is_empty():
 		var btn_empty = _create_pixel_button("Sem itens")
 		btn_empty.disabled = true
@@ -328,7 +267,6 @@ func _show_item_menu() -> void:
 			)
 			sub_menu_container.add_child(btn)
 			if first_btn == null: first_btn = btn
-			
 	_add_back_button(main_action_container.get_child(2))
 	sub_menu_container.show()
 	sub_menu_panel.show()
@@ -340,10 +278,31 @@ func _use_item_in_battle(item: ItemData) -> void:
 		log_msg(msg)
 		end_character_turn()
 
-func _player_choose_defend() -> void:
-	defending_characters.append(current_character)
-	log_msg(current_character.stats.character_name + " assumiu postura defensiva!")
-	end_character_turn()
+func _player_choose_flee() -> void:
+	if current_state != BattleState.PLAYER_TURN:
+		return
+	for enemy in enemy_party:
+		var data: EnemyData = enemy.get("enemy_data")
+		if data and data.is_boss and enemy.stats.current_hp > 0:
+			log_msg("[color=red]Não é possível fugir de uma batalha contra um chefe![/color]")
+			return
+			
+	_hide_all_ui()
+	log_msg(current_character.stats.character_name + " tenta fugir da batalha...")
+	await get_tree().create_timer(0.8).timeout
+	if randf() < 0.5:
+		current_state = BattleState.FLEE
+		log_msg("[color=yellow]Fuga bem-sucedida![/color]")
+		for player in player_party:
+			if "stats" in player and player.stats:
+				GameManager.save_stats_to_game_manager(player.stats)
+		GameManager.defeated_enemy_id = ""
+		await get_tree().create_timer(1.0).timeout
+		SceneTransition.fade_to_battle(GameManager.current_map_scene_path)
+	else:
+		log_msg("[color=red]Não conseguiu escapar![/color]")
+		await get_tree().create_timer(0.8).timeout
+		end_character_turn()
 
 func _add_back_button(return_target: Button = null) -> void:
 	var btn_back = _create_pixel_button("<- Voltar")
@@ -372,7 +331,6 @@ func _style_menu_button(btn: Button, base_text: String) -> void:
 		btn.add_theme_stylebox_override(estado, vazio)
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn.focus_mode = Control.FOCUS_ALL
-
 	var cores := ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]
 	btn.mouse_entered.connect(func():
 		if not btn.disabled:
@@ -456,8 +414,6 @@ func _enemy_cast_spell(spell: SpellData, target: Node) -> void:
 func execute_attack(attacker: Node, defender: Node) -> void:
 	var atk_value = attacker.stats.get_current_attack()
 	var def_value = defender.stats.get_current_defense()
-	if defender in defending_characters:
-		def_value = int(def_value * 1.5) + 5
 	var damage = max(1, atk_value - def_value)
 	log_msg(attacker.stats.character_name + " ataca " + defender.stats.character_name + " causando [color=red]" + str(damage) + " de dano![/color]")
 	await _apply_damage_and_animate(defender, damage)

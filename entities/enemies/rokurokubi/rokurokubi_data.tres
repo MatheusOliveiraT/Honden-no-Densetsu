@@ -1,14 +1,16 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://fm41nsyt126b"]
 
 [ext_resource type="Script" uid="uid://b43urw7ppk1wj" path="res://entities/enemies/enemy_data.gd" id="1_nx1s1"]
+[ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="2_o6xu6"]
 [ext_resource type="SpriteFrames" uid="uid://ngf64j764je" path="res://entities/enemies/rokurokubi/rokurokubi_sprite_frame.tres" id="2_xrg04"]
+[ext_resource type="Resource" uid="uid://v0ulkign6lb2" path="res://resources/spells/choque.tres" id="3_5ievt"]
 [ext_resource type="Script" uid="uid://4wiuat28bu07" path="res://entities/character_stats.gd" id="3_jfyml"]
 
 [sub_resource type="Resource" id="Resource_ovp05"]
 script = ExtResource("3_jfyml")
 character_name = "Rokurokubi"
-max_hp = 50
-max_mp = 20
+max_hp = 30
+max_mp = 10
 speed = 4
 attack = 10
 metadata/_custom_type_script = "uid://4wiuat28bu07"
@@ -18,4 +20,5 @@ script = ExtResource("1_nx1s1")
 enemy_name = "Rokurokubi"
 stats = SubResource("Resource_ovp05")
 sprite_frames = ExtResource("2_xrg04")
+spells = Array[ExtResource("2_o6xu6")]([ExtResource("3_5ievt")])
 metadata/_custom_type_script = "uid://b43urw7ppk1wj"

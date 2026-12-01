@@ -5,4 +5,8 @@
 [resource]
 script = ExtResource("1_qxpig")
 character_name = "Seiji"
+max_hp = 20
+max_mp = 10
+speed = 5
+attack = 10
 metadata/_custom_type_script = "uid://4wiuat28bu07"

@@ -3,15 +3,16 @@
 [ext_resource type="Script" uid="uid://b43urw7ppk1wj" path="res://entities/enemies/enemy_data.gd" id="1_t7783"]
 [ext_resource type="SpriteFrames" uid="uid://da4d7qnfno6r0" path="res://entities/enemies/kappa/kappa_sprite_frames.tres" id="2_10dbu"]
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="2_elkqy"]
+[ext_resource type="Resource" uid="uid://1ngt5lpfiuxw" path="res://resources/spells/veneno.tres" id="3_m15pl"]
 [ext_resource type="Script" uid="uid://4wiuat28bu07" path="res://entities/character_stats.gd" id="3_pffxf"]
 
 [sub_resource type="Resource" id="Resource_t7783"]
 script = ExtResource("3_pffxf")
 character_name = "Kappa"
-max_hp = 20
+max_hp = 15
 max_mp = 10
-speed = 5
-attack = 5
+speed = 2
+attack = 3
 defense = 2
 metadata/_custom_type_script = "uid://4wiuat28bu07"
 
@@ -21,4 +22,5 @@ enemy_name = "Kappa"
 stats = SubResource("Resource_t7783")
 sprite_frames = ExtResource("2_10dbu")
 souls_reward = 2
+spells = Array[ExtResource("2_elkqy")]([ExtResource("3_m15pl")])
 metadata/_custom_type_script = "uid://b43urw7ppk1wj"
