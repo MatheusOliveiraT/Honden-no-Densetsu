@@ -33,6 +33,9 @@ const BATTLE_BACKGROUNDS := {
 @onready var background: Sprite2D = $"../Background"
 
 func _ready() -> void:
+	var intro = preload("res://audio/bgm/battle_intro.ogg")
+	var loop = preload("res://audio/bgm/battle_loop.ogg")
+	AudioManager.play_bgm_with_intro(intro, loop)
 	_apply_background()
 	_hide_all_ui()
 	var success = await _spawn_combatants()
@@ -248,6 +251,7 @@ func _cast_spell(spell: SpellData, target: Node) -> void:
 	if spell.applies_status and "stats" in target and target.stats:
 		target.stats.apply_status(spell.status_type, spell.status_duration, spell.status_potency)
 		log_msg("Efeito de status aplicado a " + target.stats.character_name + "!")
+	AudioManager.play_sfx(spell.audio_file)
 	end_character_turn()
 
 func _show_item_menu() -> void:
@@ -422,6 +426,7 @@ func execute_attack(attacker: Node, defender: Node) -> void:
 func _apply_damage_and_animate(target: Node, damage: int) -> void:
 	target.stats.current_hp = max(0, target.stats.current_hp - damage)
 	_play_combatant_animation(target, "levou_dano")
+	AudioManager.play_sfx(preload("res://audio/sfx/damage.wav"))
 	await get_tree().create_timer(0.6).timeout
 	if target.stats.current_hp <= 0:
 		_play_combatant_animation(target, "levou_dano")
@@ -474,6 +479,7 @@ func check_battle_end() -> bool:
 			if total_earned_souls > 0 or total_earned_coins > 0:
 				GameManager.add_souls(total_earned_souls)
 				GameManager.add_coins(total_earned_coins)
+				AudioManager.play_sfx(preload("res://audio/sfx/win.wav"))
 				log_msg("[color=cyan]+ " + str(total_earned_souls) + " Almas e + " + str(total_earned_coins) + " Moedas![/color]")
 			else:
 				log_msg("[color=yellow]Nenhuma recompensa obtida.[/color]")
@@ -484,7 +490,9 @@ func check_battle_end() -> bool:
 		else:
 			current_state = BattleState.LOSE
 			_hide_all_ui()
+			AudioManager.play_sfx(preload("res://audio/sfx/lose.wav"))
 			log_msg("\n[b][color=red]=== DERROTA! ===[/color][/b]")
+		AudioManager.stop_bgm(1.0)	
 		return true
 	return false
 

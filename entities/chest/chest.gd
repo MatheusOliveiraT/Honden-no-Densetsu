@@ -23,11 +23,11 @@ func _ready() -> void:
 
 func interact(_player: Seiji) -> void:
 	if is_opened:
-		GameManager.show_message_box("O baú já está vazio.")
 		return
 	is_opened = true
 	GameManager.register_defeated_enemy(chest_id)
 	_grant_reward()
+	AudioManager.play_sfx(preload("res://audio/sfx/win.wav"))
 	if animated_sprite and animated_sprite.sprite_frames and animated_sprite.sprite_frames.has_animation("abrir"):
 		animated_sprite.play("abrir")
 

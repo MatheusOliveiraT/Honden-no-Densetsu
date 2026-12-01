@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SpellData" format=3 uid="uid://c43fsy727vaof"]
 
+[ext_resource type="AudioStream" uid="uid://dy8lqd7sn0xwl" path="res://audio/sfx/lentidao.wav" id="1_qkyte"]
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="1_wq6d1"]
 
 [resource]
@@ -10,4 +11,5 @@ description = "Reduz a velocidade do inimigo em 5 durante 3 turnos."
 mp_cost = 3
 type = 3
 status_type = 4
+audio_file = ExtResource("1_qkyte")
 metadata/_custom_type_script = "uid://vmgwjyqbwqi5"

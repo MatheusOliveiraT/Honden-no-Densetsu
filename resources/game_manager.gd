@@ -286,6 +286,7 @@ func save_game(slot_index: int = 1) -> void:
 		file.close()
 		
 func load_game(slot_index: int = 1) -> bool:
+	AudioManager.stop_bgm(1.0)
 	var path = get_save_path(slot_index)
 	if not FileAccess.file_exists(path):
 		show_message_box("[color=red]Slot " + str(slot_index) + " vazio![/color]")

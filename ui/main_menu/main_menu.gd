@@ -13,6 +13,7 @@ const SETTINGS_MENU: PackedScene = preload("res://ui/components/settings_menu/se
 const INTRO_CUTSCENE_PATH: String = "res://cutscenes/intro_cutscene/intro_cutscene.tscn"
 
 func _ready() -> void:
+	AudioManager.play_bgm(preload("res://audio/bgm/sakura_chiptune.mp3"))
 	get_tree().paused = false
 	if slots_panel:
 		slots_panel.require_confirmation = false
@@ -74,6 +75,7 @@ func _connect_buttons() -> void:
 	if btn_quit: btn_quit.pressed.connect(_on_quit_pressed)
 
 func _on_new_game_pressed() -> void:
+	AudioManager.stop_bgm(1.0)
 	GameManager.current_enemy_data = null
 	GameManager.current_enemy_party_data.clear()
 	GameManager.total_souls = 0

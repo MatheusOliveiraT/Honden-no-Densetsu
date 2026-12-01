@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SpellData" format=3 uid="uid://plqx02yqrvxo"]
 
+[ext_resource type="AudioStream" uid="uid://bmbjkttyplix4" path="res://audio/sfx/cura.wav" id="1_42l0x"]
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="1_wumlc"]
 [ext_resource type="Texture2D" uid="uid://dpmpyucs02we2" path="res://sprites-import/cura.png" id="2_prjaf"]
 
@@ -8,4 +9,5 @@ script = ExtResource("1_wumlc")
 description = "Cura 10 de HP imediatamente."
 texture = ExtResource("2_prjaf")
 mp_cost = 5
+audio_file = ExtResource("1_42l0x")
 metadata/_custom_type_script = "uid://vmgwjyqbwqi5"

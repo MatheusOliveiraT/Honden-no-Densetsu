@@ -39,6 +39,7 @@ var art_tween: Tween
 var current_art_path: String = ""
 
 func _ready() -> void:
+	AudioManager.play_bgm(preload("res://audio/bgm/peaceful_village.ogg"), 1.0)
 	get_tree().paused = false
 	dialog_text.bbcode_enabled = true
 	cutscene_art.modulate.a = 0.0
@@ -129,4 +130,5 @@ func _finish_cutscene() -> void:
 		art_tween.kill()
 	if anim_player:
 		anim_player.stop()
+	AudioManager.stop_bgm(1.0)
 	SceneTransition.fade_to_battle(FIRST_LEVEL_PATH)

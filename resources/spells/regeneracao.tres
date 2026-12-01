@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="SpellData" format=3 uid="uid://d04rm5ohuve0d"]
 
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="1_mlgp5"]
+[ext_resource type="AudioStream" uid="uid://bt3gxfsf3ye25" path="res://audio/sfx/regen.wav" id="1_qaowe"]
 
 [resource]
 script = ExtResource("1_mlgp5")
@@ -11,4 +12,5 @@ mp_cost = 5
 type = 2
 applies_status = true
 status_type = 6
+audio_file = ExtResource("1_qaowe")
 metadata/_custom_type_script = "uid://vmgwjyqbwqi5"

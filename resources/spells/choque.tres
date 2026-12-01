@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SpellData" format=3 uid="uid://v0ulkign6lb2"]
 
+[ext_resource type="AudioStream" uid="uid://ivwla6ay4nhe" path="res://audio/sfx/choque.wav" id="1_ksfwm"]
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="1_rjkqk"]
 
 [resource]
@@ -12,4 +13,5 @@ type = 0
 applies_status = true
 status_type = 3
 status_potency = 50
+audio_file = ExtResource("1_ksfwm")
 metadata/_custom_type_script = "uid://vmgwjyqbwqi5"

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SpellData" format=3 uid="uid://bc3q2oe4hd060"]
 
+[ext_resource type="AudioStream" uid="uid://dych7y0l125m3" path="res://audio/sfx/forca.wav" id="1_0u5bo"]
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="1_i5cn2"]
 
 [resource]
@@ -10,4 +11,5 @@ description = "Aumenta o ataque em 5 pontos durante 3 turnos."
 mp_cost = 8
 type = 2
 status_type = 5
+audio_file = ExtResource("1_0u5bo")
 metadata/_custom_type_script = "uid://vmgwjyqbwqi5"

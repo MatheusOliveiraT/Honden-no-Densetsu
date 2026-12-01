@@ -2,6 +2,10 @@ extends Node2D
 class_name GameLevel
 
 @export var level_name: String = "Floresta"
+@export_group("Audio")
+@export var bgm_loop: AudioStream
+@export var bgm_intro: AudioStream
+@export var bgm_fade_duration: float = 0.8
 
 @onready var map_layer: TileMapLayer = $Mapa
 @onready var wall_layer: TileMapLayer = get_node_or_null("pedras")
@@ -11,9 +15,14 @@ func _ready() -> void:
 	GameManager.current_level_name = level_name
 	if not scene_file_path.is_empty():
 		GameManager.current_map_scene_path = scene_file_path
+	_play_level_bgm()
 	var full_bounds := _calculate_combined_bounds()
 	_setup_camera_limits(full_bounds)
 	_create_map_boundaries(full_bounds)
+
+func _play_level_bgm() -> void:
+	if bgm_intro or bgm_loop:
+		AudioManager.play_bgm_with_intro(bgm_intro, bgm_loop, bgm_fade_duration)
 
 func _calculate_combined_bounds() -> Rect2:
 	var tile_size: Vector2 = Vector2(map_layer.tile_set.tile_size)

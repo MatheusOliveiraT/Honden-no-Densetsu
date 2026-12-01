@@ -18,6 +18,8 @@ enum SpellType { DAMAGE, HEAL, BUFF, DEBUFF }
 @export var status_potency: int = 5
 @export var soul_cost: int = 50
 
+@export var audio_file: AudioStream
+
 func get_description() -> String:
 	if description != "":
 		return description
