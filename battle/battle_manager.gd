@@ -238,6 +238,7 @@ func _select_spell_target(spell: SpellData) -> void:
 
 func _cast_spell(spell: SpellData, target: Node) -> void:
 	_hide_all_ui()
+	AudioManager.play_sfx(spell.audio_file)
 	current_character.stats.current_mp -= spell.mp_cost
 	match spell.type:
 		SpellData.SpellType.HEAL:
@@ -251,7 +252,6 @@ func _cast_spell(spell: SpellData, target: Node) -> void:
 	if spell.applies_status and "stats" in target and target.stats:
 		target.stats.apply_status(spell.status_type, spell.status_duration, spell.status_potency)
 		log_msg("Efeito de status aplicado a " + target.stats.character_name + "!")
-	AudioManager.play_sfx(spell.audio_file)
 	end_character_turn()
 
 func _show_item_menu() -> void:
@@ -479,7 +479,7 @@ func check_battle_end() -> bool:
 			if total_earned_souls > 0 or total_earned_coins > 0:
 				GameManager.add_souls(total_earned_souls)
 				GameManager.add_coins(total_earned_coins)
-				AudioManager.play_sfx(preload("res://audio/sfx/win.wav"))
+				AudioManager.play_sfx(preload("res://audio/sfx/win.ogg"))
 				log_msg("[color=cyan]+ " + str(total_earned_souls) + " Almas e + " + str(total_earned_coins) + " Moedas![/color]")
 			else:
 				log_msg("[color=yellow]Nenhuma recompensa obtida.[/color]")

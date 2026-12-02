@@ -141,11 +141,9 @@ func _render_items_list(target_index: int = 0, should_focus: bool = false) -> vo
 	for i in range(items.size()):
 		var item = items[i]
 		var count = GameManager.inventory[item]
-#		var btn = _create_pixel_button(item.item_name + " x" + str(count))
 		var btn: ItemRow = ITEM_ROW_SCENE.instantiate()
 		item_list_container.add_child(btn)
 		btn.setup(item.get_display_name(), item.texture, count) 
-		
 		btn.pressed.connect(func():
 			var player = get_tree().get_first_node_in_group("Players")
 			if player and "stats" in player and player.stats:
@@ -155,7 +153,6 @@ func _render_items_list(target_index: int = 0, should_focus: bool = false) -> vo
 				_update_currencies()
 				_render_items_list(i, true)
 		)
-		#item_list_container.add_child(btn)
 		created_buttons.append(btn)
 	if should_focus:
 		_restore_list_focus(created_buttons, target_index)
@@ -209,6 +206,7 @@ func _use_spell(spell: SpellData) -> void:
 		return
 	stats.current_mp -= spell.mp_cost
 	stats.heal(spell.base_value)
+	AudioManager.play_sfx(preload("res://audio/sfx/cura.ogg"))
 	GameManager.save_stats_to_game_manager(stats)
 	GameManager.show_message_box("Skill utilizada!")
 	_update_player_stats()
@@ -226,11 +224,9 @@ func _render_equip_list(target_index: int = 0, should_focus: bool = false) -> vo
 		var equip: EquipmentData = GameManager.owned_equipments[i]
 		var is_equipped = (GameManager.equipped_weapon == equip or GameManager.equipped_armor == equip)
 		var nome: String = equip.get_display_name()
-
 		var btn: ItemRow = ITEM_ROW_SCENE.instantiate()
 		equip_list_container.add_child(btn)
 		btn.setup(("[E] " if is_equipped else "") + nome, equip.texture, -1, "LV " + str(equip.level))
-
 		btn.pressed.connect(func():
 			var player = get_tree().get_first_node_in_group("Players")
 			if not (player and "stats" in player and player.stats): return
@@ -239,6 +235,7 @@ func _render_equip_list(target_index: int = 0, should_focus: bool = false) -> vo
 					GameManager.unequip_slot(equip.slot, player.stats)
 			else:
 				if await _confirm("Equipar " + nome + "?", btn):
+					AudioManager.play_sfx(preload("res://audio/sfx/equip.mp3"))
 					GameManager.equip_item(equip, player.stats)
 			_render_equip_list(i, true)
 		)

@@ -27,7 +27,7 @@ func interact(_player: Seiji) -> void:
 	is_opened = true
 	GameManager.register_defeated_enemy(chest_id)
 	_grant_reward()
-	AudioManager.play_sfx(preload("res://audio/sfx/win.wav"))
+	AudioManager.play_sfx(preload("res://audio/sfx/chest.mp3"))
 	if animated_sprite and animated_sprite.sprite_frames and animated_sprite.sprite_frames.has_animation("abrir"):
 		animated_sprite.play("abrir")
 

@@ -20,7 +20,7 @@ func get_display_name() -> String:
 
 func use(target_stats: CharacterStats) -> String:
 	var nome := get_display_name()
-	AudioManager.play_sfx(preload("res://audio/sfx/item.wav"))
+	AudioManager.play_sfx(preload("res://audio/sfx/item.mp3"))
 	match type:
 		ItemType.HEAL_HP:
 			target_stats.heal(value)

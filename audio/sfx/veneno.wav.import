@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://bmbjkttyplix4"
-path="res://.godot/imported/cura.wav-420e34216cf0de414718e3ad8255d228.sample"
+uid="uid://dtmnlt8odct7j"
+path="res://.godot/imported/veneno.wav-0bf0cfefbd2c327a3fd6b83e0499a15f.sample"
 
 [deps]
 
-source_file="res://audio/sfx/cura.wav"
-dest_files=["res://.godot/imported/cura.wav-420e34216cf0de414718e3ad8255d228.sample"]
+source_file="res://audio/sfx/veneno.wav"
+dest_files=["res://.godot/imported/veneno.wav-0bf0cfefbd2c327a3fd6b83e0499a15f.sample"]
 
 [params]
 

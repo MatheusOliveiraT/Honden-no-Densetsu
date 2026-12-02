@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SpellData" format=3 uid="uid://1ngt5lpfiuxw"]
 
+[ext_resource type="AudioStream" uid="uid://dtmnlt8odct7j" path="res://audio/sfx/veneno.wav" id="1_6phcj"]
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="1_ve8l2"]
 
 [resource]
@@ -11,4 +12,5 @@ mp_cost = 3
 type = 3
 applies_status = true
 status_potency = 3
+audio_file = ExtResource("1_6phcj")
 metadata/_custom_type_script = "uid://vmgwjyqbwqi5"

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SpellData" format=3 uid="uid://plqx02yqrvxo"]
 
-[ext_resource type="AudioStream" uid="uid://bmbjkttyplix4" path="res://audio/sfx/cura.wav" id="1_42l0x"]
+[ext_resource type="AudioStream" uid="uid://dx5dl8jb0hj7m" path="res://audio/sfx/cura.ogg" id="1_42l0x"]
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="1_wumlc"]
 [ext_resource type="Texture2D" uid="uid://dpmpyucs02we2" path="res://sprites-import/cura.png" id="2_prjaf"]
 
