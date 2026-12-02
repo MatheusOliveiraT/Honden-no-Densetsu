@@ -27,6 +27,10 @@ var current_tab: TabType = TabType.GERAL
 @onready var label_nome_armadura: Label = $Control/CenterContainer/HBoxContainer/esquerda/PainelGeral/VBoxContainer/MarginContainer/INFOarmadura/HBoxContainer2/label_nome_armadura
 @onready var label_lvl_armadura: Label = $Control/CenterContainer/HBoxContainer/esquerda/PainelGeral/VBoxContainer/MarginContainer/INFOarmadura/HBoxContainer2/label_lvl_armadura
 
+@onready var label_ataque: Label = %label_ataque
+@onready var label_defesa: Label = %label_defesa
+@onready var label_velocidade: Label = %label_velocidade
+
 @onready var btn_general: Button = $Control/CenterContainer/HBoxContainer/direita/Menu/INFObotoes/Menu/Geral
 @onready var btn_itens: Button = $Control/CenterContainer/HBoxContainer/direita/Menu/INFObotoes/Menu/Itens
 @onready var btn_skills: Button = $Control/CenterContainer/HBoxContainer/direita/Menu/INFObotoes/Menu/Skills
@@ -143,7 +147,8 @@ func _render_items_list(target_index: int = 0, should_focus: bool = false) -> vo
 		var count = GameManager.inventory[item]
 		var btn: ItemRow = ITEM_ROW_SCENE.instantiate()
 		item_list_container.add_child(btn)
-		btn.setup(item.get_display_name(), item.texture, count) 
+		var desc_item: String = item.get_description() if item.has_method("get_description") else (item.description if "description" in item else "")
+		btn.setup(item.get_display_name(), item.texture, count, "", desc_item)
 		btn.pressed.connect(func():
 			var player = get_tree().get_first_node_in_group("Players")
 			if player and "stats" in player and player.stats:
@@ -230,7 +235,7 @@ func _render_equip_list(target_index: int = 0, should_focus: bool = false) -> vo
 		var nome: String = equip.get_display_name()
 		var btn: ItemRow = ITEM_ROW_SCENE.instantiate()
 		equip_list_container.add_child(btn)
-		btn.setup(("[E] " if is_equipped else "") + nome, equip.texture, -1, "LV " + str(equip.level))
+		btn.setup(("[E] " if is_equipped else "") + nome, equip.texture, -1, "LV " + str(equip.level), _format_equip_desc(equip))
 		btn.pressed.connect(func():
 			var player = get_tree().get_first_node_in_group("Players")
 			if not (player and "stats" in player and player.stats): return
@@ -262,10 +267,15 @@ func _update_player_stats() -> void:
 	elif "player_stats" in GameManager:
 		stats = GameManager.player_stats
 	if stats:
+		stats.equipped_weapon = GameManager.equipped_weapon
+		stats.equipped_armor = GameManager.equipped_armor
 		if label_hp_atual: label_hp_atual.text = str(stats.current_hp)
 		if label_hp_max: label_hp_max.text = str(stats.max_hp)
 		if label_mp_atual: label_mp_atual.text = str(stats.current_mp)
 		if label_mp_max: label_mp_max.text = str(stats.max_mp)
+		if label_ataque: label_ataque.text = _format_stat_with_bonus(stats.attack, stats.get_current_attack())
+		if label_defesa: label_defesa.text = _format_stat_with_bonus(stats.defense, stats.get_current_defense())
+		if label_velocidade: label_velocidade.text = _format_stat_with_bonus(stats.speed, stats.get_current_speed())
 	if label_lvl_arma and label_nome_arma: 
 		if GameManager.equipped_weapon != null:
 			label_nome_arma.text = GameManager.equipped_weapon.get_display_name() + " - LV "
@@ -280,6 +290,14 @@ func _update_player_stats() -> void:
 		else:
 			label_nome_armadura.text = "N/A."
 			label_lvl_armadura.text = ""
+
+func _format_stat_with_bonus(base_val: int, total_val: int) -> String:
+	var bonus := total_val - base_val
+	if bonus > 0:
+		return "%d + %d" % [base_val, bonus]
+	elif bonus < 0:
+		return "%d - %d" % [base_val, abs(bonus)]
+	return str(base_val)
 
 func _update_currencies() -> void:
 	if label_almas:
@@ -327,3 +345,17 @@ func _confirm(text: String, near: Control) -> bool:
 	popup.open(text, near)
 	var yes: bool = await popup.answered
 	return yes
+
+func _format_equip_desc(equip: EquipmentData) -> String:
+	var bonuses: Array[String] = []
+	var atk: int = equip.get_current_attack() if equip.has_method("get_current_attack") else 0
+	var def: int = equip.get_current_defense() if equip.has_method("get_current_defense") else 0
+	if atk > 0:
+		bonuses.append("+%d de ataque" % atk)
+	if def > 0:
+		bonuses.append("+%d de defesa" % def)
+	var base_desc: String = equip.get_description() if equip.has_method("get_description") else (equip.description if "description" in equip else "")
+	if not bonuses.is_empty():
+		var bonus_str := ", ".join(bonuses)
+		return (bonus_str + " - " + base_desc) if base_desc != "" else bonus_str
+	return base_desc

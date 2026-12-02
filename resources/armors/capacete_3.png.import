@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtnuxhtasook6"
-path="res://.godot/imported/icon-seiji.png-03f76f98d566ec457c20439fdb535a5b.ctex"
+uid="uid://cbujejjywk4yw"
+path="res://.godot/imported/capacete_3.png-0922af0fd5cae2c333647db82a9b1a3d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites-import/icon-seiji.png"
-dest_files=["res://.godot/imported/icon-seiji.png-03f76f98d566ec457c20439fdb535a5b.ctex"]
+source_file="res://resources/armors/capacete_3.png"
+dest_files=["res://.godot/imported/capacete_3.png-0922af0fd5cae2c333647db82a9b1a3d.ctex"]
 
 [params]
 

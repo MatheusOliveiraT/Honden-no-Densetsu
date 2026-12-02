@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://pn7n1408nol1"]
 
 [ext_resource type="Script" uid="uid://bqcejka4soj11" path="res://resources/equipment_data.gd" id="1_r2h62"]
+[ext_resource type="Texture2D" uid="uid://cbujejjywk4yw" path="res://resources/armors/capacete_3.png" id="2_nqmf2"]
 
 [resource]
 script = ExtResource("1_r2h62")
 id = "capacete_3"
 item_name = "Capacete de Ouro"
 description = "Um capacete resistente. Ele brilha levemente ao olhar."
+texture = ExtResource("2_nqmf2")
 slot = 1
 base_soul_upgrade_cost = 15
 cost_in_coins = 25

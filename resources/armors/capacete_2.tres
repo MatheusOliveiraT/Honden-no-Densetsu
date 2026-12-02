@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://brq8wj56gm41s"]
 
 [ext_resource type="Script" uid="uid://bqcejka4soj11" path="res://resources/equipment_data.gd" id="1_32lra"]
+[ext_resource type="Texture2D" uid="uid://jhkmg6k0jt2h" path="res://resources/armors/capacete_2.png" id="2_g6vu8"]
 
 [resource]
 script = ExtResource("1_32lra")
 id = "capacete_2"
 item_name = "Capacete de Ferro"
 description = "Um capacete simples que aumenta a defesa."
+texture = ExtResource("2_g6vu8")
 slot = 1
 base_attack_bonus = 3
 base_soul_upgrade_cost = 10

@@ -108,23 +108,15 @@ func equip_item(equip: EquipmentData, stats: CharacterStats) -> void:
 		EquipmentData.EquipmentSlot.ARMOR:
 			equipped_armor = equip
 			stats.equipped_armor = equip
-	show_message_box("[color=green]" + equip.get_display_name() + "[/color] equipado!")
 
 func unequip_slot(slot: EquipmentData.EquipmentSlot, stats: CharacterStats) -> void:
-	var removed: EquipmentData = null
 	match slot:
 		EquipmentData.EquipmentSlot.WEAPON:
-			removed = equipped_weapon
 			equipped_weapon = null
 			stats.equipped_weapon = null
 		EquipmentData.EquipmentSlot.ARMOR:
-			removed = equipped_armor
 			equipped_armor = null
 			stats.equipped_armor = null
-	if removed:
-		show_message_box("[color=green]" + removed.get_display_name() + "[/color] desequipado!")
-	else:
-		show_message_box("Equipamento removido.")
 
 func add_item(item: ItemData, amount: int = 1) -> void:
 	if inventory.has(item):

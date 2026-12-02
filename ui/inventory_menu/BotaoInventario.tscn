@@ -11,6 +11,8 @@
 bg_color = Color(0.28235295, 0.29803923, 0.5803922, 1)
 border_color = Color(0.28235295, 0.29803923, 0.5803922, 1)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0xgho"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_77to7"]
 
 [node name="Button" type="Button" unique_id=628834498]
@@ -20,6 +22,7 @@ offset_bottom = 8.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_lfkbx")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_aui74")
 theme_override_styles/hover = SubResource("StyleBoxFlat_vicex")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_0xgho")
 theme_override_styles/focus = SubResource("StyleBoxFlat_77to7")
 script = ExtResource("1_0xgho")
 
@@ -42,6 +45,7 @@ texture_filter = 1
 custom_minimum_size = Vector2(8, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+size_flags_vertical = 0
 theme_override_font_sizes/font_size = 16
 text = ">"
 
@@ -53,16 +57,18 @@ size_flags_horizontal = 4
 mouse_filter = 2
 texture = ExtResource("2_h8rdq")
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 4
 
 [node name="Textos" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1017739090]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_constants/separation = 0
-alignment = 1
 
-[node name="Nome" type="Label" parent="MarginContainer/HBoxContainer/Textos" unique_id=448785385]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Textos" unique_id=934039566]
+layout_mode = 2
+
+[node name="Nome" type="Label" parent="MarginContainer/HBoxContainer/Textos/HBoxContainer" unique_id=448785385]
 unique_name_in_owner = true
 clip_contents = true
 layout_mode = 2
@@ -71,17 +77,19 @@ theme_override_font_sizes/font_size = 16
 text = "Teste"
 clip_text = true
 
-[node name="Descricao" type="Label" parent="MarginContainer/HBoxContainer/Textos" unique_id=1203412751]
-unique_name_in_owner = true
-visible = false
-clip_contents = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 14
-clip_text = true
-
-[node name="Label" type="Label" parent="MarginContainer/HBoxContainer" unique_id=303915483]
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/Textos/HBoxContainer" unique_id=303915483]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 0
 theme_override_font_sizes/font_size = 16
 text = "99"
 horizontal_alignment = 2
+
+[node name="Descricao" type="Label" parent="MarginContainer/HBoxContainer/Textos" unique_id=1203412751]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(100, 0)
+clip_contents = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3

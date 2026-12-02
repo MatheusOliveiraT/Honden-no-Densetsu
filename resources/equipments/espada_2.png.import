@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxojlu2x582wk"
-path="res://.godot/imported/capacete.png-4ad9fe60a69e9a4d9ca7c9ad8a736841.ctex"
+uid="uid://btsapd7vk8712"
+path="res://.godot/imported/espada_2.png-ee9ea1dd4a397f1a34534952dac71e30.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/armors/capacete.png"
-dest_files=["res://.godot/imported/capacete.png-4ad9fe60a69e9a4d9ca7c9ad8a736841.ctex"]
+source_file="res://resources/equipments/espada_2.png"
+dest_files=["res://.godot/imported/espada_2.png-ee9ea1dd4a397f1a34534952dac71e30.ctex"]
 
 [params]
 

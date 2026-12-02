@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bdl1rqg2kvkpg"]
 
 [ext_resource type="Script" uid="uid://bqcejka4soj11" path="res://resources/equipment_data.gd" id="1_w6khu"]
+[ext_resource type="Texture2D" uid="uid://cefgcu8na7ibk" path="res://resources/equipments/espada_1.png" id="2_udijd"]
 
 [resource]
 script = ExtResource("1_w6khu")
@@ -8,6 +9,7 @@ id = "espada_1"
 item_name = "Espada Antiga"
 display_name = "Espada Antiga"
 description = "Uma espada simpless. Ela parece desgastada."
+texture = ExtResource("2_udijd")
 base_attack_bonus = 1
 base_soul_upgrade_cost = 5
 cost_in_coins = 5
