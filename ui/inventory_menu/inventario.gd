@@ -182,8 +182,11 @@ func _render_skills_list(target_index: int = 0, should_focus: bool = false) -> v
 		# botão direito ou X equipar ou desequipar
 		btn.alt_pressed.connect(func():
 			if is_equipped:
+				AudioManager.play_sfx(preload("res://audio/sfx/removemagic.wav"))
 				GameManager.unequip_spell(spell)
-			elif not GameManager.equip_spell(spell):
+			elif GameManager.equip_spell(spell):
+				AudioManager.play_sfx(preload("res://audio/sfx/addmagic.wav"))
+			else:
 				GameManager.show_message_box("Limite de 4 skills equipadas!")
 			_render_skills_list(i, true)
 		)
