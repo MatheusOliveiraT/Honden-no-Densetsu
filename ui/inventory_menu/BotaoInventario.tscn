@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://eqxux7droxrd"]
 
 [ext_resource type="Script" uid="uid://k5uca2bs4iq2" path="res://ui/inventory_menu/item_inventario.gd" id="1_0xgho"]
-[ext_resource type="Texture2D" uid="uid://r24nwg1tses0" path="res://sprites-import/pocao.png" id="2_h8rdq"]
+[ext_resource type="Texture2D" uid="uid://r24nwg1tses0" path="res://resources/items/pocao.png" id="2_h8rdq"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lfkbx"]
 

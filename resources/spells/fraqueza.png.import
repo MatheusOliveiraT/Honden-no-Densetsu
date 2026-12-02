@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpmpyucs02we2"
-path="res://.godot/imported/cura.png-2a98bf72b97594ef4433ac96beb904de.ctex"
+uid="uid://duwlsmjvji0rb"
+path="res://.godot/imported/fraqueza.png-ea1ec3415f2e0722af342bf5fdb433da.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites-import/cura.png"
-dest_files=["res://.godot/imported/cura.png-2a98bf72b97594ef4433ac96beb904de.ctex"]
+source_file="res://resources/spells/fraqueza.png"
+dest_files=["res://.godot/imported/fraqueza.png-ea1ec3415f2e0722af342bf5fdb433da.ctex"]
 
 [params]
 

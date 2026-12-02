@@ -2,12 +2,14 @@
 
 [ext_resource type="AudioStream" uid="uid://ivwla6ay4nhe" path="res://audio/sfx/choque.wav" id="1_ksfwm"]
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="1_rjkqk"]
+[ext_resource type="Texture2D" uid="uid://b4qoru4tp0fod" path="res://resources/spells/choque.png" id="3_msx0d"]
 
 [resource]
 script = ExtResource("1_rjkqk")
 id = "choque"
 spell_name = "Choque"
 description = "Causa 10 de dano inicial, adicionalmente o inimigo tem 50% de chance de ficar paralizado durante 3 turnos."
+texture = ExtResource("3_msx0d")
 mp_cost = 5
 type = 0
 applies_status = true

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://b3fvalo2bdqaj"]
 
 [ext_resource type="Script" uid="uid://bqcejka4soj11" path="res://resources/equipment_data.gd" id="1_auyp0"]
-[ext_resource type="Texture2D" uid="uid://bxojlu2x582wk" path="res://sprites-import/capacete.png" id="2_r8hh4"]
+[ext_resource type="Texture2D" uid="uid://bxojlu2x582wk" path="res://resources/armors/capacete.png" id="2_r8hh4"]
 
 [resource]
 script = ExtResource("1_auyp0")

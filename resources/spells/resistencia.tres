@@ -2,14 +2,17 @@
 
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="1_3j5tc"]
 [ext_resource type="AudioStream" uid="uid://cmksuj6hvyt5o" path="res://audio/sfx/resistencia.wav" id="1_olgmd"]
+[ext_resource type="Texture2D" uid="uid://bcdg2yygb2vo" path="res://resources/spells/resistencia.png" id="3_vdygq"]
 
 [resource]
 script = ExtResource("1_3j5tc")
 id = "resistencia"
 spell_name = "Resistência"
 description = "Aumenta a defesa em 5 pontos durante 3 turnos."
+texture = ExtResource("3_vdygq")
 mp_cost = 5
 type = 2
+applies_status = true
 status_type = 7
 audio_file = ExtResource("1_olgmd")
 metadata/_custom_type_script = "uid://vmgwjyqbwqi5"

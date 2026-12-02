@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://n2vfxnltxe63"
-path="res://.godot/imported/pocao-mana3.png-420042547364ed35e9195f11c55df9d0.ctex"
+uid="uid://dtml1svqr6yij"
+path="res://.godot/imported/lentidao.png-cfd07c3b3ec46498d1aa144e274a4d0f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites-import/pocao-mana3.png"
-dest_files=["res://.godot/imported/pocao-mana3.png-420042547364ed35e9195f11c55df9d0.ctex"]
+source_file="res://resources/spells/lentidao.png"
+dest_files=["res://.godot/imported/lentidao.png-cfd07c3b3ec46498d1aa144e274a4d0f.ctex"]
 
 [params]
 

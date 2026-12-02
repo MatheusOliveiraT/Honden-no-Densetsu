@@ -149,6 +149,7 @@ func _render_items_list(target_index: int = 0, should_focus: bool = false) -> vo
 			if player and "stats" in player and player.stats:
 				var msg = item.use(player.stats)
 				GameManager.remove_item(item, 1)
+				GameManager.save_stats_to_game_manager(player.stats)
 				GameManager.show_message_box(msg)
 				_update_currencies()
 				_render_items_list(i, true)

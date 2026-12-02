@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c8r5marltn6vx"]
 
 [ext_resource type="Script" uid="uid://cf1kd1r7eqlua" path="res://resources/item_data.gd" id="1_itsex"]
-[ext_resource type="Texture2D" uid="uid://d18coq4r7auqo" path="res://sprites-import/pocao-mana2.png" id="2_2mn5x"]
+[ext_resource type="Texture2D" uid="uid://d18coq4r7auqo" path="res://resources/items/pocao-mana2.png" id="2_2mn5x"]
 
 [resource]
 script = ExtResource("1_itsex")

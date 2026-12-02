@@ -1,6 +1,9 @@
 extends Node
 class_name BattleManager
 
+const SLOTS_PANEL_SCENE: PackedScene = preload("res://ui/components/slots_panel/slots_panel.tscn") # Ajuste para o caminho exato do seu SlotsPanel.tscn
+const MAIN_MENU_PATH: String = "res://ui/main_menu/main_menu.tscn"
+
 enum BattleState { START, TURN_CHECK, PLAYER_TURN, ENEMY_TURN, WIN, LOSE, FLEE }
 var current_state: BattleState = BattleState.START
 
@@ -492,9 +495,54 @@ func check_battle_end() -> bool:
 			_hide_all_ui()
 			AudioManager.play_sfx(preload("res://audio/sfx/lose.wav"))
 			log_msg("\n[b][color=red]=== DERROTA! ===[/color][/b]")
+			AudioManager.stop_bgm(1.0)
+			await get_tree().create_timer(1.2).timeout
+			_show_game_over_options()
+			return true
 		AudioManager.stop_bgm(1.0)	
 		return true
 	return false
+
+func _show_game_over_options() -> void:
+	_clear_container(main_action_container)
+	_clear_container(sub_menu_container)
+	sub_menu_container.hide()
+	sub_menu_panel.hide()
+	var btn_retry := _create_pixel_button("Recomeçar Fase")
+	btn_retry.pressed.connect(func():
+		_hide_all_ui()
+		GameManager.restore_level_checkpoint()
+	)
+	main_action_container.add_child(btn_retry)
+	var btn_load := _create_pixel_button("Carregar Jogo")
+	btn_load.pressed.connect(_open_load_slots_on_defeat)
+	main_action_container.add_child(btn_load)
+	var btn_menu := _create_pixel_button("Menu Principal")
+	btn_menu.pressed.connect(func():
+		_hide_all_ui()
+		GameManager.disable_all_overworld_enemies()
+		SceneTransition.fade_to_battle(MAIN_MENU_PATH)
+	)
+	main_action_container.add_child(btn_menu)
+	main_action_container.show()
+	action_panel.show()
+	_focus_element(btn_retry)
+
+func _open_load_slots_on_defeat() -> void:
+	var slots_panel := SLOTS_PANEL_SCENE.instantiate() as SlotsPanel
+	slots_panel.require_confirmation = false
+	get_tree().root.add_child(slots_panel)
+	slots_panel.slot_selected.connect(func(slot_index: int, _mode: SlotsPanel.SlotMode):
+		slots_panel.queue_free()
+		GameManager.disable_all_overworld_enemies()
+		GameManager.load_game(slot_index)
+	)
+	slots_panel.closed.connect(func():
+		slots_panel.queue_free()
+		if main_action_container.get_child_count() > 1:
+			_focus_element(main_action_container.get_child(1))
+	)
+	slots_panel.open(SlotsPanel.SlotMode.LOAD)
 
 func _clear_container(container: Container) -> void:
 	for child in container.get_children():

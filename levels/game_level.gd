@@ -15,6 +15,8 @@ func _ready() -> void:
 	GameManager.current_level_name = level_name
 	if not scene_file_path.is_empty():
 		GameManager.current_map_scene_path = scene_file_path
+	if not GameManager.returning_from_battle:
+		GameManager.create_level_checkpoint()
 	_play_level_bgm()
 	var full_bounds := _calculate_combined_bounds()
 	_setup_camera_limits(full_bounds)

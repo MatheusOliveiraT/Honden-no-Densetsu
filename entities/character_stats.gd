@@ -19,10 +19,12 @@ class ActiveStatus:
 	var type: StatusType
 	var duration: int
 	var potency: int
-	func _init(_type: StatusType, _duration: int, _potency: int):
+	var skip_first_tick: bool
+	func _init(_type: StatusType, _duration: int, _potency: int, _skip_first: bool = true):
 		type = _type
 		duration = _duration
 		potency = _potency
+		skip_first_tick = _skip_first
 
 var active_statuses: Array[ActiveStatus] = []
 signal status_applied(type: StatusType)
@@ -74,9 +76,12 @@ func process_turn_statuses() -> void:
 				status_ticked.emit(status.type, status.potency)
 			StatusType.SLOW, StatusType.PARALIZE, StatusType.WEAKNESS, StatusType.STRENGTH, StatusType.RESISTANCE:
 				status_ticked.emit(status.type, status.potency)
-		status.duration -= 1
-		if status.duration <= 0:
-			expired_statuses.append(status)
+		if status.skip_first_tick and status.type in [StatusType.STRENGTH, StatusType.WEAKNESS, StatusType.RESISTANCE, StatusType.SLOW]:
+			status.skip_first_tick = false
+		else:
+			status.duration -= 1
+			if status.duration <= 0:
+				expired_statuses.append(status)
 	for status in expired_statuses:
 		active_statuses.erase(status)
 		status_expired.emit(status.type)

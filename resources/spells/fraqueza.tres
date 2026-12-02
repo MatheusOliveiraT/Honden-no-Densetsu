@@ -1,13 +1,16 @@
 [gd_resource type="Resource" script_class="SpellData" format=3 uid="uid://ctoy0mm58tg8h"]
 
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="1_3jxbb"]
+[ext_resource type="Texture2D" uid="uid://duwlsmjvji0rb" path="res://resources/spells/fraqueza.png" id="2_gq08l"]
 
 [resource]
 script = ExtResource("1_3jxbb")
 id = "fraqueza"
 spell_name = "Fraqueza"
 description = "Reduz o ataque do inimigo em 5 durante 3 turnos."
+texture = ExtResource("2_gq08l")
 mp_cost = 3
 type = 3
+applies_status = true
 status_type = 4
 metadata/_custom_type_script = "uid://vmgwjyqbwqi5"

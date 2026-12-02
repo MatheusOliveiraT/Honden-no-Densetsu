@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dnklyeqe7q5lb" path="res://resources/scene_transition/scene_transition.gd" id="1_jiq3i"]
 
 [node name="SceneTransition" type="CanvasLayer" unique_id=1655287654]
+layer = 128
 script = ExtResource("1_jiq3i")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1955238340]

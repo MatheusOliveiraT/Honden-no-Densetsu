@@ -2,12 +2,14 @@
 
 [ext_resource type="AudioStream" uid="uid://dtmnlt8odct7j" path="res://audio/sfx/veneno.wav" id="1_6phcj"]
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="1_ve8l2"]
+[ext_resource type="Texture2D" uid="uid://djjoghdcpdl0r" path="res://resources/spells/veneno.png" id="3_i0j5l"]
 
 [resource]
 script = ExtResource("1_ve8l2")
 id = "veneno"
 spell_name = "Veneno"
 description = "Causa 5 de dano por turno ao alvo, durante 3 turnos."
+texture = ExtResource("3_i0j5l")
 mp_cost = 3
 type = 3
 applies_status = true

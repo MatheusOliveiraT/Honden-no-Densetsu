@@ -48,32 +48,6 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 anti_aliasing = false
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lfkbx"]
-bg_color = Color(0.05882353, 0.05882353, 0.16078432, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aui74"]
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-anti_aliasing = false
-
 [node name="BattleScene" type="Node2D" unique_id=1763208964]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=778205936]
@@ -217,20 +191,20 @@ layout_mode = 2
 text = "50/50"
 horizontal_alignment = 2
 
-[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/Control/HBoxContainer/LogContainer/MarginContainer/VBoxContainer/Status/VBoxContainer/MP" unique_id=1590800589]
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control/HBoxContainer/LogContainer/MarginContainer/VBoxContainer/Status/VBoxContainer/MP" unique_id=1590800589]
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_qld74")
 
-[node name="barra_mp" type="ProgressBar" parent="CanvasLayer/Control/HBoxContainer/LogContainer/MarginContainer/VBoxContainer/Status/VBoxContainer/MP/PanelContainer2" unique_id=2090758157]
+[node name="barra_mp" type="ProgressBar" parent="CanvasLayer/Control/HBoxContainer/LogContainer/MarginContainer/VBoxContainer/Status/VBoxContainer/MP/PanelContainer" unique_id=2011866421]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(60, 2)
 layout_mode = 2
-size_flags_horizontal = 10
-size_flags_vertical = 4
-theme_override_styles/background = SubResource("StyleBoxFlat_lfkbx")
-theme_override_styles/fill = SubResource("StyleBoxFlat_aui74")
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxEmpty_coff1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_trk6d")
+value = 100.0
 show_percentage = false
 
 [node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Control/HBoxContainer/LogContainer/MarginContainer/VBoxContainer" unique_id=563057440]

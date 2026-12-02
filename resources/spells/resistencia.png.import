@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxojlu2x582wk"
-path="res://.godot/imported/capacete.png-f1486907cfe87f1e482e7a25cc672418.ctex"
+uid="uid://bcdg2yygb2vo"
+path="res://.godot/imported/resistencia.png-d4411a2f2eb7cb5e69505fc1ad799f48.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites-import/capacete.png"
-dest_files=["res://.godot/imported/capacete.png-f1486907cfe87f1e482e7a25cc672418.ctex"]
+source_file="res://resources/spells/resistencia.png"
+dest_files=["res://.godot/imported/resistencia.png-d4411a2f2eb7cb5e69505fc1ad799f48.ctex"]
 
 [params]
 

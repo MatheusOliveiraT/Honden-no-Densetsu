@@ -2,12 +2,14 @@
 
 [ext_resource type="AudioStream" uid="uid://bnbdjbv6xvlbh" path="res://audio/sfx/chama.wav" id="1_eigew"]
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="1_r7oka"]
+[ext_resource type="Texture2D" uid="uid://dqgdw14up7g3g" path="res://resources/spells/chama.png" id="3_lgggk"]
 
 [resource]
 script = ExtResource("1_r7oka")
 id = "chama"
 spell_name = "Chama"
 description = "Causa 10 de dano inicial, adicionalmente causando 3 de dano por turno, durante 3 turnos."
+texture = ExtResource("3_lgggk")
 mp_cost = 5
 type = 0
 applies_status = true

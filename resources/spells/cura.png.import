@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://r24nwg1tses0"
-path="res://.godot/imported/pocao.png-fd178d229fbbbd9ebe165247c0dded1f.ctex"
+uid="uid://dpmpyucs02we2"
+path="res://.godot/imported/cura.png-9766d548ecddeb3d7b953bf2068879ba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites-import/pocao.png"
-dest_files=["res://.godot/imported/pocao.png-fd178d229fbbbd9ebe165247c0dded1f.ctex"]
+source_file="res://resources/spells/cura.png"
+dest_files=["res://.godot/imported/cura.png-9766d548ecddeb3d7b953bf2068879ba.ctex"]
 
 [params]
 

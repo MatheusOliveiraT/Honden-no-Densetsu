@@ -31,8 +31,54 @@ var equipped_armor: EquipmentData = null
 
 var is_transitioning: bool = false
 
+var level_checkpoint: Dictionary = {}
+
 func _ready() -> void:
 	_init_default_spells()
+
+func create_level_checkpoint() -> void:
+	level_checkpoint = {
+		"map_scene_path": current_map_scene_path,
+		"level_name": current_level_name,
+		"current_hp": current_hp,
+		"current_mp": current_mp,
+		"total_souls": total_souls,
+		"total_coins": total_coins,
+		"inventory": inventory.duplicate(true),
+		"owned_equipments": owned_equipments.duplicate(),
+		"equipped_weapon": equipped_weapon,
+		"equipped_armor": equipped_armor,
+		"unlocked_spells": unlocked_spells.duplicate(),
+		"equipped_spells": equipped_spells.duplicate(),
+		"defeated_enemies": defeated_enemies.duplicate()
+	}
+
+func restore_level_checkpoint() -> void:
+	if level_checkpoint.is_empty():
+		current_hp = -1
+		current_mp = -1
+		returning_from_battle = false
+		player_map_position = Vector2.ZERO
+		SceneTransition.fade_to_battle(current_map_scene_path)
+		return
+	current_map_scene_path = level_checkpoint["map_scene_path"]
+	current_level_name = level_checkpoint["level_name"]
+	current_hp = level_checkpoint["current_hp"]
+	current_mp = level_checkpoint["current_mp"]
+	total_souls = level_checkpoint["total_souls"]
+	total_coins = level_checkpoint["total_coins"]
+	inventory = level_checkpoint["inventory"].duplicate(true)
+	owned_equipments = level_checkpoint["owned_equipments"].duplicate()
+	equipped_weapon = level_checkpoint["equipped_weapon"]
+	equipped_armor = level_checkpoint["equipped_armor"]
+	unlocked_spells = level_checkpoint["unlocked_spells"].duplicate()
+	equipped_spells = level_checkpoint["equipped_spells"].duplicate()
+	defeated_enemies = level_checkpoint["defeated_enemies"].duplicate()
+	defeated_enemy_id = ""
+	returning_from_battle = false
+	player_map_position = Vector2.ZERO
+	disable_all_overworld_enemies()
+	SceneTransition.fade_to_battle(current_map_scene_path)
 
 func _init_default_spells() -> void:
 	var cura := load("res://resources/spells/cura.tres") as SpellData

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4hpta06pc1wm"
-path="res://.godot/imported/pocao-mana.png-1ad9fea2ef641f7fb0e0fa9e41d434a2.ctex"
+uid="uid://n2vfxnltxe63"
+path="res://.godot/imported/pocao-mana3.png-cb87a33412ee7c6518d624d3b95c732d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites-import/pocao-mana.png"
-dest_files=["res://.godot/imported/pocao-mana.png-1ad9fea2ef641f7fb0e0fa9e41d434a2.ctex"]
+source_file="res://resources/items/pocao-mana3.png"
+dest_files=["res://.godot/imported/pocao-mana3.png-cb87a33412ee7c6518d624d3b95c732d.ctex"]
 
 [params]
 
