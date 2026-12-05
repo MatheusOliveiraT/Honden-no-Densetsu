@@ -7,13 +7,15 @@ class_name ShopUI
 @onready var btn_vender: Button = $VBoxContainer/embaixo/direita/VBoxContainer/botoes/vender
 @onready var btn_conversar: Button = $VBoxContainer/embaixo/direita/VBoxContainer/botoes/Conversar
 @onready var btn_sair: Button = $VBoxContainer/embaixo/direita/VBoxContainer/botoes/Sair
+@onready var scene_area: Control = $VBoxContainer/TextureRect
+@onready var merchant: AnimatedSprite2D = $VBoxContainer/TextureRect/mercante
 
 enum Mode { COINS, SOULS }
 enum State { MAIN_MENU, BUY_LIST, SELL_LIST, TALKING }
 var current_mode: Mode = Mode.COINS
 var current_state: State = State.MAIN_MENU
 var current_tab: int = 0
-var shop_title: String = "Mercador"
+var shop_title: String = "Hifumi - Mercadora"
 
 var stock_items: Array[ItemData] = []
 var stock_equipments: Array[EquipmentData] = []
@@ -21,6 +23,13 @@ var stock_spells: Array[SpellData] = []
 
 var empty_style := StyleBoxEmpty.new()
 var original_texts: Dictionary = {}
+
+const MERCHANT_OFFSET: float = 47.5 
+const TYPE_SPEED: float = 40.0 # caracteres por segundo na fala
+var _talking: bool = false
+var _blinking: bool = false
+var _type_tween: Tween
+var _blink_timer: Timer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -36,6 +45,7 @@ func _ready() -> void:
 	btn_vender.pressed.connect(_on_vender_pressed)
 	btn_conversar.pressed.connect(_on_conversar_pressed)
 	btn_sair.pressed.connect(_close_shop)
+	_setup_merchant()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("menu") or event.is_action_pressed("ui_cancel"):
@@ -71,12 +81,14 @@ func _return_to_main_menu() -> void:
 	btn_comprar.grab_focus()
 
 func _on_comprar_pressed() -> void:
+	_stop_speaking()
 	current_state = State.BUY_LIST
 	dialogue_label.visible = false
 	items_list.visible = true
 	_switch_tab(0)
 
 func _on_vender_pressed() -> void:
+	_stop_speaking()
 	current_state = State.SELL_LIST
 	dialogue_label.visible = false
 	items_list.visible = true
@@ -86,7 +98,8 @@ func _on_conversar_pressed() -> void:
 	current_state = State.TALKING
 	items_list.visible = false
 	dialogue_label.visible = true
-	dialogue_label.text = "teste testando"
+	#dialogue_label.text = "teste testando"
+	_say("teste testando teste testando teste testando teste testando teste testando")
 
 func _switch_tab(tab_idx: int) -> void:
 	current_tab = tab_idx
@@ -102,7 +115,8 @@ func _switch_tab(tab_idx: int) -> void:
 func _refresh_currency() -> void:
 	if current_state == State.MAIN_MENU:
 		var currency_str := ("Moedas: " + str(GameManager.total_coins)) if current_mode == Mode.COINS else ("Almas: " + str(GameManager.total_souls))
-		dialogue_label.text = "* %s\n* O que deseja fazer?\n\n[color=yellow]%s[/color]" % [shop_title, currency_str]
+		#dialogue_label.text = "* %s\n* O que deseja fazer?\n\n[color=yellow]%s[/color]" % [shop_title, currency_str]
+		_say("* %s\n* O que deseja fazer?\n\n[color=yellow]%s[/color]" % [shop_title, currency_str])
 
 func _populate_list() -> void:
 	for child in items_list.get_children():
@@ -253,3 +267,65 @@ func _style_button(btn: Button) -> void:
 func _close_shop() -> void:
 	get_tree().paused = false
 	queue_free()
+	
+func _setup_merchant() -> void:
+	merchant.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	scene_area.resized.connect(_position_merchant)
+	_position_merchant.call_deferred()
+	_update_merchant_anim()
+	_blink_timer = Timer.new() 	# piscadas em intervalos aleatórios
+	_blink_timer.one_shot = true
+	add_child(_blink_timer)
+	_blink_timer.timeout.connect(_on_blink_timer)
+	_blink_timer.start(randf_range(1.5, 4.0))
+ 
+func _position_merchant() -> void:
+	merchant.position = Vector2(scene_area.size.x * 0.5, scene_area.size.y - MERCHANT_OFFSET)
+ 
+func _say(text: String) -> void:
+	if _type_tween and _type_tween.is_valid():
+		_type_tween.kill()
+	dialogue_label.text = text
+	dialogue_label.visible_ratio = 0.0
+	_set_talking(true)
+	var duration: float = maxf(0.3, dialogue_label.get_parsed_text().length() / TYPE_SPEED)
+	_type_tween = create_tween()
+	_type_tween.tween_property(dialogue_label, "visible_ratio", 1.0, duration)
+	_type_tween.finished.connect(_set_talking.bind(false))
+ 
+func _stop_speaking() -> void:
+	if _type_tween and _type_tween.is_valid():
+		_type_tween.kill()
+	dialogue_label.visible_ratio = 1.0
+	_set_talking(false)
+ 
+func _set_talking(value: bool) -> void:
+	_talking = value
+	_update_merchant_anim()
+ 
+func _on_blink_timer() -> void:
+	if _blinking:
+		_blinking = false
+		_update_merchant_anim()
+		_blink_timer.start(randf_range(2.0, 5.0)) # próxima piscada
+	else:
+		_blinking = true
+		_update_merchant_anim()
+		_blink_timer.start(0.14) # duracao
+ 
+func _update_merchant_anim() -> void:
+	var anim: StringName
+	if _talking:
+		anim = &"talk_blink" if _blinking else &"talk"
+	else:
+		anim = &"blink" if _blinking else &"idle"
+	if merchant.sprite_frames == null or not merchant.sprite_frames.has_animation(anim):
+		return
+	if merchant.animation == anim and merchant.is_playing():
+		return
+	var both_talk: bool = (merchant.animation == &"talk" or merchant.animation == &"talk_blink") \
+			and (anim == &"talk" or anim == &"talk_blink")
+	var frame_now: int = merchant.frame
+	merchant.play(anim)
+	if both_talk:
+		merchant.set_frame_and_progress(frame_now, 0.0)
