@@ -1,0 +1,77 @@
+[gd_resource type="TileSet" format=3 uid="uid://jssrr8uiapij"]
+
+[ext_resource type="Texture2D" uid="uid://ccp4p5krtxlih" path="res://sprites-import/madeira-3.png" id="1_8uthg"]
+[ext_resource type="Texture2D" uid="uid://bnk4jpxjqaqa3" path="res://sprites-import/madeira-1.png" id="2_ibiyu"]
+[ext_resource type="Texture2D" uid="uid://b5jdih2nbypmh" path="res://sprites-import/madeira-4.png" id="3_jyo6d"]
+[ext_resource type="Texture2D" uid="uid://doa3lk81lqnlr" path="res://sprites-import/cerca-interna-1.png" id="4_5201o"]
+[ext_resource type="Texture2D" uid="uid://c4gf7r7bto6uu" path="res://sprites-import/almofada-1.png" id="5_1t1ue"]
+[ext_resource type="Texture2D" uid="uid://bkaroxynvrt6c" path="res://sprites-import/almofada-2.png" id="6_jvssm"]
+[ext_resource type="Texture2D" uid="uid://bsdkwmkcwgdxt" path="res://sprites-import/mesa-2.png" id="7_vxm0u"]
+[ext_resource type="Texture2D" uid="uid://c0nfvviwmrbue" path="res://sprites-import/mesa.png" id="8_0gp5n"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_recbf"]
+texture = ExtResource("1_8uthg")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_55gfs"]
+texture = ExtResource("2_ibiyu")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pkqvs"]
+texture = ExtResource("3_jyo6d")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tgeji"]
+texture = ExtResource("4_5201o")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_riiba"]
+texture = ExtResource("5_1t1ue")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -0.43525696, 8, 8, -8, 8, -1.7410336, 2.0021877, 4.526682, -3.395012)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0.52230835, 4.613737, 8, 8, -8, 8, -8, 1.4798775)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 0.9575691, 4.7007885, 2.8727036, -8, -8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(3.1338577, -8, -1.3928261, -4.2655296, -8, 1.1316719, -8, -8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mf5d2"]
+texture = ExtResource("6_jvssm")
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(5.048994, -2.8727036, 8, -5.6583557, 8, 5.6583557, 2.0892372, -0.78346443)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.9173222, -4.5266857, -6.354768, 2.4374447, 0.43525887, -3.1338596, 4.9619427, -8, 5.1360455)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ucsfk"]
+texture = ExtResource("7_vxm0u")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0.34820557, 3.7432194, 8, 3.917324, 8, 8, -3.1338596, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 3.3950138, 1.0446186, 4.613737, 2.0892372, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(5.048994, -0.9575672, -1.7410336, -3.0468063, -1.3928261, -8, 8, -8, 8, 4.78784, 3.1338577, 4.4396324)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 4.9619427, -8, -8, -1.3928261, -8, 2.4374447, -8, 0.69641113, -2.524496, -4.5266857, -0.60936165, -3.1338596, 4.9619427)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_coeir"]
+texture = ExtResource("8_0gp5n")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0.34820557, 3.7432194, 8, 3.917324, 8, 8, -3.1338596, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 3.3950138, 1.0446186, 4.613737, 2.0892372, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(5.048994, -0.9575672, -1.7410336, -3.0468063, -1.3928261, -8, 8, -8, 8, 4.78784, 3.1338577, 4.4396324)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 4.9619427, -8, -8, -1.3928261, -8, 2.4374447, -8, 0.69641113, -2.524496, -4.5266857, -0.60936165, -3.1338596, 4.9619427)
+
+[resource]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_recbf")
+sources/1 = SubResource("TileSetAtlasSource_55gfs")
+sources/2 = SubResource("TileSetAtlasSource_pkqvs")
+sources/3 = SubResource("TileSetAtlasSource_tgeji")
+sources/4 = SubResource("TileSetAtlasSource_riiba")
+sources/5 = SubResource("TileSetAtlasSource_mf5d2")
+sources/6 = SubResource("TileSetAtlasSource_ucsfk")
+sources/7 = SubResource("TileSetAtlasSource_coeir")
