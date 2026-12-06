@@ -20,6 +20,9 @@ var shop_title: String = "Hifumi - Mercadora"
 var stock_items: Array[ItemData] = []
 var stock_equipments: Array[EquipmentData] = []
 var stock_spells: Array[SpellData] = []
+var stage_greeting: String = ""
+var stage_questions: Array[String] = []
+var stage_answers: Array[String] = []
 
 var empty_style := StyleBoxEmpty.new()
 var original_texts: Dictionary = {}
@@ -76,7 +79,11 @@ func _return_to_main_menu() -> void:
 	current_state = State.MAIN_MENU
 	items_list.visible = false
 	dialogue_label.visible = true
-	_refresh_currency()
+	if stage_greeting != "":
+		var currency_str := ("Moedas: " + str(GameManager.total_coins)) if current_mode == Mode.COINS else ("Almas: " + str(GameManager.total_souls))
+		_say("* %s\n\n[color=yellow]%s[/color]" % [stage_greeting, currency_str])
+	else:
+		_refresh_currency()
 	await get_tree().process_frame
 	btn_comprar.grab_focus()
 
@@ -95,12 +102,38 @@ func _on_vender_pressed() -> void:
 	_switch_tab(1)
 
 func _on_conversar_pressed() -> void:
+	_stop_speaking()
 	current_state = State.TALKING
-	items_list.visible = false
-	dialogue_label.visible = true
-	#dialogue_label.text = "teste testando"
-	_say("teste testando teste testando teste testando teste testando teste testando")
-
+	
+	if stage_questions.is_empty():
+		items_list.visible = false
+		dialogue_label.visible = true
+		_say("* Não há muito o que conversar por aqui agora.")
+		return
+	
+	dialogue_label.visible = false
+	items_list.visible = true
+	
+	for child in items_list.get_children():
+		child.queue_free()
+		
+	for i in range(stage_questions.size()):
+		var question: String = stage_questions[i]
+		var answer: String = stage_answers[i] if i < stage_answers.size() else "..."
+		var btn := _create_entry_button(question, "")
+		btn.pressed.connect(func():
+			items_list.visible = false
+			dialogue_label.visible = true
+			_say("* " + answer)
+		)
+		
+	var back_btn := _create_entry_button("Voltar", "")
+	back_btn.pressed.connect(_return_to_main_menu)
+	
+	await get_tree().process_frame
+	if items_list.get_child_count() > 0:
+		(items_list.get_child(0) as Control).grab_focus()
+		
 func _switch_tab(tab_idx: int) -> void:
 	current_tab = tab_idx
 	_populate_list()
@@ -280,8 +313,9 @@ func _setup_merchant() -> void:
 	_blink_timer.start(randf_range(1.5, 4.0))
  
 func _position_merchant() -> void:
-	merchant.position = Vector2(scene_area.size.x * 0.5, scene_area.size.y - MERCHANT_OFFSET)
- 
+	var viewport_size := get_viewport().get_visible_rect().size
+	merchant.position = Vector2(viewport_size.x * 0.5, viewport_size.y * 0.35)
+	
 func _say(text: String) -> void:
 	if _type_tween and _type_tween.is_valid():
 		_type_tween.kill()
@@ -329,3 +363,8 @@ func _update_merchant_anim() -> void:
 	merchant.play(anim)
 	if both_talk:
 		merchant.set_frame_and_progress(frame_now, 0.0)
+		
+func setup_dialogues(greeting: String, questions: Array[String], answers: Array[String]) -> void:
+	stage_greeting = greeting
+	stage_questions = questions
+	stage_answers = answers

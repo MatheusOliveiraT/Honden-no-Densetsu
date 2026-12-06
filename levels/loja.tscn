@@ -13,7 +13,7 @@ size = Vector2(58, 102)
 size = Vector2(85, 52)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8be76"]
-size = Vector2(35, 62)
+size = Vector2(35, 34)
 
 [node name="Loja" type="StaticBody2D" unique_id=659672676]
 
@@ -36,7 +36,14 @@ shape = SubResource("RectangleShape2D_pokca")
 
 [node name="porta" type="Area2D" parent="." unique_id=1397885677]
 script = ExtResource("2_3ate6")
+shop_type = null
+shop_title = null
+items_for_sale = null
+equipments_for_sale = null
+spells_for_sale = null
+greeting_text = null
+dialogue_options = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="porta" unique_id=419493648]
-position = Vector2(0.5, 83)
+position = Vector2(0.5, 69)
 shape = SubResource("RectangleShape2D_8be76")

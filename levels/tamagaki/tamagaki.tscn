@@ -417,6 +417,11 @@ item_data = ExtResource("48_5c5jf")
 [node name="Loja" parent="YSortWorld" unique_id=659672676 instance=ExtResource("46_vkmt2")]
 position = Vector2(-315, -829)
 
+[node name="porta" parent="YSortWorld/Loja" index="4" unique_id=1397885677]
+greeting_text = "Estamos quase lá, Seiji."
+dialogue_questions = Array[String](["Templo", "Futuro", "Ele também era seu avô"])
+dialogue_answers = Array[String](["Sim, aquele é o templo do seu avô. Mesmo daqui, é possível sentir a pura energia da raiva do yokai que se encontra lá dentro. Tenha cuidado.", "Eu não desejaria nada além de continuar cuidando deste templo, se me permitir.", "...Talvez. Mesmo que não fosse meu sangue, eu..."])
+
 [node name="templo" parent="YSortWorld" unique_id=1931516971 instance=ExtResource("53_vkmt2")]
 position = Vector2(200, -1060)
 
@@ -456,3 +461,5 @@ position = Vector2(213.5, -989.5)
 shape = SubResource("RectangleShape2D_boia5")
 
 [connection signal="area_entered" from="ProxLevel" to="." method="_on_prox_level_area_entered"]
+
+[editable path="YSortWorld/Loja"]

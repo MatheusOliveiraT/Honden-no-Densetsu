@@ -50,6 +50,7 @@
 [ext_resource type="PackedScene" uid="uid://be2d4xiuv44o4" path="res://levels/torii_2.tscn" id="47_ohfck"]
 [ext_resource type="PackedScene" uid="uid://ch6aorf60q72" path="res://ui/inventory_menu/inventário.scn" id="47_tpmqm"]
 [ext_resource type="PackedScene" uid="uid://coi1qoem1qibl" path="res://ui/pause_menu/pause_menu.tscn" id="48_dm5o0"]
+[ext_resource type="PackedScene" uid="uid://dd4yty67xckfw" path="res://levels/loja.tscn" id="51_ekgtn"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_wemtx"]
 tile_data = PackedInt32Array(0, 18, 0, 65536, 18, 0, 131072, 18, 0, 196608, 18, 0, 262144, 8, 0, 327680, 9, 1610612736, 393216, 9, 1610612736, 458752, 8, 1610612736, 524288, 18, 0, 589824, 18, 0, 655360, 18, 0, 1, 18, 0, 65537, 18, 0, 131073, 18, 0, 196609, 8, 0, 262145, 6, 0, 327681, 6, 0, 393217, 6, 0, 458753, 6, 0, 524289, 12, 0, 589825, 8, 1610612736, 655361, 18, 0, 2, 18, 0, 65538, 18, 0, 131074, 18, 0, 196610, 9, 0, 262146, 6, 0, 327682, 6, 0, 393218, 6, 0, 458754, 6, 0, 524290, 6, 0, 589826, 9, 805306368, 655362, 18, 0, 3, 18, 0, 65539, 18, 0, 131075, 18, 0, 196611, 9, 0, 262147, 6, 0, 327683, 5, 0, 393219, 6, 0, 458755, 6, 0, 524291, 6, 0, 589827, 6, 0, 655363, 11, 0, 4, 18, 0, 65540, 18, 0, 131076, 8, 0, 196612, 6, 0, 262148, 6, 0, 327684, 6, 0, 393220, 6, 0, 458756, 7, 0, 524292, 6, 0, 589828, 6, 0, 655364, 9, 805306368, 5, 18, 0, 65541, 12, 0, 131077, 6, 0, 196613, 6, 0, 262149, 6, 0, 327685, 6, 0, 393221, 6, 0, 458757, 6, 0, 524293, 6, 0, 589829, 5, 0, 655365, 9, 805306368, 6, 8, 0, 65542, 6, 0, 131078, 7, 0, 196614, 6, 0, 262150, 6, 0, 327686, 5, 0, 393222, 6, 0, 458758, 6, 0, 524294, 6, 0, 589830, 6, 0, 655366, 9, 805306368, 7, 9, 0, 65543, 6, 0, 131079, 6, 0, 196615, 6, 0, 262151, 6, 0, 327687, 6, 0, 393223, 6, 0, 458759, 6, 0, 524295, 6, 0, 589831, 6, 0, 655367, 9, 805306368, 8, 9, 0, 65544, 6, 0, 131080, 6, 0, 196616, 6, 0, 262152, 6, 0, 327688, 6, 0, 393224, 10, 0, 458760, 6, 0, 524296, 6, 0, 589832, 6, 0, 655368, 9, 805306368, 9, 11, 805306368, 65545, 6, 0, 131081, 6, 0, 196617, 6, 0, 262153, 6, 0, 327689, 6, 0, 393225, 6, 0, 458761, 7, 0, 524297, 6, 0, 589833, 6, 0, 655369, 9, 805306368, 10, 18, 0, 65546, 12, 1342177280, 131082, 6, 0, 196618, 5, 0, 262154, 6, 0, 327690, 6, 0, 393226, 6, 0, 458762, 6, 0, 524298, 6, 0, 589834, 6, 0, 655370, 12, 1610612736, 11, 18, 0, 65547, 8, 1342177280, 131083, 6, 0, 196619, 6, 0, 262155, 6, 0, 327691, 6, 0, 393227, 6, 0, 458763, 5, 0, 524299, 6, 0, 589835, 6, 0, 655371, 11, 1610612736, 12, 18, 0, 65548, 18, 0, 131084, 9, 0, 196620, 6, 0, 262156, 6, 0, 327692, 6, 0, 393228, 6, 0, 458764, 6, 0, 524300, 6, 0, 589836, 9, 805306368, 655372, 18, 0, 13, 18, 0, 65549, 18, 0, 131085, 8, 1342177280, 196621, 6, 0, 262157, 6, 0, 327693, 6, 0, 393229, 6, 0, 458765, 6, 0, 524301, 6, 0, 589837, 9, 805306368, 655373, 18, 0, 14, 18, 0, 65550, 18, 0, 131086, 18, 0, 196622, 11, 805306368, 262158, 12, 805306368, 327694, 9, 1342177280, 393230, 9, 1342177280, 458766, 6, 0, 524302, 10, 0, 589838, 12, 1610612736, 655374, 18, 0, 15, 18, 0, 65551, 18, 0, 131087, 18, 0, 196623, 18, 0, 262159, 18, 0, 327695, 18, 0, 393231, 18, 0, 458767, 11, 805306368, 524303, 9, 1342177280, 589839, 8, 805306368, 655375, 18, 0)
@@ -472,9 +473,6 @@ position = Vector2(-63, 91)
 [node name="lanterna25" parent="YSortWorld/lanternas" unique_id=636376517 instance=ExtResource("45_prwtl")]
 position = Vector2(35, 25)
 
-[node name="lanterna26" parent="YSortWorld/lanternas" unique_id=694439588 instance=ExtResource("45_prwtl")]
-position = Vector2(157, -53)
-
 [node name="lanterna27" parent="YSortWorld/lanternas" unique_id=658072321 instance=ExtResource("45_prwtl")]
 position = Vector2(302, -39)
 
@@ -645,6 +643,14 @@ scale = Vector2(0.8, 0.8)
 z_index = 1
 position = Vector2(-516, -841)
 
+[node name="Loja" parent="YSortWorld" unique_id=659672676 instance=ExtResource("51_ekgtn")]
+position = Vector2(216, -63)
+
+[node name="porta" parent="YSortWorld/Loja" index="4" unique_id=1397885677]
+greeting_text = "Olá novamente, jovem mestre."
+dialogue_questions = Array[String](["Como você está aqui?", "Outras pessoas", "Hifumi"])
+dialogue_answers = Array[String](["A loja tem propriedades mágicas, assim como tudo por aqui. De certo modo, pode a considerar móvel: poderei te acompanhar na sua aventura desta maneira.", "Não há mais ninguém além de nós dois aqui. Infelizmente, com a presença dos yokais, este local se tornou inabitável. Mas outrora, já houveram outros morando aqui.", "Eu fiquei porque senti que devia isso ao seu avô, por ter cuidado de mim por todos esses anos."])
+
 [node name="Inventário" parent="." unique_id=1552711463 instance=ExtResource("47_tpmqm")]
 visible = false
 anchors_preset = 0
@@ -664,3 +670,5 @@ target_level_id = 3
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ProxLevel" unique_id=1043558035]
 position = Vector2(4, 37)
 shape = SubResource("RectangleShape2D_fcu5j")
+
+[editable path="YSortWorld/Loja"]
