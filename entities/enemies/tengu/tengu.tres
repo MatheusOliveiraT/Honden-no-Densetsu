@@ -1,0 +1,33 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://d1e561vbu6ib3"]
+
+[ext_resource type="Texture2D" uid="uid://cnue3ivrxxuo4" path="res://entities/enemies/tengu/tengu-2.png" id="1_1q26h"]
+[ext_resource type="Texture2D" uid="uid://cpw0wosaymbt7" path="res://entities/enemies/tengu/tengu-1.png" id="2_hmbhq"]
+[ext_resource type="Texture2D" uid="uid://rivcyck5mvqq" path="res://entities/enemies/tengu/tengu-4.png" id="3_kfsie"]
+
+[resource]
+resource_name = "Tengu"
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1q26h")
+}],
+"loop": 1,
+"name": &"em_batalha",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_hmbhq")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_kfsie")
+}],
+"loop": 1,
+"name": &"levou_dano",
+"speed": 5.0
+}]

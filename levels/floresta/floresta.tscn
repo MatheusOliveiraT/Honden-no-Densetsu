@@ -417,7 +417,7 @@ position = Vector2(-261, -96)
 [node name="porta" parent="YSortWorld/Loja" index="4" unique_id=1397885677]
 greeting_text = "Boas vindas, jovem mestre."
 dialogue_questions = Array[String](["Quem é você?", "Seiji", "Templo", "Yokais", "Suporte"])
-dialogue_answers = Array[String](["Eu? Meu nome é Hifumi. Sou uma sacerdotisa que seu avô acolheu em seu templo, há muito tempo atrás.", "Sim, eu te conheço. Seu avô falava muito sobre você. ", "Ah, sim. A propósito, eu lhe enviei a carta da comunicação do seu falecimento. Eu sinto muito. Ele era um bom homem.", "Após o falecimento do seu avô, com a falta da sua proteção, o templo e o local nos arredores se tornaram infestados por yokais. Tento o meu melhor para exorcizá-los, mas sozinha, não fui capaz de ir até o fim.", "Seu avô ficaria muito agradecido se ajudasse. Mas tome cuidado: no topo da montanha, dentro do templo, tem um yokai especialmente maldoso. Te darei suporte daqui como puder."])
+dialogue_answers = Array[String](["Meu nome é Hifumi. Sou uma sacerdotisa que seu avô acolheu em seu templo, há muito tempo atrás.", "Sim, eu te conheço. Seu avô falava muito sobre você. ", "Ah, sim. Eu lhe enviei a carta da comunicação do seu falecimento. Eu sinto muito. Ele era um bom homem.", "Após o falecimento do seu avô, com a falta da sua proteção, o templo e o local nos arredores se tornaram infestados por yokais. Tento o meu melhor para exorcizá-los, mas sozinha, não fui capaz de ir até o fim.", "Seu avô ficaria muito agradecido se ajudasse. Mas tome cuidado: no topo da montanha, dentro do templo, tem um yokai especialmente maldoso. Te darei suporte daqui como puder."])
 
 [node name="Inventário" parent="." unique_id=1552711463 instance=ExtResource("36_1yph2")]
 visible = false

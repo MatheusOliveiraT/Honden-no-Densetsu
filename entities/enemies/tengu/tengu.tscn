@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://fgol5q5usi43"]
+
+[ext_resource type="Script" uid="uid://b4mtl0cfxj2px" path="res://entities/enemies/enemy_overworld.gd" id="1_5x4v0"]
+[ext_resource type="Resource" uid="uid://dvjmsour1h3if" path="res://entities/enemies/tengu/tengu_data.tres" id="2_rv6np"]
+[ext_resource type="SpriteFrames" uid="uid://d1e561vbu6ib3" path="res://entities/enemies/tengu/tengu.tres" id="3_o8htu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aui74"]
+size = Vector2(29, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lfkbx"]
+size = Vector2(41, 68)
+
+[node name="Tengu" type="CharacterBody2D" unique_id=321095414 groups=["Enemies"]]
+y_sort_enabled = true
+script = ExtResource("1_5x4v0")
+enemy_id = "tengu"
+enemy_data = ExtResource("2_rv6np")
+speed = 0.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1126419162]
+sprite_frames = ExtResource("3_o8htu")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=277538295]
+position = Vector2(-0.5, 4)
+shape = SubResource("RectangleShape2D_aui74")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=123766540]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=739487936]
+position = Vector2(-0.5, 4)
+shape = SubResource("RectangleShape2D_lfkbx")

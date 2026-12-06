@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpw0wosaymbt7"
-path="res://.godot/imported/tengu-1.png-6ab7265d2e6feb51be550a8828d95beb.ctex"
+uid="uid://rivcyck5mvqq"
+path="res://.godot/imported/tengu-4.png-c23a09f9e416830bebaa23c58a1c2900.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites-import/tengu-1.png"
-dest_files=["res://.godot/imported/tengu-1.png-6ab7265d2e6feb51be550a8828d95beb.ctex"]
+source_file="res://entities/enemies/tengu/tengu-4.png"
+dest_files=["res://.godot/imported/tengu-4.png-c23a09f9e416830bebaa23c58a1c2900.ctex"]
 
 [params]
 

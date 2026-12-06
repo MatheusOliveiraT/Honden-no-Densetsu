@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://dvjmsour1h3if"]
+
+[ext_resource type="Script" uid="uid://b43urw7ppk1wj" path="res://entities/enemies/enemy_data.gd" id="1_77udj"]
+[ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="2_jldb3"]
+[ext_resource type="SpriteFrames" uid="uid://d1e561vbu6ib3" path="res://entities/enemies/tengu/tengu.tres" id="3_jldb3"]
+[ext_resource type="Script" uid="uid://4wiuat28bu07" path="res://entities/character_stats.gd" id="4_lhdjy"]
+
+[sub_resource type="Resource" id="Resource_lhdjy"]
+script = ExtResource("4_lhdjy")
+character_name = "Tengu"
+metadata/_custom_type_script = "uid://4wiuat28bu07"
+
+[resource]
+script = ExtResource("1_77udj")
+enemy_name = "Tengu"
+stats = SubResource("Resource_lhdjy")
+sprite_frames = ExtResource("3_jldb3")
+souls_reward = 100
+coins_reward = 100
+is_boss = true
+metadata/_custom_type_script = "uid://b43urw7ppk1wj"

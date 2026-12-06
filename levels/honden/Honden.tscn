@@ -38,6 +38,7 @@
 [ext_resource type="Texture2D" uid="uid://c0nfvviwmrbue" path="res://sprites-import/mesa.png" id="36_5ekj3"]
 [ext_resource type="Texture2D" uid="uid://bxnvj58cj5ee5" path="res://sprites-import/chao-4.png" id="36_pitnn"]
 [ext_resource type="TileSet" uid="uid://jssrr8uiapij" path="res://levels/honden/almofada.tres" id="37_570gk"]
+[ext_resource type="PackedScene" uid="uid://fgol5q5usi43" path="res://entities/enemies/tengu/tengu.tscn" id="41_hhvut"]
 [ext_resource type="PackedScene" uid="uid://0dshrkugbvwf" path="res://entities/seiji/seiji.tscn" id="43_sgwg2"]
 [ext_resource type="PackedScene" uid="uid://bfg3liaw2brcl" path="res://entities/enemies/tsuchinoko/tsuchinoko.tscn" id="44_eww2y"]
 [ext_resource type="PackedScene" uid="uid://ligldrqm0dvd" path="res://entities/chest/chest.tscn" id="46_sh0r2"]
@@ -407,6 +408,9 @@ y_sort_enabled = true
 position = Vector2(287, 133)
 enemy_id = "tsuchinoko_fase4_00"
 speed = 125.0
+
+[node name="Tengu" parent="YSortWorld/Inimigos" unique_id=321095414 instance=ExtResource("41_hhvut")]
+position = Vector2(180, -1215)
 
 [node name="baus" type="Node2D" parent="YSortWorld" unique_id=1544237962]
 y_sort_enabled = true

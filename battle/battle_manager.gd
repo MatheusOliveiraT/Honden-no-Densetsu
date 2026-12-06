@@ -31,6 +31,7 @@ const BATTLE_BACKGROUNDS := {
 	"res://levels/escadas/escadas.tscn": "res://battle/backgrounds/escadas.png",
 	"res://levels/sandou/sandou.tscn": "res://battle/backgrounds/sandou.png",
 	"res://levels/tamagaki/tamagaki.tscn": "res://battle/backgrounds/tamagaki.png",
+	"res://levels/honden/Honden.tscn": "res://battle/backgrounds/honden.png",
 }
 
 @onready var background: Sprite2D = $"../Background"
