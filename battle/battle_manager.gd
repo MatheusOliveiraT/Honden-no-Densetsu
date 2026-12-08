@@ -36,6 +36,9 @@ const BATTLE_BACKGROUNDS := {
 
 @onready var background: Sprite2D = $"../Background"
 
+const ENDING_CUTSCENE_PATH: String = "res://cutscenes/ending_cutscene/ending_cutscene.tscn"
+const ENDING_ENEMY_ID: String = "tengu"
+
 func _ready() -> void:
 	var intro = preload("res://audio/bgm/battle_intro.ogg")
 	var loop = preload("res://audio/bgm/battle_loop.ogg")
@@ -489,8 +492,12 @@ func check_battle_end() -> bool:
 				log_msg("[color=yellow]Nenhuma recompensa obtida.[/color]")
 			if GameManager.defeated_enemy_id != "":
 				GameManager.register_defeated_enemy(GameManager.defeated_enemy_id)
-			await get_tree().create_timer(1.5).timeout
-			SceneTransition.fade_to_battle(GameManager.current_map_scene_path)
+				var defeated_id: String = GameManager.defeated_enemy_id
+				await get_tree().create_timer(1.5).timeout
+				if defeated_id == ENDING_ENEMY_ID:
+					SceneTransition.fade_to_battle(ENDING_CUTSCENE_PATH)
+				else:
+					SceneTransition.fade_to_battle(GameManager.current_map_scene_path)
 		else:
 			current_state = BattleState.LOSE
 			_hide_all_ui()

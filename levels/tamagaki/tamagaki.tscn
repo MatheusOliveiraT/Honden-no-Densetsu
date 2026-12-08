@@ -453,8 +453,8 @@ shape = SubResource("RectangleShape2D_aha6l")
 [node name="ProxLevel" type="Area2D" parent="." unique_id=425556349]
 position = Vector2(-11, 0)
 script = ExtResource("42_htp53")
-next_scene_path = "uid://2dlj6vtjlaef"
-target_level_id = 4
+next_scene_path = "uid://b8rn51upifvki"
+target_level_id = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ProxLevel" unique_id=1977653269]
 position = Vector2(213.5, -989.5)
