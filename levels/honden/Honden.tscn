@@ -353,7 +353,7 @@ size = Vector2(87, 47)
 
 [node name="Honden" type="Node2D" unique_id=262577094]
 script = ExtResource("1_femp0")
-level_name = "Tamagaki"
+level_name = "Honden"
 bgm_loop = ExtResource("2_8ldnk")
 
 [node name="Mapa" type="TileMapLayer" parent="." unique_id=594151574]
@@ -416,7 +416,7 @@ y_sort_enabled = true
 
 [node name="Tsuchinoko00" parent="YSortWorld/Inimigos" unique_id=1797316529 instance=ExtResource("44_eww2y")]
 position = Vector2(287, 133)
-enemy_id = "tsuchinoko_fase4_00"
+enemy_id = "tsuchinoko_fase5_00"
 speed = 125.0
 
 [node name="Tengu" parent="YSortWorld/Inimigos" unique_id=321095414 instance=ExtResource("41_hhvut")]

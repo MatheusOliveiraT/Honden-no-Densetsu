@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b43urw7ppk1wj" path="res://entities/enemies/enemy_data.gd" id="1_77udj"]
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="2_jldb3"]
+[ext_resource type="Resource" uid="uid://b4uvmapx8ajji" path="res://resources/spells/chama.tres" id="3_dt0rh"]
 [ext_resource type="SpriteFrames" uid="uid://d1e561vbu6ib3" path="res://entities/enemies/tengu/tengu.tres" id="3_jldb3"]
 [ext_resource type="Script" uid="uid://4wiuat28bu07" path="res://entities/character_stats.gd" id="4_lhdjy"]
 
@@ -17,5 +18,6 @@ stats = SubResource("Resource_lhdjy")
 sprite_frames = ExtResource("3_jldb3")
 souls_reward = 100
 coins_reward = 100
+spells = Array[ExtResource("2_jldb3")]([ExtResource("3_dt0rh")])
 is_boss = true
 metadata/_custom_type_script = "uid://b43urw7ppk1wj"

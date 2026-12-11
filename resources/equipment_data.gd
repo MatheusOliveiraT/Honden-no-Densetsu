@@ -28,10 +28,10 @@ func get_display_name() -> String:
 	return display_name if display_name != "" else item_name
 
 func get_current_attack() -> int:
-	return base_attack_bonus + ((level - 1) * 3)
+	return base_attack_bonus + ((level - 1) * 3) if slot == EquipmentSlot.WEAPON else 0
 
 func get_current_defense() -> int:
-	return base_defense_bonus + ((level - 1) * 2)
+	return base_defense_bonus + ((level - 1) * 2) if slot == EquipmentSlot.ARMOR else 0
 
 func get_current_speed() -> int:
 	return base_speed_bonus + (level - 1)

@@ -8,6 +8,7 @@ enum BattleState { START, TURN_CHECK, PLAYER_TURN, ENEMY_TURN, WIN, LOSE, FLEE }
 var current_state: BattleState = BattleState.START
 
 var turn_queue: Array[Node] = []
+var pending_player_action: Dictionary = {}
 var current_character: Node = null
 
 @export var player_scene: PackedScene
@@ -79,7 +80,9 @@ func _spawn_combatants() -> bool:
 		enemy_instance.add_child(sprite)
 		if data.stats:
 			enemy_instance.stats = data.stats.duplicate()
-		enemy_instance.set("enemy_data", data)
+		enemy_instance.set_meta("enemy_data", data)
+		if "enemy_data" in enemy_instance:
+			enemy_instance.enemy_data = data
 		enemy_party.append(enemy_instance)
 		enemy_instance.add_to_group("Enemies")
 		get_parent().add_child.call_deferred(enemy_instance)
@@ -100,6 +103,15 @@ func _spawn_combatants() -> bool:
 				enemy_party[i].global_position = (enemy_spawns[0].global_position + Vector2(i * 32, 0)).round()
 	return true
 
+func _get_enemy_data(enemy: Node) -> EnemyData:
+	if not is_instance_valid(enemy):
+		return null
+	if enemy.has_meta("enemy_data"):
+		return enemy.get_meta("enemy_data") as EnemyData
+	if "enemy_data" in enemy:
+		return enemy.get("enemy_data") as EnemyData
+	return null
+
 func log_msg(text: String) -> void:
 	if log_label:
 		log_label.append_text(text + "\n")
@@ -119,9 +131,55 @@ func start_battle() -> void:
 	for enemy in enemy_party:
 		if "stats" in enemy and enemy.stats: 
 			enemy.stats.initialize()
-	generate_turn_queue()
+	_start_round()
+
+func _start_round() -> void:
+	_hide_all_ui()
+	if await check_battle_end():
+		return
+	pending_player_action.clear()
+	var alive_players := player_party.filter(func(p): return p.stats and p.stats.current_hp > 0)
+	if alive_players.is_empty():
+		await check_battle_end()
+		return
+	current_character = alive_players[0]
+	current_state = BattleState.PLAYER_TURN
+	enable_player_ui()
+
+func _queue_player_action(action: Dictionary) -> void:
+	if current_state != BattleState.PLAYER_TURN:
+		return
+	pending_player_action = action
+	_hide_all_ui()
+	await _resolve_round()
+
+func _resolve_round() -> void:
 	current_state = BattleState.TURN_CHECK
-	process_next_turn()
+	generate_turn_queue()
+	while not turn_queue.is_empty():
+		current_character = turn_queue.pop_front()
+		if not is_instance_valid(current_character) or current_character.stats.current_hp <= 0:
+			continue
+		log_msg("\n--- Vez de: " + current_character.stats.character_name + " ---")
+		current_character.stats.process_turn_statuses()
+		if current_character.stats.current_hp <= 0:
+			log_msg(current_character.stats.character_name + " sucumbiu aos efeitos de status.")
+			_play_combatant_animation(current_character, "derrotado")
+			if await check_battle_end():
+				return
+			continue
+		if not current_character.stats.can_take_action():
+			log_msg(current_character.stats.character_name + " está paralisado e perdeu o turno!")
+			await get_tree().create_timer(1.0).timeout
+			continue
+		if current_character in player_party:
+			await _execute_queued_player_action()
+		else:
+			current_state = BattleState.ENEMY_TURN
+			await execute_enemy_ai()
+		if current_state == BattleState.FLEE or await check_battle_end():
+			return
+	_start_round()
 
 func generate_turn_queue() -> void:
 	turn_queue.clear()
@@ -179,7 +237,7 @@ func enable_player_ui() -> void:
 	main_action_container.add_child(btn_item)
 	var btn_flee = _create_pixel_button("Fugir")
 	var has_boss := enemy_party.any(func(e):
-		var data: EnemyData = e.get("enemy_data")
+		var data := _get_enemy_data(e)
 		return data != null and data.is_boss and e.stats.current_hp > 0
 	)
 	btn_flee.disabled = has_boss
@@ -243,24 +301,6 @@ func _select_spell_target(spell: SpellData) -> void:
 	sub_menu_container.show()
 	_focus_element(first_btn)
 
-func _cast_spell(spell: SpellData, target: Node) -> void:
-	_hide_all_ui()
-	AudioManager.play_sfx(spell.audio_file)
-	current_character.stats.current_mp -= spell.mp_cost
-	match spell.type:
-		SpellData.SpellType.HEAL:
-			target.stats.heal(spell.base_value)
-			log_msg(current_character.stats.character_name + " usou " + spell.spell_name + " e recuperou " + str(spell.base_value) + " HP!")
-		SpellData.SpellType.DAMAGE:
-			log_msg(current_character.stats.character_name + " usou " + spell.spell_name + " em " + target.stats.character_name + "!")
-			await _apply_damage_and_animate(target, spell.base_value)
-		SpellData.SpellType.BUFF, SpellData.SpellType.DEBUFF:
-			log_msg(current_character.stats.character_name + " usou " + spell.spell_name + " em " + target.stats.character_name + "!")
-	if spell.applies_status and "stats" in target and target.stats:
-		target.stats.apply_status(spell.status_type, spell.status_duration, spell.status_potency)
-		log_msg("Efeito de status aplicado a " + target.stats.character_name + "!")
-	end_character_turn()
-
 func _show_item_menu() -> void:
 	_clear_container(sub_menu_container)
 	var first_btn: Button = null
@@ -283,37 +323,109 @@ func _show_item_menu() -> void:
 	sub_menu_panel.show()
 	_focus_element(first_btn)
 
+func player_choose_attack(target: Node) -> void:
+	_queue_player_action({ "type": "attack", "target": target })
+
+func _cast_spell(spell: SpellData, target: Node) -> void:
+	_queue_player_action({ "type": "spell", "spell": spell, "target": target })
+
 func _use_item_in_battle(item: ItemData) -> void:
-	if GameManager.remove_item(item, 1):
-		var msg = item.use(current_character.stats)
-		log_msg(msg)
-		end_character_turn()
+	_queue_player_action({ "type": "item", "item": item })
 
 func _player_choose_flee() -> void:
 	if current_state != BattleState.PLAYER_TURN:
 		return
 	for enemy in enemy_party:
-		var data: EnemyData = enemy.get("enemy_data")
+		var data := _get_enemy_data(enemy)
 		if data and data.is_boss and enemy.stats.current_hp > 0:
 			log_msg("[color=red]Não é possível fugir de uma batalha contra um chefe![/color]")
 			return
-			
-	_hide_all_ui()
-	log_msg(current_character.stats.character_name + " tenta fugir da batalha...")
-	await get_tree().create_timer(0.8).timeout
-	if randf() < 0.5:
-		current_state = BattleState.FLEE
-		log_msg("[color=yellow]Fuga bem-sucedida![/color]")
-		for player in player_party:
-			if "stats" in player and player.stats:
-				GameManager.save_stats_to_game_manager(player.stats)
-		GameManager.defeated_enemy_id = ""
-		await get_tree().create_timer(1.0).timeout
-		SceneTransition.fade_to_battle(GameManager.current_map_scene_path)
-	else:
-		log_msg("[color=red]Não conseguiu escapar![/color]")
-		await get_tree().create_timer(0.8).timeout
-		end_character_turn()
+	_queue_player_action({ "type": "flee" })
+
+func _execute_queued_player_action() -> void:
+	var action_type: String = pending_player_action.get("type", "")
+	match action_type:
+		"attack":
+			var target: Node = pending_player_action.get("target")
+			if not is_instance_valid(target) or target.stats.current_hp <= 0:
+				var alive_enemies := enemy_party.filter(func(e): return e.stats.current_hp > 0)
+				if alive_enemies.is_empty():
+					return
+				target = alive_enemies[0]
+			await execute_attack(current_character, target)
+		"spell":
+			var spell: SpellData = pending_player_action.get("spell")
+			var target: Node = pending_player_action.get("target")
+			if spell.audio_file:
+				AudioManager.play_sfx(spell.audio_file)
+			current_character.stats.current_mp -= spell.mp_cost
+			match spell.type:
+				SpellData.SpellType.HEAL:
+					target.stats.heal(spell.base_value)
+					log_msg(current_character.stats.character_name + " usou " + spell.spell_name + " e recuperou " + str(spell.base_value) + " HP!")
+				SpellData.SpellType.DAMAGE:
+					if not is_instance_valid(target) or target.stats.current_hp <= 0:
+						var alive_enemies := enemy_party.filter(func(e): return e.stats.current_hp > 0)
+						if alive_enemies.is_empty():
+							return
+						target = alive_enemies[0]
+					log_msg(current_character.stats.character_name + " usou " + spell.spell_name + " em " + target.stats.character_name + "!")
+					await _apply_damage_and_animate(target, spell.base_value)
+				SpellData.SpellType.BUFF, SpellData.SpellType.DEBUFF:
+					log_msg(current_character.stats.character_name + " usou " + spell.spell_name + " em " + target.stats.character_name + "!")
+			if spell.applies_status and is_instance_valid(target) and "stats" in target and target.stats:
+				target.stats.apply_status(spell.status_type, spell.status_duration, spell.status_potency)
+				log_msg("Efeito de status aplicado a " + target.stats.character_name + "!")
+		"item":
+			var item: ItemData = pending_player_action.get("item")
+			if GameManager.remove_item(item, 1):
+				var msg = item.use(current_character.stats)
+				log_msg(msg)
+		"flee":
+			log_msg(current_character.stats.character_name + " tenta fugir da batalha...")
+			await get_tree().create_timer(0.8).timeout
+			if randf() < 0.5:
+				current_state = BattleState.FLEE
+				log_msg("[color=yellow]Fuga bem-sucedida![/color]")
+				for player in player_party:
+					if "stats" in player and player.stats:
+						GameManager.save_stats_to_game_manager(player.stats)
+				GameManager.defeated_enemy_id = ""
+				await get_tree().create_timer(1.0).timeout
+				SceneTransition.fade_to_battle(GameManager.current_map_scene_path)
+			else:
+				log_msg("[color=red]Não conseguiu escapar![/color]")
+				await get_tree().create_timer(0.8).timeout
+
+func execute_enemy_ai() -> void:
+	await get_tree().create_timer(1.0).timeout
+	var valid_player_targets = player_party.filter(func(p): return p.stats.current_hp > 0)
+	if valid_player_targets.is_empty():
+		return
+	var player_target = valid_player_targets.pick_random()
+	var enemy_data := _get_enemy_data(current_character)
+	var spells: Array[SpellData] = []
+	if enemy_data and not enemy_data.spells.is_empty():
+		spells = enemy_data.spells
+	var heal_spells = spells.filter(func(s): return s != null and s.type == SpellData.SpellType.HEAL and current_character.stats.current_mp >= s.mp_cost)
+	var offensive_spells = spells.filter(func(s): return s != null and s.type != SpellData.SpellType.HEAL and current_character.stats.current_mp >= s.mp_cost)
+	if not heal_spells.is_empty():
+		var injured_allies = enemy_party.filter(
+			func(e): return e.stats.current_hp > 0 and (float(e.stats.current_hp) / float(e.stats.max_hp)) < 0.5
+		)
+		if not injured_allies.is_empty():
+			injured_allies.sort_custom(
+				func(a, b): return (float(a.stats.current_hp) / a.stats.max_hp) < (float(b.stats.current_hp) / b.stats.max_hp)
+			)
+			var target_to_heal = injured_allies[0]
+			var chosen_heal_spell = heal_spells.pick_random()
+			await _enemy_cast_spell(chosen_heal_spell, target_to_heal)
+			return
+	if not offensive_spells.is_empty() and randf() < 0.5:
+		var chosen_offensive_spell = offensive_spells.pick_random()
+		await _enemy_cast_spell(chosen_offensive_spell, player_target)
+		return
+	await execute_attack(current_character, player_target)
 
 func _add_back_button(return_target: Button = null) -> void:
 	var btn_back = _create_pixel_button("<- Voltar")
@@ -338,8 +450,9 @@ func _create_pixel_button(btn_text: String) -> Button:
 
 func _style_menu_button(btn: Button, base_text: String) -> void:
 	var vazio := StyleBoxEmpty.new()
-	for estado in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
+	for estado in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
 		btn.add_theme_stylebox_override(estado, vazio)
+	btn.add_theme_color_override("font_disabled_color", Color(0.12, 0.12, 0.16))
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn.focus_mode = Control.FOCUS_ALL
 	var cores := ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]
@@ -363,53 +476,14 @@ func _focus_element(btn: Button) -> void:
 	if is_instance_valid(btn) and not btn.disabled:
 		btn.grab_focus()
 
-func player_choose_attack(target: Node) -> void:
-	if current_state != BattleState.PLAYER_TURN: return
-	_hide_all_ui()
-	await execute_attack(current_character, target)
-	end_character_turn()
-
-func execute_enemy_ai() -> void:
-	await get_tree().create_timer(1.0).timeout
-	var valid_player_targets = player_party.filter(func(p): return p.stats.current_hp > 0)
-	if valid_player_targets.is_empty():
-		end_character_turn()
-		return
-	var player_target = valid_player_targets.pick_random()
-	var enemy_data: EnemyData = current_character.get("enemy_data")
-	var spells: Array[SpellData] = []
-	if enemy_data and not enemy_data.spells.is_empty():
-		spells = enemy_data.spells
-	var heal_spells = spells.filter(func(s): return s.type == SpellData.SpellType.HEAL and current_character.stats.current_mp >= s.mp_cost)
-	var offensive_spells = spells.filter(func(s): return s.type != SpellData.SpellType.HEAL and current_character.stats.current_mp >= s.mp_cost)
-	if not heal_spells.is_empty():
-		var injured_allies = enemy_party.filter(
-			func(e): return e.stats.current_hp > 0 and (float(e.stats.current_hp) / float(e.stats.max_hp)) < 0.5
-		)
-		if not injured_allies.is_empty():
-			injured_allies.sort_custom(
-				func(a, b): return (float(a.stats.current_hp) / a.stats.max_hp) < (float(b.stats.current_hp) / b.stats.max_hp)
-			)
-			var target_to_heal = injured_allies[0]
-			var chosen_heal_spell = heal_spells.pick_random()
-			await _enemy_cast_spell(chosen_heal_spell, target_to_heal)
-			end_character_turn()
-			return
-	if not offensive_spells.is_empty() and randf() < 0.5:
-		var chosen_offensive_spell = offensive_spells.pick_random()
-		await _enemy_cast_spell(chosen_offensive_spell, player_target)
-		end_character_turn()
-		return
-	await execute_attack(current_character, player_target)
-	end_character_turn()
-	
 func _enemy_cast_spell(spell: SpellData, target: Node) -> void:
+	if spell.audio_file:
+		AudioManager.play_sfx(spell.audio_file)
 	current_character.stats.current_mp -= spell.mp_cost
 	match spell.type:
 		SpellData.SpellType.HEAL:
-			var ally_target = enemy_party.filter(func(e): return e.stats.current_hp > 0).pick_random()
-			ally_target.stats.heal(spell.base_value)
-			log_msg(current_character.stats.character_name + " usou [color=magenta]" + spell.spell_name + "[/color] em " + ally_target.stats.character_name + "!")
+			target.stats.heal(spell.base_value)
+			log_msg(current_character.stats.character_name + " usou [color=magenta]" + spell.spell_name + "[/color] em " + target.stats.character_name + "!")
 		SpellData.SpellType.DAMAGE:
 			log_msg(current_character.stats.character_name + " usou [color=magenta]" + spell.spell_name + "[/color] em " + target.stats.character_name + "!")
 			await _apply_damage_and_animate(target, spell.base_value)
