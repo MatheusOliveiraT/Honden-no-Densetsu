@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://d2a50eflkmxn4"]
+
+[ext_resource type="Script" uid="uid://bqcejka4soj11" path="res://resources/equipment_data.gd" id="1_fm3d3"]
+
+[resource]
+script = ExtResource("1_fm3d3")
+id = "calca_2"
+item_name = "Calça de Ferro"
+description = "Uma calça simples que aumenta a defesa."
+slot = 3
+base_attack_bonus = 2
+base_defense_bonus = 4
+base_soul_upgrade_cost = 15
+cost_in_coins = 20
+metadata/_custom_type_script = "uid://bqcejka4soj11"

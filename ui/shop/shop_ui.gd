@@ -6,7 +6,8 @@ class_name ShopUI
 @export var luz_sprite_frames: SpriteFrames
 
 @onready var dialogue_label: RichTextLabel = $VBoxContainer/embaixo/esquerda/MarginContainer/RichTextLabel
-@onready var items_list: VBoxContainer = $VBoxContainer/embaixo/esquerda/MarginContainer/itens
+@onready var scroll_container: ScrollContainer = $VBoxContainer/embaixo/esquerda/MarginContainer/ScrollContainer
+@onready var items_list: VBoxContainer = $VBoxContainer/embaixo/esquerda/MarginContainer/ScrollContainer/itens
 @onready var btn_comprar: Button = $VBoxContainer/embaixo/direita/VBoxContainer/botoes/comprar
 @onready var btn_vender: Button = $VBoxContainer/embaixo/direita/VBoxContainer/botoes/vender
 @onready var btn_conversar: Button = $VBoxContainer/embaixo/direita/VBoxContainer/botoes/Conversar
@@ -102,6 +103,7 @@ func open_souls_shop(title: String, spells: Array[SpellData]) -> void:
 func _return_to_main_menu() -> void:
 	current_state = State.MAIN_MENU
 	items_list.visible = false
+	scroll_container.visible = false
 	dialogue_label.visible = true
 	if stage_greeting != "":
 		var currency_str := ("Moedas: " + str(GameManager.total_coins)) if current_mode == Mode.COINS else ("Almas: " + str(GameManager.total_souls))
@@ -115,6 +117,7 @@ func _on_comprar_pressed() -> void:
 	_stop_speaking()
 	current_state = State.BUY_LIST
 	dialogue_label.visible = false
+	scroll_container.visible = true
 	items_list.visible = true
 	_switch_tab(0)
 
@@ -122,6 +125,7 @@ func _on_vender_pressed() -> void:
 	_stop_speaking()
 	current_state = State.SELL_LIST
 	dialogue_label.visible = false
+	scroll_container.visible = true
 	items_list.visible = true
 	_switch_tab(1)
 
@@ -132,15 +136,17 @@ func _on_conversar_pressed() -> void:
 	if stage_questions.is_empty():
 		items_list.visible = false
 		dialogue_label.visible = true
+		scroll_container.visible = false
 		_say("* Não há muito o que conversar por aqui agora.")
 		return
 	
 	dialogue_label.visible = false
+	scroll_container.visible = true
 	items_list.visible = true
-	
+
 	for child in items_list.get_children():
 		child.queue_free()
-		
+
 	for i in range(stage_questions.size()):
 		var question: String = stage_questions[i]
 		var answer: String = stage_answers[i] if i < stage_answers.size() else "..."
@@ -148,6 +154,7 @@ func _on_conversar_pressed() -> void:
 		btn.pressed.connect(func():
 			items_list.visible = false
 			dialogue_label.visible = true
+			scroll_container.visible = false
 			_say("* " + answer)
 		)
 		
@@ -193,6 +200,12 @@ func _populate_list() -> void:
 			
 	var back_btn := _create_entry_button("Voltar", "")
 	back_btn.pressed.connect(_return_to_main_menu)
+
+	await get_tree().process_frame
+	if items_list.get_child_count() > 0:
+		var first := items_list.get_child(0) as Control
+		if is_instance_valid(first):
+			first.grab_focus()
 
 func _create_entry_button(left_text: String, desc_str: String, right_text: String = "", currency_icon: Texture2D = null) -> Button:
 	var btn := Button.new()
@@ -275,7 +288,7 @@ func _build_coins_items_list() -> void:
 
 func _build_coins_equipments_list() -> void:
 	for equip in stock_equipments:
-		var price: int = equip.buy_price if "buy_price" in equip else 100
+		var price: int = equip.cost_in_coins if "cost_in_coins" in equip else (equip.buy_price if "buy_price" in equip else 100)
 		var already_owned := false
 		for owned in GameManager.owned_equipments:
 			if owned.get_source_path() == equip.resource_path:
@@ -316,15 +329,28 @@ func _build_coins_sell_list() -> void:
 		var qty: int = GameManager.inventory[item]
 		if qty <= 0:
 			continue
-		var sell_price: int = int((item.buy_price if "buy_price" in item else 20) * 0.5)
+		var base_price: int = item.buy_price if "buy_price" in item else 20
+		var sell_price: int = maxi(1, int(base_price * 0.5))
 		var left_label := "%s (x%d)" % [item.item_name, qty]
 		var desc: String = item.description if "description" in item else ""
 		var btn := _create_entry_button(left_label, desc, "+" + str(sell_price), COIN_ICON)
 		btn.pressed.connect(func():
-			GameManager.inventory[item] -= 1
-			if GameManager.inventory[item] <= 0:
-				GameManager.inventory.erase(item)
-			GameManager.total_coins += sell_price
+			GameManager.remove_item(item, 1)
+			GameManager.add_coins(sell_price)
+			_populate_list()
+		)
+
+	for equip in GameManager.owned_equipments:
+		if GameManager.is_equipment_equipped(equip):
+			continue
+		var base_price: int = equip.cost_in_coins if "cost_in_coins" in equip else (equip.buy_price if "buy_price" in equip else 50)
+		var sell_price: int = maxi(1, int(base_price * 0.5))
+		var left_label := "%s (LV %d)" % [equip.get_display_name(), equip.level]
+		var desc: String = equip.description if "description" in equip else ""
+		var btn := _create_entry_button(left_label, desc, "+" + str(sell_price), COIN_ICON)
+		btn.pressed.connect(func():
+			GameManager.owned_equipments.erase(equip)
+			GameManager.add_coins(sell_price)
 			_populate_list()
 		)
 		

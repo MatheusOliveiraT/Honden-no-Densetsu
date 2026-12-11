@@ -12,7 +12,7 @@ character_name = "Yuurei"
 max_hp = 20
 max_mp = 10
 speed = 8
-attack = 10
+attack = 5
 defense = 0
 metadata/_custom_type_script = "uid://4wiuat28bu07"
 
@@ -21,6 +21,5 @@ script = ExtResource("1_s11b6")
 enemy_name = "Yuurei"
 stats = SubResource("Resource_cpxx4")
 sprite_frames = ExtResource("2_m3deg")
-souls_reward = 5
 spells = Array[ExtResource("2_oaey6")]([ExtResource("3_53t8n")])
 metadata/_custom_type_script = "uid://b43urw7ppk1wj"

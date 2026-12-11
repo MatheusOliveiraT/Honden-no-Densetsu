@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://devjw1kqqbkxd"]
+
+[ext_resource type="Script" uid="uid://bqcejka4soj11" path="res://resources/equipment_data.gd" id="1_enklu"]
+
+[resource]
+script = ExtResource("1_enklu")
+id = "peitoral_1"
+item_name = "Peitoral Usado"
+description = "Peitoral usado. Tem várias rachaduras."
+slot = 2
+base_attack_bonus = 0
+base_defense_bonus = 2
+base_soul_upgrade_cost = 10
+cost_in_coins = 10
+metadata/_custom_type_script = "uid://bqcejka4soj11"

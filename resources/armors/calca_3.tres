@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://dmt1qhrqr8bja"]
+
+[ext_resource type="Script" uid="uid://bqcejka4soj11" path="res://resources/equipment_data.gd" id="1_wf7vp"]
+
+[resource]
+script = ExtResource("1_wf7vp")
+id = "calca_2"
+item_name = "Calça de Ouro"
+description = "Uma calça resistente. Ele brilha levemente ao olhar."
+slot = 3
+base_attack_bonus = 4
+base_defense_bonus = 6
+base_soul_upgrade_cost = 30
+cost_in_coins = 40
+metadata/_custom_type_script = "uid://bqcejka4soj11"

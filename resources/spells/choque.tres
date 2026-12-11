@@ -8,10 +8,11 @@
 script = ExtResource("1_rjkqk")
 id = "choque"
 spell_name = "Choque"
-description = "Causa 10 de dano inicial, adicionalmente o inimigo tem 50% de chance de ficar paralizado durante 3 turnos."
+description = "Causa 5 de dano inicial, adicionalmente o inimigo tem 50% de chance de ficar paralizado durante 3 turnos."
 texture = ExtResource("3_msx0d")
 mp_cost = 5
 type = 0
+base_value = 5
 applies_status = true
 status_type = 3
 status_potency = 50

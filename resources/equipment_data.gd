@@ -1,7 +1,7 @@
 extends Resource
 class_name EquipmentData
 
-enum EquipmentSlot { WEAPON, ARMOR }
+enum EquipmentSlot { WEAPON, HELMET, CHESTPLATE, LEGGINGS }
 
 @export var id: String = "espada_ferro"
 @export var item_name: String = "Espada de Ferro"
@@ -31,7 +31,9 @@ func get_current_attack() -> int:
 	return base_attack_bonus + ((level - 1) * 3) if slot == EquipmentSlot.WEAPON else 0
 
 func get_current_defense() -> int:
-	return base_defense_bonus + ((level - 1) * 2) if slot == EquipmentSlot.ARMOR else 0
+	if slot in [EquipmentSlot.HELMET, EquipmentSlot.CHESTPLATE, EquipmentSlot.LEGGINGS]:
+		return base_defense_bonus + ((level - 1) * 2)
+	return 0
 
 func get_current_speed() -> int:
 	return base_speed_bonus + (level - 1)

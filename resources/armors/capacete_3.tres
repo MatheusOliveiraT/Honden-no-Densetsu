@@ -10,6 +10,7 @@ item_name = "Capacete de Ouro"
 description = "Um capacete resistente. Ele brilha levemente ao olhar."
 texture = ExtResource("2_nqmf2")
 slot = 1
+base_defense_bonus = 3
 base_soul_upgrade_cost = 15
 cost_in_coins = 25
 metadata/_custom_type_script = "uid://bqcejka4soj11"

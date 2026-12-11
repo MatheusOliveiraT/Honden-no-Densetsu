@@ -16,7 +16,9 @@ func _ready() -> void:
 	if stats:
 		stats.initialize()
 		stats.equipped_weapon = GameManager.equipped_weapon
-		stats.equipped_armor = GameManager.equipped_armor
+		stats.equipped_helmet = GameManager.equipped_helmet
+		stats.equipped_chestplate = GameManager.equipped_chestplate
+		stats.equipped_leggings = GameManager.equipped_leggings
 	if get_tree().current_scene and get_tree().current_scene.name != "BattleScene":
 		if GameManager.returning_from_battle and GameManager.player_map_position != Vector2.ZERO:
 			call_deferred("_restore_map_position")

@@ -9,6 +9,8 @@
 [sub_resource type="Resource" id="Resource_lhdjy"]
 script = ExtResource("4_lhdjy")
 character_name = "Tengu"
+max_hp = 80
+attack = 25
 metadata/_custom_type_script = "uid://4wiuat28bu07"
 
 [resource]

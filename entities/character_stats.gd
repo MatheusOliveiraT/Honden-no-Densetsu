@@ -8,7 +8,9 @@ class_name CharacterStats
 @export var attack: int = 15
 @export var defense: int = 5
 @export var equipped_weapon: EquipmentData = null
-@export var equipped_armor: EquipmentData = null
+@export var equipped_helmet: EquipmentData = null
+@export var equipped_chestplate: EquipmentData = null
+@export var equipped_leggings: EquipmentData = null
 
 var current_hp: int
 var current_mp: int
@@ -93,9 +95,15 @@ func can_take_action() -> bool:
 				status_paralyzed.emit()
 				return false
 	return true
+	
+func _get_all_equips() -> Array[EquipmentData]:
+	return [equipped_weapon, equipped_helmet, equipped_chestplate, equipped_leggings]
 
 func get_current_speed() -> int:
 	var final_speed = speed
+	for eq in _get_all_equips():
+		if eq:
+			final_speed += eq.get_current_speed()
 	for status in active_statuses:
 		if status.type == StatusType.SLOW:
 			final_speed -= status.potency
@@ -103,23 +111,21 @@ func get_current_speed() -> int:
 
 func get_current_attack() -> int:
 	var final_attack = attack
-	if equipped_weapon:
-		final_attack += equipped_weapon.get_current_attack()
-	if equipped_armor:
-		final_attack += equipped_armor.get_current_attack()
+	for eq in _get_all_equips():
+		if eq:
+			final_attack += eq.get_current_attack()
 	for status in active_statuses:
 		if status.type == StatusType.STRENGTH:
 			final_attack += status.potency
 		elif status.type == StatusType.WEAKNESS:
 			final_attack -= status.potency
 	return max(0, final_attack)
-
+	
 func get_current_defense() -> int:
 	var final_defense = defense
-	if equipped_weapon:
-		final_defense += equipped_weapon.get_current_defense()
-	if equipped_armor:
-		final_defense += equipped_armor.get_current_defense()
+	for eq in _get_all_equips():
+		if eq:
+			final_defense += eq.get_current_defense()
 	for status in active_statuses:
 		if status.type == StatusType.RESISTANCE:
 			final_defense += status.potency

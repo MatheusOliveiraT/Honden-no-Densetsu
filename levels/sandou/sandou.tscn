@@ -41,16 +41,23 @@
 [ext_resource type="Texture2D" uid="uid://bpc5rp71dj3dy" path="res://levels/textures/pedra-16.png" id="38_ohfck"]
 [ext_resource type="PackedScene" uid="uid://0dshrkugbvwf" path="res://entities/seiji/seiji.tscn" id="39_0l0m4"]
 [ext_resource type="Script" uid="uid://bt7o61ah3yj7d" path="res://levels/change_level.gd" id="39_fcu5j"]
-[ext_resource type="PackedScene" uid="uid://bfg3liaw2brcl" path="res://entities/enemies/tsuchinoko/tsuchinoko.tscn" id="40_ce6we"]
 [ext_resource type="PackedScene" uid="uid://ligldrqm0dvd" path="res://entities/chest/chest.tscn" id="41_xs18b"]
-[ext_resource type="Resource" uid="uid://bwvsir733qg8x" path="res://resources/items/pocao_hp_p.tres" id="43_fcu5j"]
-[ext_resource type="Resource" uid="uid://bf1f52fyqn5qv" path="res://resources/items/pocao_mp_p.tres" id="43_ohfck"]
+[ext_resource type="PackedScene" uid="uid://cymrdd5tpxjku" path="res://entities/enemies/yuurei/yuurei.tscn" id="42_w8aqg"]
+[ext_resource type="PackedScene" uid="uid://d2oba6cvsmlue" path="res://entities/enemies/rokurokubi/rokurokubi.tscn" id="43_x0ejc"]
+[ext_resource type="Resource" uid="uid://d2a50eflkmxn4" path="res://resources/armors/calca_2.tres" id="45_k52yc"]
 [ext_resource type="PackedScene" uid="uid://cb1evgtyrq7l2" path="res://levels/lanterna.tscn" id="45_prwtl"]
+[ext_resource type="Resource" uid="uid://c8r5marltn6vx" path="res://resources/items/pocao_mp_m.tres" id="45_w8aqg"]
+[ext_resource type="Resource" uid="uid://brq8wj56gm41s" path="res://resources/armors/capacete_2.tres" id="46_w8aqg"]
 [ext_resource type="PackedScene" uid="uid://bqj0elb4txs62" path="res://levels/torii.tscn" id="46_wdg53"]
 [ext_resource type="PackedScene" uid="uid://be2d4xiuv44o4" path="res://levels/torii_2.tscn" id="47_ohfck"]
-[ext_resource type="PackedScene" uid="uid://ch6aorf60q72" path="res://ui/inventory_menu/inventário.scn" id="47_tpmqm"]
 [ext_resource type="PackedScene" uid="uid://coi1qoem1qibl" path="res://ui/pause_menu/pause_menu.tscn" id="48_dm5o0"]
+[ext_resource type="Resource" uid="uid://blit277jyotvl" path="res://resources/items/pocao_hp_m.tres" id="48_x0ejc"]
 [ext_resource type="PackedScene" uid="uid://dd4yty67xckfw" path="res://levels/loja.tscn" id="51_ekgtn"]
+[ext_resource type="Script" uid="uid://cf1kd1r7eqlua" path="res://resources/item_data.gd" id="53_ppqa2"]
+[ext_resource type="PackedScene" uid="uid://cv5na34epiyk6" path="res://ui/inventory_menu/inventário.tscn" id="53_w8aqg"]
+[ext_resource type="Script" uid="uid://bqcejka4soj11" path="res://resources/equipment_data.gd" id="54_wup5t"]
+[ext_resource type="Resource" uid="uid://gchmay0dotd8" path="res://resources/armors/peitoral_2.tres" id="55_h6gx5"]
+[ext_resource type="Resource" uid="uid://bcr8gr87hy6bt" path="res://resources/equipments/espada_2.tres" id="56_75kls"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_wemtx"]
 tile_data = PackedInt32Array(0, 18, 0, 65536, 18, 0, 131072, 18, 0, 196608, 18, 0, 262144, 8, 0, 327680, 9, 1610612736, 393216, 9, 1610612736, 458752, 8, 1610612736, 524288, 18, 0, 589824, 18, 0, 655360, 18, 0, 1, 18, 0, 65537, 18, 0, 131073, 18, 0, 196609, 8, 0, 262145, 6, 0, 327681, 6, 0, 393217, 6, 0, 458753, 6, 0, 524289, 12, 0, 589825, 8, 1610612736, 655361, 18, 0, 2, 18, 0, 65538, 18, 0, 131074, 18, 0, 196610, 9, 0, 262146, 6, 0, 327682, 6, 0, 393218, 6, 0, 458754, 6, 0, 524290, 6, 0, 589826, 9, 805306368, 655362, 18, 0, 3, 18, 0, 65539, 18, 0, 131075, 18, 0, 196611, 9, 0, 262147, 6, 0, 327683, 5, 0, 393219, 6, 0, 458755, 6, 0, 524291, 6, 0, 589827, 6, 0, 655363, 11, 0, 4, 18, 0, 65540, 18, 0, 131076, 8, 0, 196612, 6, 0, 262148, 6, 0, 327684, 6, 0, 393220, 6, 0, 458756, 7, 0, 524292, 6, 0, 589828, 6, 0, 655364, 9, 805306368, 5, 18, 0, 65541, 12, 0, 131077, 6, 0, 196613, 6, 0, 262149, 6, 0, 327685, 6, 0, 393221, 6, 0, 458757, 6, 0, 524293, 6, 0, 589829, 5, 0, 655365, 9, 805306368, 6, 8, 0, 65542, 6, 0, 131078, 7, 0, 196614, 6, 0, 262150, 6, 0, 327686, 5, 0, 393222, 6, 0, 458758, 6, 0, 524294, 6, 0, 589830, 6, 0, 655366, 9, 805306368, 7, 9, 0, 65543, 6, 0, 131079, 6, 0, 196615, 6, 0, 262151, 6, 0, 327687, 6, 0, 393223, 6, 0, 458759, 6, 0, 524295, 6, 0, 589831, 6, 0, 655367, 9, 805306368, 8, 9, 0, 65544, 6, 0, 131080, 6, 0, 196616, 6, 0, 262152, 6, 0, 327688, 6, 0, 393224, 10, 0, 458760, 6, 0, 524296, 6, 0, 589832, 6, 0, 655368, 9, 805306368, 9, 11, 805306368, 65545, 6, 0, 131081, 6, 0, 196617, 6, 0, 262153, 6, 0, 327689, 6, 0, 393225, 6, 0, 458761, 7, 0, 524297, 6, 0, 589833, 6, 0, 655369, 9, 805306368, 10, 18, 0, 65546, 12, 1342177280, 131082, 6, 0, 196618, 5, 0, 262154, 6, 0, 327690, 6, 0, 393226, 6, 0, 458762, 6, 0, 524298, 6, 0, 589834, 6, 0, 655370, 12, 1610612736, 11, 18, 0, 65547, 8, 1342177280, 131083, 6, 0, 196619, 6, 0, 262155, 6, 0, 327691, 6, 0, 393227, 6, 0, 458763, 5, 0, 524299, 6, 0, 589835, 6, 0, 655371, 11, 1610612736, 12, 18, 0, 65548, 18, 0, 131084, 9, 0, 196620, 6, 0, 262156, 6, 0, 327692, 6, 0, 393228, 6, 0, 458764, 6, 0, 524300, 6, 0, 589836, 9, 805306368, 655372, 18, 0, 13, 18, 0, 65549, 18, 0, 131085, 8, 1342177280, 196621, 6, 0, 262157, 6, 0, 327693, 6, 0, 393229, 6, 0, 458765, 6, 0, 524301, 6, 0, 589837, 9, 805306368, 655373, 18, 0, 14, 18, 0, 65550, 18, 0, 131086, 18, 0, 196622, 11, 805306368, 262158, 12, 805306368, 327694, 9, 1342177280, 393230, 9, 1342177280, 458766, 6, 0, 524302, 10, 0, 589838, 12, 1610612736, 655374, 18, 0, 15, 18, 0, 65551, 18, 0, 131087, 18, 0, 196623, 18, 0, 262159, 18, 0, 327695, 18, 0, 393231, 18, 0, 458767, 11, 805306368, 524303, 9, 1342177280, 589839, 8, 805306368, 655375, 18, 0)
@@ -369,10 +376,25 @@ limit_smoothed = true
 [node name="Inimigos" type="Node2D" parent="YSortWorld" unique_id=601781384]
 y_sort_enabled = true
 
-[node name="Tsuchinoko00" parent="YSortWorld/Inimigos" unique_id=1797316529 instance=ExtResource("40_ce6we")]
-position = Vector2(-222, -918)
-enemy_id = "tsuchinoko_fase3_00"
-speed = 125.0
+[node name="Yuurei" parent="YSortWorld/Inimigos" unique_id=1980399220 instance=ExtResource("42_w8aqg")]
+position = Vector2(745, -283)
+speed = 160.0
+
+[node name="Yuurei2" parent="YSortWorld/Inimigos" unique_id=1860033010 instance=ExtResource("42_w8aqg")]
+position = Vector2(-326, -136)
+enemy_id = "yuurei_01"
+speed = 160.0
+
+[node name="Rokurokubi" parent="YSortWorld/Inimigos" unique_id=1476780502 instance=ExtResource("43_x0ejc")]
+position = Vector2(-167, -984)
+
+[node name="Rokurokubi2" parent="YSortWorld/Inimigos" unique_id=2092328576 instance=ExtResource("43_x0ejc")]
+position = Vector2(130, -685)
+enemy_id = "rokurokubi_01"
+
+[node name="Rokurokubi3" parent="YSortWorld/Inimigos" unique_id=282564525 instance=ExtResource("43_x0ejc")]
+position = Vector2(-335, 76)
+enemy_id = "rokurokubi_03"
 
 [node name="baus" type="Node2D" parent="YSortWorld" unique_id=1845457428]
 y_sort_enabled = true
@@ -380,20 +402,31 @@ y_sort_enabled = true
 [node name="Bau00" parent="YSortWorld/baus" unique_id=434083459 instance=ExtResource("41_xs18b")]
 position = Vector2(700, 117)
 chest_id = "chest_fase3_00"
-type = 2
-item_data = ExtResource("43_ohfck")
+type = 4
+item_data = ExtResource("45_w8aqg")
+equipment_data = ExtResource("45_k52yc")
+
+[node name="Bau03" parent="YSortWorld/baus" unique_id=451911708 instance=ExtResource("41_xs18b")]
+position = Vector2(674, -174)
+chest_id = "chest_fase3_03"
+type = 4
+souls_amount = 20
+coins_amount = 15
+equipment_data = ExtResource("46_w8aqg")
 
 [node name="Bau01" parent="YSortWorld/baus" unique_id=1419418582 instance=ExtResource("41_xs18b")]
 position = Vector2(-306, -569)
 chest_id = "chest_fase3_01"
 type = 1
-coins_amount = 5
+souls_amount = 20
 
 [node name="Bau02" parent="YSortWorld/baus" unique_id=126310711 instance=ExtResource("41_xs18b")]
 position = Vector2(-297, -1033)
 chest_id = "chest_fase3_02"
 type = 2
-item_data = ExtResource("43_fcu5j")
+souls_amount = 15
+coins_amount = 20
+item_data = ExtResource("48_x0ejc")
 
 [node name="lanternas" type="Node2D" parent="YSortWorld" unique_id=1200984714]
 y_sort_enabled = true
@@ -647,17 +680,14 @@ position = Vector2(-516, -841)
 position = Vector2(216, -63)
 
 [node name="porta" parent="YSortWorld/Loja" index="4" unique_id=1397885677]
+items_for_sale = Array[ExtResource("53_ppqa2")]([ExtResource("45_w8aqg"), ExtResource("48_x0ejc")])
+equipments_for_sale = Array[ExtResource("54_wup5t")]([ExtResource("55_h6gx5"), ExtResource("46_w8aqg"), ExtResource("45_k52yc"), ExtResource("56_75kls")])
 greeting_text = "Olá novamente, jovem mestre."
 dialogue_questions = Array[String](["Como você está aqui?", "Outras pessoas", "Hifumi"])
 dialogue_answers = Array[String](["A loja tem propriedades mágicas, assim como tudo por aqui. De certo modo, pode a considerar móvel: poderei te acompanhar na sua aventura desta maneira.", "Não há mais ninguém além de nós dois aqui. Infelizmente, com a presença dos yokais, este local se tornou inabitável. Mas outrora, já houveram outros morando aqui.", "Eu fiquei porque senti que devia isso ao seu avô, por ter cuidado de mim por todos esses anos."])
 
-[node name="Inventário" parent="." unique_id=1552711463 instance=ExtResource("47_tpmqm")]
+[node name="Inventário" parent="." unique_id=1552711463 instance=ExtResource("53_w8aqg")]
 visible = false
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
 
 [node name="PauseMenu" parent="." unique_id=1393715638 instance=ExtResource("48_dm5o0")]
 

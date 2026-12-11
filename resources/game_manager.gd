@@ -27,7 +27,9 @@ var inventory: Dictionary = {}
 
 var owned_equipments: Array[EquipmentData] = []
 var equipped_weapon: EquipmentData = null
-var equipped_armor: EquipmentData = null
+var equipped_helmet: EquipmentData = null
+var equipped_chestplate: EquipmentData = null
+var equipped_leggings: EquipmentData = null
 
 var is_transitioning: bool = false
 
@@ -47,7 +49,9 @@ func create_level_checkpoint() -> void:
 		"inventory": inventory.duplicate(true),
 		"owned_equipments": owned_equipments.duplicate(),
 		"equipped_weapon": equipped_weapon,
-		"equipped_armor": equipped_armor,
+		"equipped_helmet": equipped_helmet,
+		"equipped_chestplate": equipped_chestplate,
+		"equipped_leggings": equipped_leggings,
 		"unlocked_spells": unlocked_spells.duplicate(),
 		"equipped_spells": equipped_spells.duplicate(),
 		"defeated_enemies": defeated_enemies.duplicate()
@@ -70,7 +74,9 @@ func restore_level_checkpoint() -> void:
 	inventory = level_checkpoint["inventory"].duplicate(true)
 	owned_equipments = level_checkpoint["owned_equipments"].duplicate()
 	equipped_weapon = level_checkpoint["equipped_weapon"]
-	equipped_armor = level_checkpoint["equipped_armor"]
+	equipped_helmet = level_checkpoint.get("equipped_helmet", null)
+	equipped_chestplate = level_checkpoint.get("equipped_chestplate", null)
+	equipped_leggings = level_checkpoint.get("equipped_leggings", null)
 	unlocked_spells = level_checkpoint["unlocked_spells"].duplicate()
 	equipped_spells = level_checkpoint["equipped_spells"].duplicate()
 	defeated_enemies = level_checkpoint["defeated_enemies"].duplicate()
@@ -100,23 +106,43 @@ func add_equipment(equip: EquipmentData) -> void:
 		owned_equipments.append(equip)
 	show_message_box("Equipamento obtido:\n[color=yellow]" + equip.get_display_name() + "[/color]")
 
+func is_equipment_equipped(equip: EquipmentData) -> bool:
+	return equip != null and (
+		equipped_weapon == equip or
+		equipped_helmet == equip or
+		equipped_chestplate == equip or
+		equipped_leggings == equip
+	)
+
 func equip_item(equip: EquipmentData, stats: CharacterStats) -> void:
 	match equip.slot:
 		EquipmentData.EquipmentSlot.WEAPON:
 			equipped_weapon = equip
 			stats.equipped_weapon = equip
-		EquipmentData.EquipmentSlot.ARMOR:
-			equipped_armor = equip
-			stats.equipped_armor = equip
+		EquipmentData.EquipmentSlot.HELMET:
+			equipped_helmet = equip
+			stats.equipped_helmet = equip
+		EquipmentData.EquipmentSlot.CHESTPLATE:
+			equipped_chestplate = equip
+			stats.equipped_chestplate = equip
+		EquipmentData.EquipmentSlot.LEGGINGS:
+			equipped_leggings = equip
+			stats.equipped_leggings = equip
 
 func unequip_slot(slot: EquipmentData.EquipmentSlot, stats: CharacterStats) -> void:
 	match slot:
 		EquipmentData.EquipmentSlot.WEAPON:
 			equipped_weapon = null
 			stats.equipped_weapon = null
-		EquipmentData.EquipmentSlot.ARMOR:
-			equipped_armor = null
-			stats.equipped_armor = null
+		EquipmentData.EquipmentSlot.HELMET:
+			equipped_helmet = null
+			stats.equipped_helmet = null
+		EquipmentData.EquipmentSlot.CHESTPLATE:
+			equipped_chestplate = null
+			stats.equipped_chestplate = null
+		EquipmentData.EquipmentSlot.LEGGINGS:
+			equipped_leggings = null
+			stats.equipped_leggings = null
 
 func add_item(item: ItemData, amount: int = 1) -> void:
 	if inventory.has(item):
@@ -218,6 +244,10 @@ func sync_stats_from_game_manager(stats: CharacterStats) -> void:
 		current_mp = stats.max_mp
 	stats.current_hp = current_hp
 	stats.current_mp = current_mp
+	stats.equipped_weapon = equipped_weapon
+	stats.equipped_helmet = equipped_helmet
+	stats.equipped_chestplate = equipped_chestplate
+	stats.equipped_leggings = equipped_leggings
 
 func save_stats_to_game_manager(stats: CharacterStats) -> void:
 	current_hp = stats.current_hp
@@ -311,7 +341,9 @@ func save_game(slot_index: int = 1) -> void:
 		"inventory": inventory_serialized,
 		"owned_equipments": owned_equipments_serialized,
 		"equipped_weapon_path": equipped_weapon.get_source_path() if equipped_weapon else "",
-		"equipped_armor_path": equipped_armor.get_source_path() if equipped_armor else "",
+		"equipped_helmet_path": equipped_helmet.get_source_path() if equipped_helmet else "",
+		"equipped_chestplate_path": equipped_chestplate.get_source_path() if equipped_chestplate else "",
+		"equipped_leggings_path": equipped_leggings.get_source_path() if equipped_leggings else "",
 		"unlocked_spells": unlocked_spells_serialized,
 		"equipped_spells": equipped_spells_serialized,
 		"level_name": current_level_name,
@@ -357,7 +389,9 @@ func load_game(slot_index: int = 1) -> bool:
 			if item_res: inventory[item_res] = int(inv_data[res_path])
 	owned_equipments.clear()
 	equipped_weapon = null
-	equipped_armor = null
+	equipped_helmet = null
+	equipped_chestplate = null
+	equipped_leggings = null
 	var eq_data: Array = save_data.get("owned_equipments", [])
 	for eq_info in eq_data:
 		var res_path = eq_info.get("path", "")
@@ -366,18 +400,23 @@ func load_game(slot_index: int = 1) -> bool:
 			eq_res.source_path = res_path
 			eq_res.level = int(eq_info.get("level", 1))
 			owned_equipments.append(eq_res)
-	var eq_w_path = save_data.get("equipped_weapon_path", "")
-	if eq_w_path != "":
-		for eq in owned_equipments:
-			if eq.get_source_path() == eq_w_path:
+	var eq_w_path: String = save_data.get("equipped_weapon_path", "")
+	var eq_h_path: String = save_data.get("equipped_helmet_path", "")
+	var eq_c_path: String = save_data.get("equipped_chestplate_path", "")
+	var eq_l_path: String = save_data.get("equipped_leggings_path", "")
+
+	for eq in owned_equipments:
+		var p: String = eq.get_source_path()
+		if p != "":
+			if p == eq_w_path:
 				equipped_weapon = eq
-				break
-	var eq_a_path = save_data.get("equipped_armor_path", "")
-	if eq_a_path != "":
-		for eq in owned_equipments:
-			if eq.get_source_path() == eq_a_path:
-				equipped_armor = eq
-				break
+			if p == eq_h_path:
+				equipped_helmet = eq
+			if p == eq_c_path:
+				equipped_chestplate = eq
+			if p == eq_l_path:
+				equipped_leggings = eq
+
 	unlocked_spells.clear()
 	for s_path in save_data.get("unlocked_spells", []):
 		if ResourceLoader.exists(s_path):

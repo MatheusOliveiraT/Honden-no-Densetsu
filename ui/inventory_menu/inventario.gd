@@ -21,11 +21,11 @@ var current_tab: TabType = TabType.GERAL
 @onready var label_mp_atual: Label = $Control/CenterContainer/HBoxContainer/esquerda/PainelGeral/VBoxContainer/SEIJI/INFOseiji/HBoxContainer2/label_mp4
 @onready var label_mp_max: Label = $Control/CenterContainer/HBoxContainer/esquerda/PainelGeral/VBoxContainer/SEIJI/INFOseiji/HBoxContainer2/label_mp6
 
-@onready var label_nome_arma: Label = $Control/CenterContainer/HBoxContainer/esquerda/PainelGeral/VBoxContainer/MarginContainer/INFOarma/HBoxContainer2/label_nome_arma
-@onready var label_lvl_arma: Label = $Control/CenterContainer/HBoxContainer/esquerda/PainelGeral/VBoxContainer/MarginContainer/INFOarma/HBoxContainer2/label_lvl_arma
+@onready var label_nome_arma: Label = %label_nome_arma
+@onready var label_lvl_arma: Label = %label_lvl_arma
 
-@onready var label_nome_armadura: Label = $Control/CenterContainer/HBoxContainer/esquerda/PainelGeral/VBoxContainer/MarginContainer/INFOarmadura/HBoxContainer2/label_nome_armadura
-@onready var label_lvl_armadura: Label = $Control/CenterContainer/HBoxContainer/esquerda/PainelGeral/VBoxContainer/MarginContainer/INFOarmadura/HBoxContainer2/label_lvl_armadura
+@onready var label_nome_armadura: Label = %label_nome_armadura
+@onready var label_lvl_armadura: Label = %label_lvl_armadura
 
 @onready var label_ataque: Label = %label_ataque
 @onready var label_defesa: Label = %label_defesa
@@ -231,7 +231,7 @@ func _render_equip_list(target_index: int = 0, should_focus: bool = false) -> vo
 	var created_buttons: Array[Button] = []
 	for i in range(GameManager.owned_equipments.size()):
 		var equip: EquipmentData = GameManager.owned_equipments[i]
-		var is_equipped = (GameManager.equipped_weapon == equip or GameManager.equipped_armor == equip)
+		var is_equipped = GameManager.is_equipment_equipped(equip)
 		var nome: String = equip.get_display_name()
 		var btn: ItemRow = ITEM_ROW_SCENE.instantiate()
 		equip_list_container.add_child(btn)
@@ -268,7 +268,9 @@ func _update_player_stats() -> void:
 		stats = GameManager.player_stats
 	if stats:
 		stats.equipped_weapon = GameManager.equipped_weapon
-		stats.equipped_armor = GameManager.equipped_armor
+		stats.equipped_helmet = GameManager.equipped_helmet
+		stats.equipped_chestplate = GameManager.equipped_chestplate
+		stats.equipped_leggings = GameManager.equipped_leggings
 		if label_hp_atual: label_hp_atual.text = str(stats.current_hp)
 		if label_hp_max: label_hp_max.text = str(stats.max_hp)
 		if label_mp_atual: label_mp_atual.text = str(stats.current_mp)
@@ -276,6 +278,7 @@ func _update_player_stats() -> void:
 		if label_ataque: label_ataque.text = _format_stat_with_bonus(stats.attack, stats.get_current_attack())
 		if label_defesa: label_defesa.text = _format_stat_with_bonus(stats.defense, stats.get_current_defense())
 		if label_velocidade: label_velocidade.text = _format_stat_with_bonus(stats.speed, stats.get_current_speed())
+
 	if label_lvl_arma and label_nome_arma: 
 		if GameManager.equipped_weapon != null:
 			label_nome_arma.text = GameManager.equipped_weapon.get_display_name() + " - LV "
@@ -283,10 +286,16 @@ func _update_player_stats() -> void:
 		else:
 			label_nome_arma.text = "N/A."
 			label_lvl_arma.text = ""
+
 	if label_lvl_armadura and label_nome_armadura:
-		if GameManager.equipped_armor != null:
-			label_nome_armadura.text = GameManager.equipped_armor.get_display_name() + " - LV "
-			label_lvl_armadura.text = str(GameManager.equipped_armor.level)
+		var armors_text: Array[String] = []
+		for eq in [GameManager.equipped_helmet, GameManager.equipped_chestplate, GameManager.equipped_leggings]:
+			if eq != null:
+				armors_text.append("%s (LV %d)" % [eq.get_display_name(), eq.level])
+		
+		if not armors_text.is_empty():
+			label_nome_armadura.text = "\n".join(armors_text)
+			label_lvl_armadura.text = ""
 		else:
 			label_nome_armadura.text = "N/A."
 			label_lvl_armadura.text = ""

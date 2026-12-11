@@ -85,7 +85,9 @@ func _on_new_game_pressed() -> void:
 	GameManager.inventory.clear()
 	GameManager.owned_equipments.clear()
 	GameManager.equipped_weapon = null
-	GameManager.equipped_armor = null
+	GameManager.equipped_helmet = null
+	GameManager.equipped_chestplate = null
+	GameManager.equipped_leggings = null
 	GameManager.defeated_enemy_id = ""
 	GameManager.defeated_enemies.clear()
 	GameManager.returning_from_battle = false

@@ -11,6 +11,7 @@ description = "Um capacete simples que aumenta a defesa."
 texture = ExtResource("2_g6vu8")
 slot = 1
 base_attack_bonus = 3
+base_defense_bonus = 2
 base_soul_upgrade_cost = 10
 cost_in_coins = 10
 metadata/_custom_type_script = "uid://bqcejka4soj11"
