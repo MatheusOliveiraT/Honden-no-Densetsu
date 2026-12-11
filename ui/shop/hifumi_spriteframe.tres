@@ -1,0 +1,55 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://ctuxq1yhhn6qx"]
+
+[ext_resource type="Texture2D" uid="uid://dxw3ajawjssoj" path="res://ui/textures/hifumi-6.png" id="1_0icbb"]
+[ext_resource type="Texture2D" uid="uid://csln0v6h55jpc" path="res://ui/textures/hifumi.png" id="2_tv4yk"]
+[ext_resource type="Texture2D" uid="uid://bw6i2y3ocp22h" path="res://ui/textures/hifumi-3.png" id="3_xahep"]
+[ext_resource type="Texture2D" uid="uid://d2xc6sd7vske6" path="res://ui/textures/hifumi-2.png" id="4_inqs1"]
+[ext_resource type="Texture2D" uid="uid://d1ia2a5wm0ir7" path="res://ui/textures/hifumi-4.png" id="5_l5hwb"]
+[ext_resource type="Texture2D" uid="uid://7khu0v1tn8vk" path="res://ui/textures/hifumi-5.png" id="6_bq7j1"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": ExtResource("1_0icbb")
+}],
+"loop": 0,
+"name": &"blink",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": ExtResource("2_tv4yk")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_xahep")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_inqs1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xahep")
+}],
+"loop": 1,
+"name": &"talk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_l5hwb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_bq7j1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_l5hwb")
+}],
+"loop": 1,
+"name": &"talk_blink",
+"speed": 5.0
+}]

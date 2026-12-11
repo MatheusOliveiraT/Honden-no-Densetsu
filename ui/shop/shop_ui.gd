@@ -1,6 +1,10 @@
 extends CanvasLayer
 class_name ShopUI
 
+@export_group("Visual da Loja vs Santuário")
+@export var hifumi_sprite_frames: SpriteFrames
+@export var luz_sprite_frames: SpriteFrames
+
 @onready var dialogue_label: RichTextLabel = $VBoxContainer/embaixo/esquerda/MarginContainer/RichTextLabel
 @onready var items_list: VBoxContainer = $VBoxContainer/embaixo/esquerda/MarginContainer/itens
 @onready var btn_comprar: Button = $VBoxContainer/embaixo/direita/VBoxContainer/botoes/comprar
@@ -8,7 +12,11 @@ class_name ShopUI
 @onready var btn_conversar: Button = $VBoxContainer/embaixo/direita/VBoxContainer/botoes/Conversar
 @onready var btn_sair: Button = $VBoxContainer/embaixo/direita/VBoxContainer/botoes/Sair
 @onready var scene_area: Control = $VBoxContainer/TextureRect
+@onready var background: TextureRect = $VBoxContainer/TextureRect/fundo
 @onready var merchant: AnimatedSprite2D = $VBoxContainer/TextureRect/mercante
+
+const COIN_ICON: Texture2D = preload("res://ui/textures/moedas.png")
+const SOUL_ICON: Texture2D = preload("res://ui/textures/almas.png") 
 
 enum Mode { COINS, SOULS }
 enum State { MAIN_MENU, BUY_LIST, SELL_LIST, TALKING }
@@ -58,11 +66,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			_close_shop()
 
+func _set_btn_base_text(btn: Button, text_str: String) -> void:
+	original_texts[btn] = text_str
+	btn.text = ("> " + text_str) if btn.has_focus() else text_str
+
 func open_coins_shop(title: String, items: Array[ItemData], equips: Array[EquipmentData]) -> void:
 	current_mode = Mode.COINS
 	shop_title = title
 	stock_items = items
 	stock_equipments = equips
+	background.visible = true
+	btn_conversar.visible = true
+	btn_conversar.focus_mode = Control.FOCUS_ALL
+	if hifumi_sprite_frames:
+		merchant.sprite_frames = hifumi_sprite_frames
+		_update_merchant_anim()
 	_set_btn_base_text(btn_comprar, "Comprar")
 	_set_btn_base_text(btn_vender, "Vender")
 	_return_to_main_menu()
@@ -71,6 +89,12 @@ func open_souls_shop(title: String, spells: Array[SpellData]) -> void:
 	current_mode = Mode.SOULS
 	shop_title = title
 	stock_spells = spells
+	background.visible = false
+	btn_conversar.visible = false
+	btn_conversar.focus_mode = Control.FOCUS_NONE
+	if luz_sprite_frames:
+		merchant.sprite_frames = luz_sprite_frames
+		_update_merchant_anim()	
 	_set_btn_base_text(btn_comprar, "Magias")
 	_set_btn_base_text(btn_vender, "Melhorar")
 	_return_to_main_menu()
@@ -157,7 +181,6 @@ func _populate_list() -> void:
 	
 	if current_mode == Mode.COINS:
 		if current_state == State.BUY_LIST:
-			# Mostra itens e equipamentos na aba de compra
 			_build_coins_items_list()
 			_build_coins_equipments_list()
 		elif current_state == State.SELL_LIST:
@@ -171,13 +194,77 @@ func _populate_list() -> void:
 	var back_btn := _create_entry_button("Voltar", "")
 	back_btn.pressed.connect(_return_to_main_menu)
 
+func _create_entry_button(left_text: String, desc_str: String, right_text: String = "", currency_icon: Texture2D = null) -> Button:
+	var btn := Button.new()
+	btn.focus_mode = Control.FOCUS_ALL
+	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn.custom_minimum_size = Vector2(0, 24)
+	btn.clip_contents = true
+	btn.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	for estado in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
+		btn.add_theme_stylebox_override(estado, empty_style)
+	var row := HBoxContainer.new()
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 6)
+	btn.add_child(row)
+	var lbl_left := Label.new()
+	lbl_left.text = left_text
+	lbl_left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lbl_left.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	lbl_left.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	lbl_left.add_theme_font_size_override("font_size", 16)
+	row.add_child(lbl_left)
+	var lbl_right: Label = null
+	if right_text != "":
+		lbl_right = Label.new()
+		lbl_right.text = right_text
+		lbl_right.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		lbl_right.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		lbl_right.add_theme_font_size_override("font_size", 16)
+		row.add_child(lbl_right)
+	if currency_icon != null:
+		var icon_rect := TextureRect.new()
+		icon_rect.texture = currency_icon
+		icon_rect.custom_minimum_size = Vector2(14, 14)
+		icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon_rect.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		icon_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		row.add_child(icon_rect)
+	if btn.disabled:
+		lbl_left.modulate = Color(0.6, 0.6, 0.6)
+		if lbl_right:
+			lbl_right.modulate = Color(0.6, 0.6, 0.6)
+	btn.mouse_entered.connect(func():
+		if not btn.disabled:
+			btn.grab_focus()
+	)
+	btn.focus_entered.connect(func():
+		lbl_left.text = "> " + left_text
+		lbl_left.add_theme_color_override("font_color", Color.YELLOW)
+		if lbl_right:
+			lbl_right.add_theme_color_override("font_color", Color.YELLOW)
+		if desc_str != "":
+			pass
+	)
+	btn.focus_exited.connect(func():
+		lbl_left.text = left_text
+		lbl_left.remove_theme_color_override("font_color")
+		if lbl_right:
+			lbl_right.remove_theme_color_override("font_color")
+	)
+	
+	items_list.add_child(btn)
+	return btn
+
 func _build_coins_items_list() -> void:
 	for item in stock_items:
 		var price: int = item.buy_price if "buy_price" in item else 25
 		var owned_qty: int = GameManager.inventory.get(item, 0)
-		var label := "%s - %d Moedas (Possui: %d)" % [item.item_name, price, owned_qty]
+		var left_label := "%s (x%d)" % [item.item_name, owned_qty]
 		var desc: String = item.description if "description" in item else ""
-		var btn := _create_entry_button(label, desc)
+		var btn := _create_entry_button(left_label, desc, str(price), COIN_ICON)
 		btn.pressed.connect(func():
 			if GameManager.spend_coins(price):
 				GameManager.add_item(item, 1)
@@ -194,9 +281,10 @@ func _build_coins_equipments_list() -> void:
 			if owned.get_source_path() == equip.resource_path:
 				already_owned = true
 				break
-		var label := "%s - %s" % [equip.get_display_name(), "[Comprado]" if already_owned else str(price) + " Moedas"]
+		var right_text := "[Comprado]" if already_owned else str(price)
+		var right_icon := null if already_owned else COIN_ICON
 		var desc: String = equip.description if "description" in equip else ""
-		var btn := _create_entry_button(label, desc)
+		var btn := _create_entry_button(equip.get_display_name(), desc, right_text, right_icon)
 		btn.disabled = already_owned
 		btn.pressed.connect(func():
 			if GameManager.spend_coins(price):
@@ -212,10 +300,11 @@ func _build_souls_upgrade_list() -> void:
 	for equip in GameManager.owned_equipments:
 		var can_up: bool = equip.can_upgrade()
 		var cost: int = equip.get_upgrade_cost() if can_up else 0
-		var status := ("LV %d -> %d Almas" % [equip.level, cost]) if can_up else "LV MAX"
-		var label := "%s [%s]" % [equip.item_name, status]
+		var left_label := "%s (LV %d)" % [equip.get_display_name(), equip.level]
+		var right_text := str(cost) if can_up else "LV MAX"
+		var right_icon := SOUL_ICON if can_up else null
 		var desc := "Nível atual: %d" % equip.level
-		var btn := _create_entry_button(label, desc)
+		var btn := _create_entry_button(left_label, desc, right_text, right_icon)
 		btn.disabled = not can_up
 		btn.pressed.connect(func():
 			if GameManager.upgrade_equipment(equip):
@@ -228,9 +317,9 @@ func _build_coins_sell_list() -> void:
 		if qty <= 0:
 			continue
 		var sell_price: int = int((item.buy_price if "buy_price" in item else 20) * 0.5)
-		var label := "%s (x%d) - Vender por %d Moedas" % [item.item_name, qty, sell_price]
+		var left_label := "%s (x%d)" % [item.item_name, qty]
 		var desc: String = item.description if "description" in item else ""
-		var btn := _create_entry_button(label, desc)
+		var btn := _create_entry_button(left_label, desc, "+" + str(sell_price), COIN_ICON)
 		btn.pressed.connect(func():
 			GameManager.inventory[item] -= 1
 			if GameManager.inventory[item] <= 0:
@@ -243,9 +332,10 @@ func _build_souls_spells_list() -> void:
 	for spell in stock_spells:
 		var cost: int = spell.soul_cost if "soul_cost" in spell else 100
 		var unlocked: bool = GameManager.unlocked_spells.has(spell)
-		var label := "%s - %s" % [spell.spell_name, "[Aprendida]" if unlocked else str(cost) + " Almas"]
+		var right_text := "[Aprendida]" if unlocked else str(cost)
+		var right_icon := null if unlocked else SOUL_ICON
 		var desc: String = spell.description if "description" in spell else ""
-		var btn := _create_entry_button(label, desc)
+		var btn := _create_entry_button(spell.spell_name, desc, right_text, right_icon)
 		btn.disabled = unlocked
 		btn.pressed.connect(func():
 			if GameManager.spend_souls(cost):
@@ -255,28 +345,12 @@ func _build_souls_spells_list() -> void:
 				GameManager.show_message_box("[color=red]Almas insuficientes![/color]")
 		)
 
-func _create_entry_button(text_str: String, desc_str: String) -> Button:
-	var btn := Button.new()
-	btn.text = text_str
-	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_style_button(btn)
-	btn.focus_entered.connect(func():
-		if desc_str != "":
-			pass 
-	)
-	items_list.add_child(btn)
-	return btn
-
-func _set_btn_base_text(btn: Button, text_str: String) -> void:
-	original_texts[btn] = text_str
-	btn.text = ("> " + text_str) if btn.has_focus() else text_str
-
 func _style_button(btn: Button) -> void:
 	btn.focus_mode = Control.FOCUS_ALL
 	btn.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	btn.add_theme_font_size_override("font_size", 16)
-	
-		
+	for estado in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
+		btn.add_theme_stylebox_override(estado, empty_style)
 	btn.mouse_entered.connect(func():
 		if not btn.disabled:
 			btn.grab_focus()
@@ -296,7 +370,7 @@ func _style_button(btn: Button) -> void:
 		btn.remove_theme_color_override("font_focus_color")
 		btn.remove_theme_color_override("font_hover_color")
 	)
-
+	
 func _close_shop() -> void:
 	get_tree().paused = false
 	queue_free()

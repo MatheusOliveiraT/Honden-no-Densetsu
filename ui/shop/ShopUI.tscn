@@ -1,61 +1,66 @@
 [gd_scene format=3 uid="uid://mqyexhwist5d"]
 
 [ext_resource type="Script" uid="uid://b388fgd2ckulx" path="res://ui/shop/shop_ui.gd" id="1_td5ta"]
-[ext_resource type="Texture2D" uid="uid://dmbum1fix7row" path="res://sprites-import/loja-dentro.png" id="2_ip6mv"]
+[ext_resource type="Texture2D" uid="uid://dmbum1fix7row" path="res://ui/textures/loja-dentro.png" id="2_ip6mv"]
+[ext_resource type="SpriteFrames" uid="uid://ctuxq1yhhn6qx" path="res://ui/shop/hifumi_spriteframe.tres" id="2_nu6qp"]
 [ext_resource type="Texture2D" uid="uid://bycpumu4on8c5" path="res://ui/textures/icone-menu.png" id="2_rli7m"]
-[ext_resource type="Texture2D" uid="uid://dxw3ajawjssoj" path="res://sprites-import/hifumi-6.png" id="3_veibo"]
-[ext_resource type="Texture2D" uid="uid://csln0v6h55jpc" path="res://sprites-import/hifumi.png" id="4_tdmcf"]
-[ext_resource type="Texture2D" uid="uid://bw6i2y3ocp22h" path="res://sprites-import/hifumi-3.png" id="5_drfua"]
-[ext_resource type="Texture2D" uid="uid://d2xc6sd7vske6" path="res://sprites-import/hifumi-2.png" id="6_20mgl"]
-[ext_resource type="Texture2D" uid="uid://d1ia2a5wm0ir7" path="res://sprites-import/hifumi-4.png" id="7_tw15w"]
-[ext_resource type="Texture2D" uid="uid://7khu0v1tn8vk" path="res://sprites-import/hifumi-5.png" id="8_tg34r"]
+[ext_resource type="Texture2D" uid="uid://do7we00vxl53v" path="res://ui/textures/altar2.png" id="4_veibo"]
+[ext_resource type="Texture2D" uid="uid://c0opfsji8ld7q" path="res://ui/textures/altar3.png" id="5_tdmcf"]
+[ext_resource type="Texture2D" uid="uid://dx0jnf11thshb" path="res://ui/textures/altar4.png" id="6_drfua"]
+[ext_resource type="Texture2D" uid="uid://7h7htl1atq1j" path="res://ui/textures/altar5.png" id="7_20mgl"]
+[ext_resource type="Texture2D" uid="uid://dnv1jd2abnt2x" path="res://ui/textures/altar6.png" id="7_ip6mv"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_ice28"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_l8pt0"]
 animations = [{
 "frames": [{
-"duration": 5.0,
-"texture": ExtResource("3_veibo")
-}],
-"loop": 0,
-"name": &"blink",
-"speed": 5.0
+"duration": 1.0,
+"texture": ExtResource("4_veibo")
 }, {
-"frames": [{
-"duration": 5.0,
-"texture": ExtResource("4_tdmcf")
+"duration": 1.0,
+"texture": ExtResource("5_tdmcf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_drfua")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_20mgl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ip6mv")
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 5.0
+"speed": 2.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_drfua")
+"texture": ExtResource("5_tdmcf")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_20mgl")
+"texture": ExtResource("5_tdmcf")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_drfua")
+"texture": ExtResource("6_drfua")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_20mgl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ip6mv")
 }],
 "loop": 1,
 "name": &"talk",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("7_tw15w")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_tg34r")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_tw15w")
-}],
-"loop": 1,
-"name": &"talk_blink",
-"speed": 5.0
+"speed": 2.0
 }]
+
+[sub_resource type="Gradient" id="Gradient_2v7i3"]
+offsets = PackedFloat32Array(0, 0.6764706)
+colors = PackedColorArray(0.37254903, 0.8039216, 0.89411765, 1, 0.37254903, 0.8039216, 0.89411765, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ip6mv"]
+gradient = SubResource("Gradient_2v7i3")
+fill = 1
+fill_from = Vector2(0.517094, 0.52136755)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_828kg"]
 texture = ExtResource("2_rli7m")
@@ -84,6 +89,8 @@ texture_margin_bottom = 6.0
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1502642116]
 process_mode = 3
 script = ExtResource("1_td5ta")
+hifumi_sprite_frames = ExtResource("2_nu6qp")
+luz_sprite_frames = SubResource("SpriteFrames_l8pt0")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=230385892]
 anchors_preset = 15
@@ -114,8 +121,13 @@ stretch_mode = 2
 
 [node name="mercante" type="AnimatedSprite2D" parent="VBoxContainer/TextureRect" unique_id=408280662]
 position = Vector2(185, 72)
-sprite_frames = SubResource("SpriteFrames_ice28")
+sprite_frames = ExtResource("2_nu6qp")
 animation = &"talk_blink"
+
+[node name="PointLight2D" type="PointLight2D" parent="VBoxContainer/TextureRect" unique_id=1398832372]
+position = Vector2(185, 72)
+scale = Vector2(4, 4)
+texture = SubResource("GradientTexture2D_ip6mv")
 
 [node name="embaixo" type="HBoxContainer" parent="VBoxContainer" unique_id=1378845695]
 z_index = 1

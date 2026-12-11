@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cmo3typ3inbw7"]
 
-[ext_resource type="Texture2D" uid="uid://bv8yhii57flw" path="res://sprites-import/templo.png" id="1_dp2xo"]
+[ext_resource type="Texture2D" uid="uid://bv8yhii57flw" path="res://levels/textures/templo.png" id="1_dp2xo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t3tfp"]
 size = Vector2(219.5, 224.5)

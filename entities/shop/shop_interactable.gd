@@ -32,26 +32,16 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Players") or body.name == "Seiji":
 		_open_shop()
 
-#func _on_body_exited(body: Node2D) -> void:
-	#if body.is_in_group("Players") or body.name == "Seiji":
-		#_player_in_range = false
-#
-#func _unhandled_input(event: InputEvent) -> void:
-	#if _player_in_range and not get_tree().paused and event.is_action_pressed("interagir"):
-		#get_viewport().set_input_as_handled()
-		#_open_shop()
-
 func _open_shop() -> void:
 	_is_open = true
-	
 	var shop_ui := SHOP_UI_SCENE.instantiate() as ShopUI
 	get_tree().root.add_child(shop_ui)
-	
 	shop_ui.tree_exited.connect(_on_shop_closed)
-	
 	if shop_ui.has_method("setup_dialogues"):
-		shop_ui.setup_dialogues(greeting_text, dialogue_questions, dialogue_answers)
-	
+		if shop_type == ShopType.SOULS_SANCTUARY:
+			shop_ui.setup_dialogues(greeting_text, [], [])
+		else:
+			shop_ui.setup_dialogues(greeting_text, dialogue_questions, dialogue_answers)
 	if shop_type == ShopType.COINS_SHOP:
 		shop_ui.open_coins_shop(shop_title, items_for_sale, equipments_for_sale)
 	else:

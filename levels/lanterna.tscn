@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cb1evgtyrq7l2"]
 
-[ext_resource type="Texture2D" uid="uid://crj000gwkdqs0" path="res://sprites-import/lanterna.png" id="1_nnn4h"]
+[ext_resource type="Texture2D" uid="uid://crj000gwkdqs0" path="res://levels/textures/lanterna.png" id="1_nnn4h"]
 
 [sub_resource type="Gradient" id="Gradient_aui74"]
 colors = PackedColorArray(0.89058477, 0.76362306, 0.1394375, 1, 0, 0, 0, 1)

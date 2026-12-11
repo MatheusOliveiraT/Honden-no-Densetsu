@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://35je16gig5qi"]
+
+[ext_resource type="Texture2D" uid="uid://b48ogpm0x8wwu" path="res://levels/textures/altar1.png" id="1_2v7i3"]
+[ext_resource type="Texture2D" uid="uid://bpen168m2rh8e" path="res://levels/textures/altar2.png" id="2_pbcyy"]
+[ext_resource type="Texture2D" uid="uid://cago8110qdj7v" path="res://levels/textures/altar4.png" id="3_v5niu"]
+[ext_resource type="Texture2D" uid="uid://6chg8as1vhd4" path="res://levels/textures/altar3.png" id="4_fys7o"]
+[ext_resource type="Script" uid="uid://dx4tkaeitdju3" path="res://entities/shop/shop_interactable.gd" id="5_cdsv4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bqco8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_2v7i3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_pbcyy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_v5niu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fys7o")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_2v7i3"]
+colors = PackedColorArray(0.37254903, 0.8039216, 0.89411765, 1, 0.37254903, 0.8039216, 0.89411765, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cdsv4"]
+gradient = SubResource("Gradient_2v7i3")
+fill = 1
+fill_from = Vector2(0.517094, 0.52136755)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bqco8"]
+size = Vector2(26, 19)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fv7aw"]
+size = Vector2(34.5, 44)
+
+[node name="Altar" type="StaticBody2D" unique_id=2041340580]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1207272241]
+sprite_frames = SubResource("SpriteFrames_bqco8")
+autoplay = "default"
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1916759116]
+position = Vector2(5.9604645e-08, -10)
+scale = Vector2(0.30078125, 0.3359375)
+texture = SubResource("GradientTexture2D_cdsv4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1675298430]
+position = Vector2(0, 6.5)
+shape = SubResource("RectangleShape2D_bqco8")
+
+[node name="InterationArea" type="Area2D" parent="." unique_id=328618591]
+script = ExtResource("5_cdsv4")
+shop_type = 1
+shop_title = "Santuário de Almas"
+greeting_text = "Uma luz misteriosa aparece."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InterationArea" unique_id=500659111]
+position = Vector2(-0.25, 5)
+shape = SubResource("RectangleShape2D_fv7aw")

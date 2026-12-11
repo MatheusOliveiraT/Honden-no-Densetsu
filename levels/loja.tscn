@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dd4yty67xckfw"]
 
-[ext_resource type="Texture2D" uid="uid://chxr3qfot30wu" path="res://sprites-import/loja.png" id="1_lprih"]
+[ext_resource type="Texture2D" uid="uid://chxr3qfot30wu" path="res://levels/textures/loja.png" id="1_lprih"]
 [ext_resource type="Script" uid="uid://dx4tkaeitdju3" path="res://entities/shop/shop_interactable.gd" id="2_3ate6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lfkbx"]
@@ -36,13 +36,6 @@ shape = SubResource("RectangleShape2D_pokca")
 
 [node name="porta" type="Area2D" parent="." unique_id=1397885677]
 script = ExtResource("2_3ate6")
-shop_type = null
-shop_title = null
-items_for_sale = null
-equipments_for_sale = null
-spells_for_sale = null
-greeting_text = null
-dialogue_options = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="porta" unique_id=419493648]
 position = Vector2(0.5, 69)

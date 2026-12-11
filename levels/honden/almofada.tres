@@ -1,13 +1,13 @@
 [gd_resource type="TileSet" format=3 uid="uid://jssrr8uiapij"]
 
-[ext_resource type="Texture2D" uid="uid://ccp4p5krtxlih" path="res://sprites-import/madeira-3.png" id="1_8uthg"]
-[ext_resource type="Texture2D" uid="uid://bnk4jpxjqaqa3" path="res://sprites-import/madeira-1.png" id="2_ibiyu"]
-[ext_resource type="Texture2D" uid="uid://b5jdih2nbypmh" path="res://sprites-import/madeira-4.png" id="3_jyo6d"]
-[ext_resource type="Texture2D" uid="uid://doa3lk81lqnlr" path="res://sprites-import/cerca-interna-1.png" id="4_5201o"]
-[ext_resource type="Texture2D" uid="uid://c4gf7r7bto6uu" path="res://sprites-import/almofada-1.png" id="5_1t1ue"]
-[ext_resource type="Texture2D" uid="uid://bkaroxynvrt6c" path="res://sprites-import/almofada-2.png" id="6_jvssm"]
-[ext_resource type="Texture2D" uid="uid://bsdkwmkcwgdxt" path="res://sprites-import/mesa-2.png" id="7_vxm0u"]
-[ext_resource type="Texture2D" uid="uid://c0nfvviwmrbue" path="res://sprites-import/mesa.png" id="8_0gp5n"]
+[ext_resource type="Texture2D" uid="uid://ccp4p5krtxlih" path="res://levels/textures/madeira-3.png" id="1_8uthg"]
+[ext_resource type="Texture2D" uid="uid://bnk4jpxjqaqa3" path="res://levels/textures/madeira-1.png" id="2_ibiyu"]
+[ext_resource type="Texture2D" uid="uid://b5jdih2nbypmh" path="res://levels/textures/madeira-4.png" id="3_jyo6d"]
+[ext_resource type="Texture2D" uid="uid://doa3lk81lqnlr" path="res://levels/textures/cerca-interna-1.png" id="4_5201o"]
+[ext_resource type="Texture2D" uid="uid://c4gf7r7bto6uu" path="res://levels/textures/almofada-1.png" id="5_1t1ue"]
+[ext_resource type="Texture2D" uid="uid://bkaroxynvrt6c" path="res://levels/textures/almofada-2.png" id="6_jvssm"]
+[ext_resource type="Texture2D" uid="uid://bsdkwmkcwgdxt" path="res://levels/textures/mesa-2.png" id="7_vxm0u"]
+[ext_resource type="Texture2D" uid="uid://c0nfvviwmrbue" path="res://levels/textures/mesa.png" id="8_0gp5n"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_recbf"]
 texture = ExtResource("1_8uthg")

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://be2d4xiuv44o4"]
 
-[ext_resource type="Texture2D" uid="uid://8ytjvyxrgx1h" path="res://sprites-import/torii-2.png" id="1_mt5dd"]
+[ext_resource type="Texture2D" uid="uid://8ytjvyxrgx1h" path="res://levels/textures/torii-2.png" id="1_mt5dd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lfkbx"]
 size = Vector2(44, 120)
