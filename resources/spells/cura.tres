@@ -6,8 +6,10 @@
 
 [resource]
 script = ExtResource("1_wumlc")
-description = "Cura 10 de HP imediatamente."
+description = "Cura 18 de HP imediatamente."
 texture = ExtResource("2_prjaf")
-mp_cost = 5
+mp_cost = 4
+base_value = 18
+soul_cost = 30
 audio_file = ExtResource("1_42l0x")
 metadata/_custom_type_script = "uid://vmgwjyqbwqi5"

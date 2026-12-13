@@ -408,7 +408,7 @@ func execute_enemy_ai() -> void:
 	if enemy_data and not enemy_data.spells.is_empty():
 		spells = enemy_data.spells
 	var heal_spells = spells.filter(func(s): return s != null and s.type == SpellData.SpellType.HEAL and current_character.stats.current_mp >= s.mp_cost)
-	var offensive_spells = spells.filter(func(s): return s != null and s.type != SpellData.SpellType.HEAL and current_character.stats.current_mp >= s.mp_cost)
+	var other_spells = spells.filter(func(s): return s != null and s.type != SpellData.SpellType.HEAL and current_character.stats.current_mp >= s.mp_cost)
 	if not heal_spells.is_empty():
 		var injured_allies = enemy_party.filter(
 			func(e): return e.stats.current_hp > 0 and (float(e.stats.current_hp) / float(e.stats.max_hp)) < 0.5
@@ -421,11 +421,32 @@ func execute_enemy_ai() -> void:
 			var chosen_heal_spell = heal_spells.pick_random()
 			await _enemy_cast_spell(chosen_heal_spell, target_to_heal)
 			return
-	if not offensive_spells.is_empty() and randf() < 0.5:
-		var chosen_offensive_spell = offensive_spells.pick_random()
-		await _enemy_cast_spell(chosen_offensive_spell, player_target)
+	if not other_spells.is_empty() and randf() < 0.5:
+		var chosen_spell = other_spells.pick_random()
+		var spell_target: Node = current_character if chosen_spell.type == SpellData.SpellType.BUFF else player_target
+		await _enemy_cast_spell(chosen_spell, spell_target)
 		return
 	await execute_attack(current_character, player_target)
+
+func _enemy_cast_spell(spell: SpellData, target: Node) -> void:
+	if spell.audio_file:
+		AudioManager.play_sfx(spell.audio_file)
+	current_character.stats.current_mp -= spell.mp_cost
+	var actual_target: Node = current_character if spell.type == SpellData.SpellType.BUFF else target
+	match spell.type:
+		SpellData.SpellType.HEAL:
+			actual_target.stats.heal(spell.base_value)
+			log_msg(current_character.stats.character_name + " usou [color=magenta]" + spell.spell_name + "[/color] em " + actual_target.stats.character_name + "!")
+		SpellData.SpellType.DAMAGE:
+			log_msg(current_character.stats.character_name + " usou [color=magenta]" + spell.spell_name + "[/color] em " + actual_target.stats.character_name + "!")
+			await _apply_damage_and_animate(actual_target, spell.base_value)
+		SpellData.SpellType.BUFF:
+			log_msg(current_character.stats.character_name + " usou [color=magenta]" + spell.spell_name + "[/color]!")
+		SpellData.SpellType.DEBUFF:
+			log_msg(current_character.stats.character_name + " usou [color=magenta]" + spell.spell_name + "[/color] em " + actual_target.stats.character_name + "!")
+	if spell.applies_status and is_instance_valid(actual_target) and "stats" in actual_target and actual_target.stats:
+		actual_target.stats.apply_status(spell.status_type, spell.status_duration, spell.status_potency)
+		log_msg("Efeito [color=yellow]" + spell.spell_name + "[/color] afetou " + actual_target.stats.character_name + "!")
 
 func _add_back_button(return_target: Button = null) -> void:
 	var btn_back = _create_pixel_button("<- Voltar")
@@ -475,26 +496,6 @@ func _focus_element(btn: Button) -> void:
 	await get_tree().process_frame
 	if is_instance_valid(btn) and not btn.disabled:
 		btn.grab_focus()
-
-func _enemy_cast_spell(spell: SpellData, target: Node) -> void:
-	if spell.audio_file:
-		AudioManager.play_sfx(spell.audio_file)
-	current_character.stats.current_mp -= spell.mp_cost
-	match spell.type:
-		SpellData.SpellType.HEAL:
-			target.stats.heal(spell.base_value)
-			log_msg(current_character.stats.character_name + " usou [color=magenta]" + spell.spell_name + "[/color] em " + target.stats.character_name + "!")
-		SpellData.SpellType.DAMAGE:
-			log_msg(current_character.stats.character_name + " usou [color=magenta]" + spell.spell_name + "[/color] em " + target.stats.character_name + "!")
-			await _apply_damage_and_animate(target, spell.base_value)
-		SpellData.SpellType.BUFF:
-			current_character.stats.apply_status(spell.status_type, spell.status_duration, spell.status_potency)
-			log_msg(current_character.stats.character_name + " usou [color=magenta]" + spell.spell_name + "[/color]!")
-		SpellData.SpellType.DEBUFF:
-			log_msg(current_character.stats.character_name + " usou [color=magenta]" + spell.spell_name + "[/color] em " + target.stats.character_name + "!")
-	if spell.applies_status and "stats" in target and target.stats:
-		target.stats.apply_status(spell.status_type, spell.status_duration, spell.status_potency)
-		log_msg("Efeito [color=yellow]" + spell.spell_name + "[/color] afetou " + target.stats.character_name + "!")
 
 func execute_attack(attacker: Node, defender: Node) -> void:
 	var atk_value = attacker.stats.get_current_attack()

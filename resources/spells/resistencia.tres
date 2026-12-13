@@ -8,11 +8,14 @@
 script = ExtResource("1_3j5tc")
 id = "resistencia"
 spell_name = "Resistência"
-description = "Aumenta a defesa em 5 pontos durante 3 turnos."
+description = "Aumenta a defesa em 4 pontos durante 3 turnos."
 texture = ExtResource("3_vdygq")
 mp_cost = 5
 type = 2
+base_value = 0
 applies_status = true
 status_type = 7
+status_potency = 4
+soul_cost = 60
 audio_file = ExtResource("1_olgmd")
 metadata/_custom_type_script = "uid://vmgwjyqbwqi5"

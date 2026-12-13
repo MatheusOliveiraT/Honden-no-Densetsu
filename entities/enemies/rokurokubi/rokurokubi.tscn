@@ -14,11 +14,13 @@ size = Vector2(29, 42)
 script = ExtResource("1_nxd50")
 enemy_id = "rokurokubi_00"
 enemy_data = ExtResource("2_ovp05")
-speed = 50.0
+speed = 150.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=762574436]
 sprite_frames = ExtResource("2_pko6j")
-animation = &"andando_baixo"
+animation = &"cabeca_baixo"
+frame = 3
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1990377295]
 position = Vector2(-0.5, 0.5)

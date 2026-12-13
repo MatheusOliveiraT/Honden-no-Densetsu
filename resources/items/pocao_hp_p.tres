@@ -6,5 +6,8 @@
 [resource]
 script = ExtResource("1_epldu")
 display_name = "Poção de Vida (P)"
+description = "Recupera 15 de HP."
 texture = ExtResource("2_y604r")
+value = 15
+cost_in_coins = 20
 metadata/_custom_type_script = "uid://cf1kd1r7eqlua"

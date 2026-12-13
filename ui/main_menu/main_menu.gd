@@ -92,6 +92,7 @@ func _on_new_game_pressed() -> void:
 	GameManager.player_map_position = Vector2.ZERO
 	GameManager.current_map_scene_path = "res://levels/floresta/floresta.tscn"
 	GameManager.current_level_name = "Floresta"
+	GameManager.current_level = 1
 	SceneTransition.fade_to_battle(INTRO_CUTSCENE_PATH)
 
 func _on_config_pressed() -> void:

@@ -85,7 +85,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("13_5fynd")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"cabeca_baixo",
 "speed": 5.0
 }, {
@@ -99,7 +99,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("16_potwj")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"cabeca_cima",
 "speed": 5.0
 }, {
@@ -113,7 +113,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("19_7maja")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"cabeca_lado",
 "speed": 5.0
 }, {

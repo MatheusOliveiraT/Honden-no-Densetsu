@@ -6,10 +6,14 @@
 [resource]
 script = ExtResource("1_r2h62")
 id = "capacete_3"
-item_name = "Capacete de Ouro"
-description = "Um capacete resistente. Ele brilha levemente ao olhar."
+item_name = "Elmo Dourado"
+display_name = "Elmo Dourado"
+description = "Um elmo resistente. Ele brilha levemente ao olhar."
 texture = ExtResource("2_nqmf2")
 slot = 1
-base_soul_upgrade_cost = 15
-cost_in_coins = 25
+base_attack_bonus = 0
+base_defense_bonus = 12
+base_speed_bonus = 1
+base_soul_upgrade_cost = 70
+cost_in_coins = 310
 metadata/_custom_type_script = "uid://bqcejka4soj11"

@@ -1,0 +1,30 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://4fwdj5sootp8"]
+
+[ext_resource type="Texture2D" uid="uid://do7we00vxl53v" path="res://ui/textures/altar2.png" id="1_l0hw2"]
+[ext_resource type="Texture2D" uid="uid://c0opfsji8ld7q" path="res://ui/textures/altar3.png" id="2_75drj"]
+[ext_resource type="Texture2D" uid="uid://dx0jnf11thshb" path="res://ui/textures/altar4.png" id="3_stopu"]
+[ext_resource type="Texture2D" uid="uid://7h7htl1atq1j" path="res://ui/textures/altar5.png" id="4_mgmwd"]
+[ext_resource type="Texture2D" uid="uid://dnv1jd2abnt2x" path="res://ui/textures/altar6.png" id="5_nwo0l"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_l0hw2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_75drj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_stopu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_mgmwd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_nwo0l")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]

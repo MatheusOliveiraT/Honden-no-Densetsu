@@ -1,16 +1,17 @@
 extends StaticBody2D
 class_name Chest
 
-enum ChestType { COINS, SOULS, ITEM, SPELL, EQUIPMENT }
-
 @export var chest_id: String = "chest_fase1_01"
-@export var type: ChestType = ChestType.COINS
 
-@export var souls_amount: int = 10
-@export var coins_amount: int = 10
-@export var item_data: Resource = null
-@export var spell_data: SpellData = null
-@export var equipment_data: EquipmentData = null
+@export_group("Recompensas do Baú")
+@export var coins_amount: int = 0
+@export var souls_amount: int = 0
+
+@export var items: Array[ItemData] = []
+@export var item_quantities: Array[int] = []
+
+@export var equipments: Array[EquipmentData] = []
+@export var spells: Array[SpellData] = []
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -32,31 +33,39 @@ func interact(_player: Seiji) -> void:
 		animated_sprite.play("abrir")
 
 func _grant_reward() -> void:
-	match type:
-		ChestType.COINS:
-			GameManager.add_coins(coins_amount)
-			var msg = "Você abriu o baú e encontrou:\n[color=yellow]+ " + str(coins_amount) + " Moedas![/color]"
-			GameManager.show_message_box(msg)
-		ChestType.SOULS:
-			GameManager.add_souls(souls_amount)
-			var msg = "Você abriu o baú e encontrou:\n[color=cyan]+ " + str(souls_amount) + " Almas![/color]"
-			GameManager.show_message_box(msg)
-		ChestType.ITEM:
-			if item_data is ItemData:
-				GameManager.add_item(item_data, 1)
-			else:
-				GameManager.show_message_box("O baú continha um item, mas estava vazio!")
-		ChestType.EQUIPMENT:
-			if equipment_data:
-				GameManager.add_equipment(equipment_data)
-			else:
-				GameManager.show_message_box("O baú continha um equipamento quebrado...")
-		ChestType.SPELL:
-			if spell_data:
-				GameManager.unlock_spell(spell_data)
-			else:
-				GameManager.show_message_box("O baú continha um pergaminho antigo ilegível...")
+	var reward_lines: Array[String] = []
+	if coins_amount > 0:
+		GameManager.add_coins(coins_amount)
+		reward_lines.append("[color=yellow]+ %d Moedas[/color]" % coins_amount)
+	if souls_amount > 0:
+		GameManager.add_souls(souls_amount)
+		reward_lines.append("[color=cyan]+ %d Almas[/color]" % souls_amount)
 
+	for i in range(items.size()):
+		var item := items[i]
+		if item == null:
+			continue
+		var qty: int = item_quantities[i] if i < item_quantities.size() and item_quantities[i] > 0 else 1
+		GameManager.add_item(item, qty, false)
+		reward_lines.append("%dx %s" % [qty, item.item_name])
+	for equip in equipments:
+		if equip == null:
+			continue
+		var instance := equip.duplicate() as EquipmentData
+		instance.source_path = equip.resource_path
+		GameManager.add_equipment(instance, false)
+		reward_lines.append("[color=orange]%s[/color]" % equip.get_display_name())
+	for spell in spells:
+		if spell == null:
+			continue
+		GameManager.unlock_spell(spell, false)
+		reward_lines.append("[color=magenta]Magia: %s[/color]" % spell.spell_name)
+	if reward_lines.is_empty():
+		GameManager.show_message_box("O baú estava vazio...")
+	else:
+		var msg := "Você abriu o baú e encontrou:\n" + "\n".join(reward_lines)
+		GameManager.show_message_box(msg)
+		
 func _play_open_animation_instant() -> void:
 	if not animated_sprite or not animated_sprite.sprite_frames:
 		return

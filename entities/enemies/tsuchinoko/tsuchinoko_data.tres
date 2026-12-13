@@ -3,17 +3,17 @@
 [ext_resource type="Script" uid="uid://b43urw7ppk1wj" path="res://entities/enemies/enemy_data.gd" id="1_3id6b"]
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="2_45ye5"]
 [ext_resource type="SpriteFrames" uid="uid://b76y6gv1f1npr" path="res://entities/enemies/tsuchinoko/tsuchinoko_sprite_frame.tres" id="2_tbi26"]
-[ext_resource type="Resource" uid="uid://plqx02yqrvxo" path="res://resources/spells/cura.tres" id="3_72yb3"]
+[ext_resource type="Resource" uid="uid://1ngt5lpfiuxw" path="res://resources/spells/veneno.tres" id="3_72yb3"]
 [ext_resource type="Script" uid="uid://4wiuat28bu07" path="res://entities/character_stats.gd" id="3_t43oj"]
 
 [sub_resource type="Resource" id="Resource_ss36u"]
 script = ExtResource("3_t43oj")
 character_name = "Tsuchinoko"
-max_hp = 10
-max_mp = 10
-speed = 3
-attack = 2
-defense = 2
+max_hp = 18
+max_mp = 8
+speed = 8
+attack = 7
+defense = 1
 metadata/_custom_type_script = "uid://4wiuat28bu07"
 
 [resource]
@@ -21,6 +21,7 @@ script = ExtResource("1_3id6b")
 enemy_name = "Tsuchinoko"
 stats = SubResource("Resource_ss36u")
 sprite_frames = ExtResource("2_tbi26")
-souls_reward = 1
+souls_reward = 12
+coins_reward = 15
 spells = Array[ExtResource("2_45ye5")]([ExtResource("3_72yb3")])
 metadata/_custom_type_script = "uid://b43urw7ppk1wj"

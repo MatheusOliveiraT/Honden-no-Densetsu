@@ -8,11 +8,15 @@
 script = ExtResource("1_mlgp5")
 id = "regeneracao"
 spell_name = "Regeneração"
-description = "Cura 5 HP a cada turno, durante 3 turnos."
+description = "Recupera 7 de HP a cada turno durante 4 turnos. (Total: 28)"
 texture = ExtResource("3_kf8ub")
-mp_cost = 5
+mp_cost = 7
 type = 2
+base_value = 0
 applies_status = true
 status_type = 6
+status_duration = 4
+status_potency = 7
+soul_cost = 130
 audio_file = ExtResource("1_qaowe")
 metadata/_custom_type_script = "uid://vmgwjyqbwqi5"
