@@ -14,7 +14,7 @@ config/name="Honden no Densetsu"
 run/main_scene="uid://c3x2c6aecmft6"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=60
-config/icon="res://icon.svg"
+config/icon="uid://baplhk42vt34p"
 
 [audio]
 
