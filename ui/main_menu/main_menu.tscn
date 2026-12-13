@@ -32,8 +32,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 383.0
-offset_bottom = 215.0
+offset_left = -8.5
+offset_top = -14.44
+offset_right = 391.5
+offset_bottom = 211.56
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -50,7 +52,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="MenuBox" type="NinePatchRect" parent="CenterContainer/VBoxContainer" unique_id=1608243568]
-custom_minimum_size = Vector2(280, 73)
+custom_minimum_size = Vector2(280, 102)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("2_mu8pm")
@@ -97,8 +99,22 @@ theme_override_styles/disabled = ExtResource("3_omy8q")
 theme_override_styles/focus = ExtResource("3_omy8q")
 text = "Configurações"
 
-[node name="BtnQuit" type="Button" parent="CenterContainer/VBoxContainer/MenuBox/ButtonsContainer" unique_id=1672077120]
+[node name="BtnCredits" type="Button" parent="CenterContainer/VBoxContainer/MenuBox/ButtonsContainer" unique_id=212745034]
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = ExtResource("3_omy8q")
+theme_override_styles/pressed = ExtResource("3_omy8q")
+theme_override_styles/hover = ExtResource("3_omy8q")
+theme_override_styles/disabled = ExtResource("3_omy8q")
+theme_override_styles/focus = ExtResource("3_omy8q")
+text = "Créditos"
+
+[node name="BtnQuit" type="Button" parent="CenterContainer/VBoxContainer/MenuBox" unique_id=1672077120]
+layout_mode = 0
+offset_left = 4.5
+offset_top = 68.0
+offset_right = 274.5
+offset_bottom = 97.00004
 size_flags_horizontal = 3
 theme_override_styles/normal = ExtResource("3_omy8q")
 theme_override_styles/pressed = ExtResource("3_omy8q")
@@ -108,3 +124,4 @@ theme_override_styles/focus = ExtResource("3_omy8q")
 text = "Sair do Jogo"
 
 [node name="SlotsPanel" parent="." unique_id=1537577742 instance=ExtResource("4_i5wg5")]
+visible = false

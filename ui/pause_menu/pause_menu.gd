@@ -25,6 +25,9 @@ func _ready() -> void:
 		slots_panel.require_confirmation = true
 		slots_panel.slot_selected.connect(_on_slot_selected)
 		slots_panel.closed.connect(_on_slots_panel_closed)
+	if OS.has_feature("web") and is_instance_valid(btn_quit):
+		btn_quit.disabled = true
+		btn_quit.focus_mode = Control.FOCUS_NONE
 	_setup_button_focus_effects()
 	_connect_buttons()
 
@@ -62,7 +65,10 @@ func _setup_button_focus_effects() -> void:
 			btn.focus_mode = Control.FOCUS_ALL
 			btn.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			btn.add_theme_font_size_override("font_size", 16)
-			btn.mouse_entered.connect(func(): btn.grab_focus())
+			btn.mouse_entered.connect(func():
+				if not btn.disabled:
+					btn.grab_focus()
+			)
 			btn.focus_entered.connect(func():
 				if not original_button_texts.has(btn):
 					original_button_texts[btn] = btn.text
@@ -146,6 +152,8 @@ func _return_to_main_menu() -> void:
 	SceneTransition.fade_to_battle(MAIN_MENU_PATH)
 
 func _on_quit_pressed() -> void:
+	if OS.has_feature("web"):
+		return
 	slots_panel._show_confirmation_dialog(
 		"Sair do jogo?\n[color=red]O progresso atual não salvo será perdido![/color]",
 		func():
