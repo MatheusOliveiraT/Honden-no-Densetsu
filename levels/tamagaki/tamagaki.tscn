@@ -53,7 +53,6 @@
 [ext_resource type="PackedScene" uid="uid://dd4yty67xckfw" path="res://levels/loja.tscn" id="46_vkmt2"]
 [ext_resource type="Resource" uid="uid://bcr8gr87hy6bt" path="res://resources/equipments/espada_2.tres" id="47_5c5jf"]
 [ext_resource type="PackedScene" uid="uid://bqj0elb4txs62" path="res://levels/torii.tscn" id="47_kfofa"]
-[ext_resource type="Resource" uid="uid://bwvsir733qg8x" path="res://resources/items/pocao_hp_p.tres" id="48_5c5jf"]
 [ext_resource type="PackedScene" uid="uid://ligldrqm0dvd" path="res://entities/chest/chest.tscn" id="48_aha6l"]
 [ext_resource type="Script" uid="uid://cf1kd1r7eqlua" path="res://resources/item_data.gd" id="48_stkpr"]
 [ext_resource type="Resource" uid="uid://b4qrppsxq0cut" path="res://resources/items/pocao_hp_g.tres" id="50_hnqf0"]
@@ -480,13 +479,8 @@ dialogue_answers = Array[String](["Sim, aquele é o templo do seu avô. Mesmo da
 [node name="templo" parent="YSortWorld" unique_id=1931516971 instance=ExtResource("53_vkmt2")]
 position = Vector2(200, -1060)
 
-[node name="Inventário" parent="." unique_id=1552711463 instance=ExtResource("45_w326j")]
+[node name="Inventário" parent="." unique_id=1552711463 instance=ExtResource("53_dladf")]
 visible = false
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
 
 [node name="PauseMenu" parent="." unique_id=1393715638 instance=ExtResource("46_u1a0i")]
 

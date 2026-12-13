@@ -86,7 +86,6 @@ texture = SubResource("GradientTexture2D_ip6mv")
 z_index = 1
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-size_flags_vertical = 3
 theme_override_constants/separation = 1
 
 [node name="esquerda" type="PanelContainer" parent="VBoxContainer/embaixo" unique_id=1127863835]
@@ -103,9 +102,10 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 5
 
-[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/embaixo/esquerda/MarginContainer" unique_id=2078305596]
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/embaixo/esquerda/MarginContainer" unique_id=1138123402]
 layout_mode = 2
-text = "sadasdadasdsadsadsa"
+follow_focus = true
+horizontal_scroll_mode = 0
 
 [node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/embaixo/esquerda/MarginContainer" unique_id=37775006]
 layout_mode = 2

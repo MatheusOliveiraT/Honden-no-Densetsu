@@ -12,6 +12,7 @@ description = "Causa 12 de dano inicial e 3 de dano por turno durante 3 turnos. 
 texture = ExtResource("3_lgggk")
 mp_cost = 5
 type = 0
+base_value = 5
 applies_status = true
 status_type = 1
 status_potency = 3

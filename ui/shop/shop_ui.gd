@@ -157,6 +157,7 @@ func _on_conversar_pressed() -> void:
 	if stage_questions.is_empty():
 		items_scroll.visible = false
 		dialogue_label.visible = true
+		scroll_container.visible = false
 		_say("* Não há muito o que conversar por aqui agora.")
 		btn_conversar.grab_focus()
 		return
@@ -172,6 +173,7 @@ func _on_conversar_pressed() -> void:
 		btn.pressed.connect(func():
 			items_scroll.visible = false
 			dialogue_label.visible = true
+			scroll_container.visible = false
 			_say("* " + answer)
 			btn_conversar.grab_focus()
 		)
@@ -307,15 +309,28 @@ func _build_coins_sell_list() -> void:
 		var qty: int = GameManager.inventory[item]
 		if qty <= 0:
 			continue
-		var sell_price: int = int((item.buy_price if "buy_price" in item else 20) * 0.5)
+		var base_price: int = item.buy_price if "buy_price" in item else 20
+		var sell_price: int = maxi(1, int(base_price * 0.5))
 		var left_label := "%s (x%d)" % [item.item_name, qty]
 		var desc: String = item.description if "description" in item else ""
 		var btn := _create_entry_button(left_label, desc, "+" + str(sell_price), COIN_ICON)
 		btn.pressed.connect(func():
-			GameManager.inventory[item] -= 1
-			if GameManager.inventory[item] <= 0:
-				GameManager.inventory.erase(item)
-			GameManager.total_coins += sell_price
+			GameManager.remove_item(item, 1)
+			GameManager.add_coins(sell_price)
+			_populate_list()
+		)
+
+	for equip in GameManager.owned_equipments:
+		if GameManager.is_equipment_equipped(equip):
+			continue
+		var base_price: int = equip.cost_in_coins if "cost_in_coins" in equip else (equip.buy_price if "buy_price" in equip else 50)
+		var sell_price: int = maxi(1, int(base_price * 0.5))
+		var left_label := "%s (LV %d)" % [equip.get_display_name(), equip.level]
+		var desc: String = equip.description if "description" in equip else ""
+		var btn := _create_entry_button(left_label, desc, "+" + str(sell_price), COIN_ICON)
+		btn.pressed.connect(func():
+			GameManager.owned_equipments.erase(equip)
+			GameManager.add_coins(sell_price)
 			_populate_list()
 		)
 		

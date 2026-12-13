@@ -65,6 +65,14 @@ func _spawn_combatants() -> bool:
 		push_warning("BattleManager iniciou sem dados de inimigos válidos. Cancelando batalha...")
 		SceneTransition.fade_to_battle(GameManager.current_map_scene_path)
 		return false
+	if GameManager.defeated_enemy_id == ENDING_ENEMY_ID:
+		var tengu_only := party_data.filter(func(d: EnemyData) -> bool: return d != null and d.is_boss)
+		if not tengu_only.is_empty():
+			party_data = [tengu_only[0]]
+	else:
+		var bosses := party_data.filter(func(d: EnemyData) -> bool: return d != null and d.is_boss)
+		if not bosses.is_empty():
+			party_data = [bosses[0]]
 	if player_scene and player_spawn:
 		var player_instance = player_scene.instantiate()
 		player_party.append(player_instance)
@@ -189,8 +197,18 @@ func generate_turn_queue() -> void:
 	for enemy in enemy_party:
 		if enemy.stats and enemy.stats.current_hp > 0:
 			turn_queue.append(enemy)
-	turn_queue.sort_custom(func(a, b): return a.stats.get_current_speed() > b.stats.get_current_speed())
-
+	
+	var is_using_item: bool = pending_player_action.get("type", "") == "item"
+	
+	turn_queue.sort_custom(func(a: Node, b: Node) -> bool:
+		if is_using_item:
+			var a_is_player: bool = a in player_party
+			var b_is_player: bool = b in player_party
+			if a_is_player != b_is_player:
+				return a_is_player
+		return a.stats.get_current_speed() > b.stats.get_current_speed()
+	)
+	
 func process_next_turn() -> void:
 	_hide_all_ui()
 	if turn_queue.is_empty():

@@ -41,16 +41,16 @@
 [ext_resource type="Texture2D" uid="uid://bpc5rp71dj3dy" path="res://levels/textures/pedra-16.png" id="38_ohfck"]
 [ext_resource type="PackedScene" uid="uid://0dshrkugbvwf" path="res://entities/seiji/seiji.tscn" id="39_0l0m4"]
 [ext_resource type="Script" uid="uid://bt7o61ah3yj7d" path="res://levels/change_level.gd" id="39_fcu5j"]
-[ext_resource type="PackedScene" uid="uid://bfg3liaw2brcl" path="res://entities/enemies/tsuchinoko/tsuchinoko.tscn" id="40_ce6we"]
 [ext_resource type="PackedScene" uid="uid://ligldrqm0dvd" path="res://entities/chest/chest.tscn" id="41_xs18b"]
 [ext_resource type="PackedScene" uid="uid://cn4gf46e7srph" path="res://entities/enemies/kappa/kappa.tscn" id="42_l288w"]
 [ext_resource type="Resource" uid="uid://bwvsir733qg8x" path="res://resources/items/pocao_hp_p.tres" id="43_fcu5j"]
 [ext_resource type="Resource" uid="uid://bf1f52fyqn5qv" path="res://resources/items/pocao_mp_p.tres" id="43_ohfck"]
 [ext_resource type="PackedScene" uid="uid://cymrdd5tpxjku" path="res://entities/enemies/yuurei/yuurei.tscn" id="43_wv8qt"]
 [ext_resource type="PackedScene" uid="uid://cb1evgtyrq7l2" path="res://levels/lanterna.tscn" id="45_prwtl"]
+[ext_resource type="Resource" uid="uid://c8r5marltn6vx" path="res://resources/items/pocao_mp_m.tres" id="45_w8aqg"]
+[ext_resource type="Resource" uid="uid://brq8wj56gm41s" path="res://resources/armors/capacete_2.tres" id="46_w8aqg"]
 [ext_resource type="PackedScene" uid="uid://bqj0elb4txs62" path="res://levels/torii.tscn" id="46_wdg53"]
 [ext_resource type="PackedScene" uid="uid://be2d4xiuv44o4" path="res://levels/torii_2.tscn" id="47_ohfck"]
-[ext_resource type="PackedScene" uid="uid://ch6aorf60q72" path="res://ui/inventory_menu/inventário.scn" id="47_tpmqm"]
 [ext_resource type="PackedScene" uid="uid://coi1qoem1qibl" path="res://ui/pause_menu/pause_menu.tscn" id="48_dm5o0"]
 [ext_resource type="PackedScene" uid="uid://35je16gig5qi" path="res://levels/altar.tscn" id="48_k52yc"]
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="49_w8aqg"]
@@ -699,13 +699,8 @@ greeting_text = "Olá novamente, jovem mestre."
 dialogue_questions = Array[String](["Como você está aqui?", "Outras pessoas", "Hifumi"])
 dialogue_answers = Array[String](["A loja tem propriedades mágicas, assim como tudo por aqui. De certo modo, pode a considerar móvel: poderei te acompanhar na sua aventura desta maneira.", "Não há mais ninguém além de nós dois aqui. Infelizmente, com a presença dos yokais, este local se tornou inabitável. Mas outrora, já houveram outros morando aqui.", "Eu fiquei porque senti que devia isso ao seu avô, por ter cuidado de mim por todos esses anos."])
 
-[node name="Inventário" parent="." unique_id=1552711463 instance=ExtResource("47_tpmqm")]
+[node name="Inventário" parent="." unique_id=1552711463 instance=ExtResource("53_w8aqg")]
 visible = false
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
 
 [node name="PauseMenu" parent="." unique_id=1393715638 instance=ExtResource("48_dm5o0")]
 

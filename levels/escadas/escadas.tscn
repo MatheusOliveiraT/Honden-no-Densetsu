@@ -42,7 +42,6 @@
 [ext_resource type="PackedScene" uid="uid://cb1evgtyrq7l2" path="res://levels/lanterna.tscn" id="35_dgnn5"]
 [ext_resource type="Texture2D" uid="uid://cctjvhpke2ryc" path="res://levels/textures/pedra-10.png" id="35_x2cra"]
 [ext_resource type="Texture2D" uid="uid://dit8dkkfv30yk" path="res://levels/textures/pedra-9.png" id="36_cqe4r"]
-[ext_resource type="PackedScene" uid="uid://ch6aorf60q72" path="res://ui/inventory_menu/inventário.scn" id="36_ltp8i"]
 [ext_resource type="PackedScene" uid="uid://coi1qoem1qibl" path="res://ui/pause_menu/pause_menu.tscn" id="37_iqqvk"]
 [ext_resource type="Script" uid="uid://bt7o61ah3yj7d" path="res://levels/change_level.gd" id="39_s148x"]
 [ext_resource type="PackedScene" uid="uid://bfg3liaw2brcl" path="res://entities/enemies/tsuchinoko/tsuchinoko.tscn" id="40_p83v0"]
@@ -51,6 +50,7 @@
 [ext_resource type="Resource" uid="uid://bf1f52fyqn5qv" path="res://resources/items/pocao_mp_p.tres" id="44_p83v0"]
 [ext_resource type="Script" uid="uid://cf1kd1r7eqlua" path="res://resources/item_data.gd" id="45_ka5sf"]
 [ext_resource type="PackedScene" uid="uid://35je16gig5qi" path="res://levels/altar.tscn" id="48_pauw5"]
+[ext_resource type="Resource" uid="uid://devjw1kqqbkxd" path="res://resources/armors/peitoral_1.tres" id="48_qaef5"]
 [ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="49_ka5sf"]
 [ext_resource type="Resource" uid="uid://bc3q2oe4hd060" path="res://resources/spells/forca.tres" id="50_cps6d"]
 [ext_resource type="Resource" uid="uid://bple0x8kjq5ki" path="res://resources/spells/resistencia.tres" id="51_qaef5"]
@@ -512,13 +512,8 @@ spells_for_sale = Array[ExtResource("49_ka5sf")]([ExtResource("50_cps6d"), ExtRe
 position = Vector2(216, -1013)
 scale = Vector2(0.8, 0.8)
 
-[node name="Inventário" parent="." unique_id=1552711463 instance=ExtResource("36_ltp8i")]
+[node name="Inventário" parent="." unique_id=1552711463 instance=ExtResource("54_qaef5")]
 visible = false
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
 
 [node name="PauseMenu" parent="." unique_id=1393715638 instance=ExtResource("37_iqqvk")]
 
