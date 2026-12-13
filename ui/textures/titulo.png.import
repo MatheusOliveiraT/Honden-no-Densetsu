@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bw82ls2rr768"
-path="res://.godot/imported/Honden Densetsu.png-bed8b975cf250909394afee1fbdf295c.ctex"
+path="res://.godot/imported/titulo.png-c5d04886667a09b1deee9d1e61d7cb12.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/textures/Honden Densetsu.png"
-dest_files=["res://.godot/imported/Honden Densetsu.png-bed8b975cf250909394afee1fbdf295c.ctex"]
+source_file="res://ui/textures/titulo.png"
+dest_files=["res://.godot/imported/titulo.png-c5d04886667a09b1deee9d1e61d7cb12.ctex"]
 
 [params]
 

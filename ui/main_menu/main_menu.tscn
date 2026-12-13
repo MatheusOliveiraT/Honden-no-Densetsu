@@ -3,11 +3,9 @@
 [ext_resource type="Script" uid="uid://cvy80wt63l3gt" path="res://ui/main_menu/main_menu.gd" id="1_uhj5c"]
 [ext_resource type="Texture2D" uid="uid://6jdt7iu160ca" path="res://ui/textures/capa.png" id="2_joh67"]
 [ext_resource type="Texture2D" uid="uid://kcuj7pa2tj0t" path="res://ui/textures/menu-5.png" id="2_mu8pm"]
+[ext_resource type="Texture2D" uid="uid://bw82ls2rr768" path="res://ui/textures/titulo.png" id="3_joh67"]
 [ext_resource type="StyleBox" uid="uid://b2ndshwl0x6mb" path="res://ui/button_theme.tres" id="3_omy8q"]
 [ext_resource type="PackedScene" uid="uid://bardnmy5ebpnn" path="res://ui/components/slots_panel/slots_panel.tscn" id="4_i5wg5"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3c04x"]
-load_path = "res://.godot/imported/Honden Densetsu.png-df0928b7a7e598260850a7e2dc929ecb.ctex"
 
 [node name="MainMenu" type="Control" unique_id=2043369022]
 layout_mode = 3
@@ -27,27 +25,26 @@ offset_bottom = 216.0
 texture = ExtResource("2_joh67")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=839565079]
-custom_minimum_size = Vector2(190, 200)
+custom_minimum_size = Vector2(190, 214)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -8.5
-offset_top = -14.44
-offset_right = 391.5
-offset_bottom = 211.56
+offset_right = 384.0
+offset_bottom = 214.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=83701860]
 layout_mode = 2
+theme_override_constants/separation = -10
 
 [node name="TitleLabel" type="TextureRect" parent="CenterContainer/VBoxContainer" unique_id=960136013]
 texture_filter = 1
-custom_minimum_size = Vector2(400, 120)
+custom_minimum_size = Vector2(384, 120)
 layout_mode = 2
 offset_transform_enabled = true
-texture = SubResource("CompressedTexture2D_3c04x")
+texture = ExtResource("3_joh67")
 expand_mode = 1
 stretch_mode = 5
 
