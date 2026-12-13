@@ -41,9 +41,11 @@
 [ext_resource type="PackedScene" uid="uid://coi1qoem1qibl" path="res://ui/pause_menu/pause_menu.tscn" id="37_i6him"]
 [ext_resource type="PackedScene" uid="uid://dd4yty67xckfw" path="res://levels/loja.tscn" id="39_ywoj5"]
 [ext_resource type="Script" uid="uid://cf1kd1r7eqlua" path="res://resources/item_data.gd" id="40_j75rw"]
-[ext_resource type="Script" uid="uid://bqcejka4soj11" path="res://resources/equipment_data.gd" id="42_gawh2"]
-[ext_resource type="PackedScene" uid="uid://cv5na34epiyk6" path="res://ui/inventory_menu/inventário.tscn" id="42_sggff"]
-[ext_resource type="Resource" uid="uid://devjw1kqqbkxd" path="res://resources/armors/peitoral_1.tres" id="43_prtki"]
+[ext_resource type="Script" uid="uid://bqcejka4soj11" path="res://resources/equipment_data.gd" id="41_8scjy"]
+[ext_resource type="PackedScene" uid="uid://35je16gig5qi" path="res://levels/altar.tscn" id="41_prtki"]
+[ext_resource type="Resource" uid="uid://bdl1rqg2kvkpg" path="res://resources/equipments/espada_1.tres" id="42_7kep1"]
+[ext_resource type="Script" uid="uid://vmgwjyqbwqi5" path="res://resources/spell_data.gd" id="42_v8rq6"]
+[ext_resource type="Resource" uid="uid://b4uvmapx8ajji" path="res://resources/spells/chama.tres" id="43_j75rw"]
 [ext_resource type="Resource" uid="uid://bf1f52fyqn5qv" path="res://resources/items/pocao_mp_p.tres" id="43_qo6kv"]
 [ext_resource type="Resource" uid="uid://drutd37e5cyqn" path="res://resources/armors/calca_1.tres" id="44_v8rq6"]
 [ext_resource type="Resource" uid="uid://bdl1rqg2kvkpg" path="res://resources/equipments/espada_1.tres" id="45_j75rw"]
@@ -350,28 +352,23 @@ limit_smoothed = true
 y_sort_enabled = true
 
 [node name="Kappa00" parent="YSortWorld/Inimigos" unique_id=1401986159 instance=ExtResource("30_k025o")]
-position = Vector2(-290, 41)
+position = Vector2(203, -896)
 enemy_id = "kappa_fase1_00"
 speed = 130.0
 
-[node name="Kappa01" parent="YSortWorld/Inimigos" unique_id=355447226 instance=ExtResource("30_k025o")]
-position = Vector2(723, 72)
-enemy_id = "kappa_fase1_01"
-speed = 130.0
-
-[node name="Kappa02" parent="YSortWorld/Inimigos" unique_id=1904829737 instance=ExtResource("30_k025o")]
-position = Vector2(635, -723)
-enemy_id = "kappa_fase1_02"
-speed = 130.0
-
 [node name="Tsuchinoko00" parent="YSortWorld/Inimigos" unique_id=1797316529 instance=ExtResource("31_fml4m")]
-position = Vector2(732, -371)
+position = Vector2(696, -838)
 enemy_id = "tsuchinoko_fase1_00"
 speed = 125.0
 
 [node name="Tsuchinoko01" parent="YSortWorld/Inimigos" unique_id=1711810108 instance=ExtResource("31_fml4m")]
-position = Vector2(-148, -354)
+position = Vector2(-46, -60)
 enemy_id = "tsuchinoko_fase1_01"
+speed = 125.0
+
+[node name="Tsuchinoko02" parent="YSortWorld/Inimigos" unique_id=1083354640 instance=ExtResource("31_fml4m")]
+position = Vector2(766, 223)
+enemy_id = "tsuchinoko_fase1_02"
 speed = 125.0
 
 [node name="baus" type="Node2D" parent="YSortWorld" unique_id=1845457428]
@@ -380,18 +377,17 @@ y_sort_enabled = true
 [node name="Bau00" parent="YSortWorld/baus" unique_id=434083459 instance=ExtResource("32_0skdp")]
 position = Vector2(-96, -144)
 chest_id = "chest_fase1_00"
-type = 4
-equipment_data = ExtResource("33_wg5kv")
+equipments = Array[ExtResource("41_8scjy")]([ExtResource("42_7kep1")])
 
 [node name="Bau01" parent="YSortWorld/baus" unique_id=1419418582 instance=ExtResource("32_0skdp")]
 position = Vector2(656, -912)
-souls_amount = 5
+coins_amount = 35
 
 [node name="Bau02" parent="YSortWorld/baus" unique_id=1074420536 instance=ExtResource("32_0skdp")]
 position = Vector2(848, 240)
 chest_id = "chest_fase1_02"
-type = 2
-item_data = ExtResource("34_j2oy8")
+items = Array[ExtResource("40_j75rw")]([ExtResource("34_j2oy8")])
+item_quantities = Array[int]([2])
 
 [node name="lanternas" type="Node2D" parent="YSortWorld" unique_id=1200984714]
 y_sort_enabled = true
@@ -417,12 +413,18 @@ position = Vector2(141, -809)
 [node name="lanterna7" parent="YSortWorld/lanternas" unique_id=265463294 instance=ExtResource("35_uqtde")]
 position = Vector2(260, -806)
 
+[node name="Altar" parent="YSortWorld" unique_id=2041340580 instance=ExtResource("41_prtki")]
+position = Vector2(-100, -850)
+
+[node name="InterationArea" parent="YSortWorld/Altar" index="3" unique_id=328618591]
+spells_for_sale = Array[ExtResource("42_v8rq6")]([ExtResource("43_j75rw")])
+
 [node name="Loja" parent="YSortWorld" unique_id=659672676 instance=ExtResource("39_ywoj5")]
 position = Vector2(-261, -96)
 
 [node name="porta" parent="YSortWorld/Loja" index="4" unique_id=1397885677]
 items_for_sale = Array[ExtResource("40_j75rw")]([ExtResource("34_j2oy8"), ExtResource("43_qo6kv")])
-equipments_for_sale = Array[ExtResource("42_gawh2")]([ExtResource("43_prtki"), ExtResource("44_v8rq6"), ExtResource("33_wg5kv"), ExtResource("45_j75rw")])
+equipments_for_sale = Array[ExtResource("41_8scjy")]([ExtResource("42_7kep1"), ExtResource("33_wg5kv")])
 dialogue_questions = Array[String](["Quem é você?", "Seiji", "Templo", "Yokais", "Suporte"])
 dialogue_answers = Array[String](["Meu nome é Hifumi. Sou uma sacerdotisa que seu avô acolheu em seu templo, há muito tempo atrás.", "Sim, eu te conheço. Seu avô falava muito sobre você. ", "Ah, sim. Eu lhe enviei a carta da comunicação do seu falecimento. Eu sinto muito. Ele era um bom homem.", "Após o falecimento do seu avô, com a falta da sua proteção, o templo e o local nos arredores se tornaram infestados por yokais. Tento o meu melhor para exorcizá-los, mas sozinha, não fui capaz de ir até o fim.", "Seu avô ficaria muito agradecido se ajudasse. Mas tome cuidado: no topo da montanha, dentro do templo, tem um yokai especialmente maldoso. Te darei suporte daqui como puder."])
 
@@ -433,4 +435,5 @@ visible = false
 
 [connection signal="area_entered" from="ProxLevel" to="." method="_on_prox_level_area_entered"]
 
+[editable path="YSortWorld/Altar"]
 [editable path="YSortWorld/Loja"]

@@ -28,7 +28,7 @@ func get_display_name() -> String:
 	return display_name if display_name != "" else item_name
 
 func get_current_attack() -> int:
-	return base_attack_bonus + ((level - 1) * 3) if slot == EquipmentSlot.WEAPON else 0
+	return base_attack_bonus + ((level - 1) * 2) if slot == EquipmentSlot.WEAPON else 0
 
 func get_current_defense() -> int:
 	if slot in [EquipmentSlot.HELMET, EquipmentSlot.CHESTPLATE, EquipmentSlot.LEGGINGS]:
@@ -36,7 +36,7 @@ func get_current_defense() -> int:
 	return 0
 
 func get_current_speed() -> int:
-	return base_speed_bonus + (level - 1)
+	return base_speed_bonus + int((level - 1) / 2) if base_speed_bonus > 0 else 0
 
 func get_upgrade_cost() -> int:
 	return base_soul_upgrade_cost * level

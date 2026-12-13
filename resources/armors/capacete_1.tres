@@ -6,13 +6,13 @@
 [resource]
 script = ExtResource("1_auyp0")
 id = "capacete_1"
-item_name = "Capacete Usado"
-display_name = "Capacete Usado"
-description = "Capacete usado. Tem várias rachaduras."
+item_name = "Elmo Usado"
+display_name = "Elmo Usado"
+description = "Um elmo usado. Tem várias rachaduras."
 texture = ExtResource("2_r8hh4")
 slot = 1
 base_attack_bonus = 0
-base_defense_bonus = 1
-base_soul_upgrade_cost = 5
-cost_in_coins = 5
+base_defense_bonus = 3
+max_level = 3
+base_soul_upgrade_cost = 20
 metadata/_custom_type_script = "uid://bqcejka4soj11"

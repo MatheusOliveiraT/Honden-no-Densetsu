@@ -8,7 +8,7 @@
 script = ExtResource("1_r7oka")
 id = "chama"
 spell_name = "Chama"
-description = "Causa 5 de dano inicial, adicionalmente causando 3 de dano por turno, durante 3 turnos."
+description = "Causa 12 de dano inicial e 3 de dano por turno durante 3 turnos. (Total: 21)"
 texture = ExtResource("3_lgggk")
 mp_cost = 5
 type = 0
@@ -16,5 +16,6 @@ base_value = 5
 applies_status = true
 status_type = 1
 status_potency = 3
+soul_cost = 45
 audio_file = ExtResource("1_eigew")
 metadata/_custom_type_script = "uid://vmgwjyqbwqi5"

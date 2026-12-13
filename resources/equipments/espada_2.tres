@@ -6,8 +6,13 @@
 [resource]
 script = ExtResource("1_3oam6")
 id = "espada_2"
+item_name = "Katana Espiritual"
+display_name = "Katana Espiritual"
+description = "Uma katana simples que aumenta o ataque."
 texture = ExtResource("2_wx48f")
-base_attack_bonus = 3
-base_soul_upgrade_cost = 10
-cost_in_coins = 10
+base_attack_bonus = 9
+base_speed_bonus = 1
+max_level = 4
+base_soul_upgrade_cost = 45
+cost_in_coins = 170
 metadata/_custom_type_script = "uid://bqcejka4soj11"

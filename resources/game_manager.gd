@@ -35,6 +35,8 @@ var is_transitioning: bool = false
 
 var level_checkpoint: Dictionary = {}
 
+var _active_message_canvas: CanvasLayer = null
+
 func _ready() -> void:
 	_init_default_spells()
 
@@ -101,19 +103,6 @@ func disable_all_overworld_enemies() -> void:
 				enemy.interaction_area.set_deferred("monitoring", false)
 				enemy.interaction_area.set_deferred("monitorable", false)
 
-func add_equipment(equip: EquipmentData) -> void:
-	if not owned_equipments.has(equip):
-		owned_equipments.append(equip)
-	show_message_box("Equipamento obtido:\n[color=yellow]" + equip.get_display_name() + "[/color]")
-
-func is_equipment_equipped(equip: EquipmentData) -> bool:
-	return equip != null and (
-		equipped_weapon == equip or
-		equipped_helmet == equip or
-		equipped_chestplate == equip or
-		equipped_leggings == equip
-	)
-
 func equip_item(equip: EquipmentData, stats: CharacterStats) -> void:
 	match equip.slot:
 		EquipmentData.EquipmentSlot.WEAPON:
@@ -144,13 +133,20 @@ func unequip_slot(slot: EquipmentData.EquipmentSlot, stats: CharacterStats) -> v
 			equipped_leggings = null
 			stats.equipped_leggings = null
 
-func add_item(item: ItemData, amount: int = 1) -> void:
+func add_equipment(equip: EquipmentData, show_notification: bool = true) -> void:
+	if not owned_equipments.has(equip):
+		owned_equipments.append(equip)
+	if show_notification:
+		show_message_box("Equipamento obtido:\n[color=yellow]" + equip.get_display_name() + "[/color]")
+
+func add_item(item: ItemData, amount: int = 1, show_notification: bool = true) -> void:
 	if inventory.has(item):
 		inventory[item] += amount
 	else:
 		inventory[item] = amount
-	var msg = "Você obteve:\n[color=yellow]" + item.item_name + " x" + str(amount) + "[/color]"
-	show_message_box(msg)
+	if show_notification:
+		var msg = "Você obteve:\n[color=yellow]" + item.item_name + " x" + str(amount) + "[/color]"
+		show_message_box(msg)
 
 func remove_item(item: ItemData, amount: int = 1) -> bool:
 	if inventory.has(item) and inventory[item] >= amount:
@@ -170,7 +166,10 @@ func unlock_spell(spell: SpellData, show_notification: bool = true) -> void:
 func show_message_box(text: String) -> void:
 	if not get_tree() or not get_tree().root:
 		return
+	if is_instance_valid(_active_message_canvas):
+		_active_message_canvas.queue_free()
 	var canvas = CanvasLayer.new()
+	_active_message_canvas = canvas
 	canvas.process_mode = Node.PROCESS_MODE_ALWAYS
 	canvas.layer = 100
 	var panel = NinePatchRect.new()
@@ -179,29 +178,39 @@ func show_message_box(text: String) -> void:
 	panel.patch_margin_top = 8
 	panel.patch_margin_right = 8
 	panel.patch_margin_bottom = 8
-	panel.custom_minimum_size = Vector2(220, 52)
-	panel.position = Vector2(82, 146).round()
 	panel.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	canvas.add_child(panel)
 	var label = RichTextLabel.new()
 	label.bbcode_enabled = true
-	label.text = "[center]" + text + "[/center]"
+	label.scroll_active = false
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.fit_content = true
-	label.position = Vector2(5, 6)
-	label.size = Vector2(210, 40)
+	label.position = Vector2(8, 8)
+	label.size = Vector2(204, 36)
+	label.custom_minimum_size = Vector2(204, 0)
+	label.text = "[center]" + text + "[/center]"
 	label.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	label.add_theme_constant_override("line_separation", 4)
 	panel.add_child(label)
 	get_tree().root.add_child.call_deferred(canvas)
 	panel.modulate.a = 0.0
 	await get_tree().process_frame
-	if is_instance_valid(canvas):
-		var tween = canvas.create_tween()
-		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-		tween.tween_property(panel, "modulate:a", 1.0, 0.2)
-		tween.tween_interval(2.0)
-		tween.tween_property(panel, "modulate:a", 0.0, 0.3)
-		tween.finished.connect(func(): canvas.queue_free())
+	if not is_instance_valid(canvas):
+		return
+	var content_height: float = maxf(36.0, label.get_content_height())
+	var panel_height: float = content_height + 16.0
+	var bottom_y: float = 146.0 + 52.0
+	panel.size = Vector2(220.0, panel_height)
+	panel.position = Vector2(82.0, bottom_y - panel_height).round()
+	var tween = canvas.create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(panel, "modulate:a", 1.0, 0.2)
+	tween.tween_interval(2.2)
+	tween.tween_property(panel, "modulate:a", 0.0, 0.3)
+	tween.finished.connect(func():
+		if is_instance_valid(canvas):
+			canvas.queue_free()
+	)
 
 func equip_spell(spell: SpellData) -> bool:
 	if equipped_spells.size() < 4 and not equipped_spells.has(spell):

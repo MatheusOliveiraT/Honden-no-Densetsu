@@ -4,54 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dmbum1fix7row" path="res://ui/textures/loja-dentro.png" id="2_ip6mv"]
 [ext_resource type="SpriteFrames" uid="uid://ctuxq1yhhn6qx" path="res://ui/shop/hifumi_spriteframe.tres" id="2_nu6qp"]
 [ext_resource type="Texture2D" uid="uid://bycpumu4on8c5" path="res://ui/textures/icone-menu.png" id="2_rli7m"]
-[ext_resource type="Texture2D" uid="uid://do7we00vxl53v" path="res://ui/textures/altar2.png" id="4_veibo"]
-[ext_resource type="Texture2D" uid="uid://c0opfsji8ld7q" path="res://ui/textures/altar3.png" id="5_tdmcf"]
-[ext_resource type="Texture2D" uid="uid://dx0jnf11thshb" path="res://ui/textures/altar4.png" id="6_drfua"]
-[ext_resource type="Texture2D" uid="uid://7h7htl1atq1j" path="res://ui/textures/altar5.png" id="7_20mgl"]
-[ext_resource type="Texture2D" uid="uid://dnv1jd2abnt2x" path="res://ui/textures/altar6.png" id="7_ip6mv"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_l8pt0"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("4_veibo")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_tdmcf")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_drfua")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_20mgl")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_ip6mv")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 2.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("5_tdmcf")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_tdmcf")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_drfua")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_20mgl")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_ip6mv")
-}],
-"loop": 1,
-"name": &"talk",
-"speed": 2.0
-}]
+[ext_resource type="SpriteFrames" uid="uid://4fwdj5sootp8" path="res://ui/shop/luz_sprite_frames.tres" id="3_l8pt0"]
 
 [sub_resource type="Gradient" id="Gradient_2v7i3"]
 offsets = PackedFloat32Array(0, 0.6764706)
@@ -90,7 +43,7 @@ texture_margin_bottom = 6.0
 process_mode = 3
 script = ExtResource("1_td5ta")
 hifumi_sprite_frames = ExtResource("2_nu6qp")
-luz_sprite_frames = SubResource("SpriteFrames_l8pt0")
+luz_sprite_frames = ExtResource("3_l8pt0")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=230385892]
 anchors_preset = 15
@@ -131,7 +84,7 @@ texture = SubResource("GradientTexture2D_ip6mv")
 
 [node name="embaixo" type="HBoxContainer" parent="VBoxContainer" unique_id=1378845695]
 z_index = 1
-custom_minimum_size = Vector2(0, 98)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 theme_override_constants/separation = 1
 
@@ -154,14 +107,14 @@ layout_mode = 2
 follow_focus = true
 horizontal_scroll_mode = 0
 
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/embaixo/esquerda/MarginContainer" unique_id=37775006]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
 [node name="itens" type="VBoxContainer" parent="VBoxContainer/embaixo/esquerda/MarginContainer/ScrollContainer" unique_id=1066177279]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/embaixo/esquerda/MarginContainer" unique_id=2078305596]
-layout_mode = 2
-text = "sadasdadasdsadsadsa"
+size_flags_vertical = 3
 
 [node name="direita" type="PanelContainer" parent="VBoxContainer/embaixo" unique_id=1943545397]
 texture_filter = 1

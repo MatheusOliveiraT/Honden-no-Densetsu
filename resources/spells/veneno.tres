@@ -8,11 +8,13 @@
 script = ExtResource("1_ve8l2")
 id = "veneno"
 spell_name = "Veneno"
-description = "Causa 5 de dano por turno ao alvo, durante 3 turnos."
+description = "Envenena o alvo, causando 6 de dano por turno durante 3 turnos. (Total: 18)"
 texture = ExtResource("3_i0j5l")
-mp_cost = 3
+mp_cost = 5
 type = 3
+base_value = 0
 applies_status = true
-status_potency = 3
+status_potency = 6
+soul_cost = 85
 audio_file = ExtResource("1_6phcj")
 metadata/_custom_type_script = "uid://vmgwjyqbwqi5"

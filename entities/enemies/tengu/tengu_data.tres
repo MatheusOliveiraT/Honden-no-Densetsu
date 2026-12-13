@@ -5,12 +5,17 @@
 [ext_resource type="Resource" uid="uid://b4uvmapx8ajji" path="res://resources/spells/chama.tres" id="3_dt0rh"]
 [ext_resource type="SpriteFrames" uid="uid://d1e561vbu6ib3" path="res://entities/enemies/tengu/tengu.tres" id="3_jldb3"]
 [ext_resource type="Script" uid="uid://4wiuat28bu07" path="res://entities/character_stats.gd" id="4_lhdjy"]
+[ext_resource type="Resource" uid="uid://v0ulkign6lb2" path="res://resources/spells/choque.tres" id="4_pbjxb"]
+[ext_resource type="Resource" uid="uid://bc3q2oe4hd060" path="res://resources/spells/forca.tres" id="5_fbt7y"]
+[ext_resource type="Resource" uid="uid://plqx02yqrvxo" path="res://resources/spells/cura.tres" id="6_qjlxd"]
 
 [sub_resource type="Resource" id="Resource_lhdjy"]
 script = ExtResource("4_lhdjy")
 character_name = "Tengu"
-max_hp = 80
-attack = 25
+max_hp = 160
+speed = 11
+attack = 21
+defense = 11
 metadata/_custom_type_script = "uid://4wiuat28bu07"
 
 [resource]
@@ -18,8 +23,8 @@ script = ExtResource("1_77udj")
 enemy_name = "Tengu"
 stats = SubResource("Resource_lhdjy")
 sprite_frames = ExtResource("3_jldb3")
-souls_reward = 100
-coins_reward = 100
-spells = Array[ExtResource("2_jldb3")]([ExtResource("3_dt0rh")])
+souls_reward = 150
+coins_reward = 200
+spells = Array[ExtResource("2_jldb3")]([ExtResource("3_dt0rh"), ExtResource("4_pbjxb"), ExtResource("5_fbt7y"), ExtResource("6_qjlxd")])
 is_boss = true
 metadata/_custom_type_script = "uid://b43urw7ppk1wj"
